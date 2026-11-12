@@ -2,9 +2,9 @@
 
 ## One command
 `node build/build.mjs` (Node 18+, no packages). Sources:
-- `site.config.mjs`: **every app and survey address**, the early-access button address, the Apps Script address that collects applications and the open/closed switch (`earlyAccess`, MLP/ARK-683, ARK-719), and the blog's publish rule. The host change is one line.
+- `site.config.mjs`: **every app and survey address**, the early-access button address, the server address the application and the Survey are sent to (`earlyAccess.apiBase`, `sendTo "server"`; https only) and the open/closed switch (`earlyAccess`, MLP/ARK-683, ARK-719, SRK-122), and the blog's publish rule. The host change is one line.
 - `src/pages/*.mjs`: the pages (Home, Product, Who it's for, Pricing, About, Start, Privacy, Terms, 404). `src/assets/`: css, js, fonts (Atkinson Hyperlegible Next, OFL), brand, the app's pictures.
-- `src/survey/index.html`: the canonical survey, kept as it was. Its Apps Script address comes from the config.
+- `src/survey/index.html`: the canonical survey, kept as it was. Its old Apps Script address comes from the config (`survey.appsScriptUrl`) and is built in only if `earlyAccess.sendTo` is not `"server"`.
 - `content/blog/*.md`: the blog (see `content/blog/README.md`).
 
 It writes `public_clean/`, `public_hostinger/`, `Maulya_hostinger_ready/` and `Maulya_hostinger_ready.zip` (the live site), plus `Maulya_preview_all_posts.zip` (every post, never upload). The mirrors are generated: never edit them by hand.

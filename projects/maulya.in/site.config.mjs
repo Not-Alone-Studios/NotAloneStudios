@@ -24,25 +24,23 @@ export default {
     //   phase:          "open" (default) or "waitlist" (the founder's A7). "waitlist": every "Apply for early access" button and link reads
     //                   "Join the waiting list", and the start line on the form becomes "The first group is full. Join the waiting list
     //                   and we'll write when places open." The form, its keys and its sending are the same in both phases.
-    //   apiBase:        Maulya's server, for the visit counting and (sendTo "server") the application and the Survey.
-    //   sendTo:         "sheet" (default until ARK's server part is live, about 16-17 Nov) or "server". The founders choose.
-    //                   "sheet": the application goes to the Google Apps Script below, and the Survey page sends to its own Apps Script as
-    //                   it always did. "server": both go to apiBase and not to the Sheet.
-    //                   (Visit counting on the early-access pages goes to apiBase in both settings; the Survey counts only when "server".)
-    //   appsScriptUrl:  the Google Apps Script web app that writes each application to the Sheet (early-access-apps-script/code.gs).
-    //                   EMPTY until ARK deploys the script in Google: with sendTo "sheet" the form shows, but at "Send my application" it says
-    //                   "Applications open shortly" and WhatsApp 99801 40777, and sends nothing. The build warns (only when sendTo is "sheet").
+    //   apiBase:        Maulya's server, for the visit counting, the application and (sendTo "server") the Survey. It must be an
+    //                   https:// address: the pages refuse to send to any other (the application page then says "Not sent...").
+    //   sendTo:         MLP/SRK-122: "server". The application page sends only to apiBase (the Apps Script way is gone from it), and so does the
+    //                   Survey, which is then built without its Google address and never calls it. "sheet" is left only for the Survey's
+    //                   old Apps Script path (a later task removes it); it does nothing for the application page.
     formUrl: "/early-access/apply/",
     open: true,
     phase: "open", // "open" | "waitlist"
     apiBase: "https://app.maulya.in",
-    sendTo: "sheet", // "sheet" | "server"
-    appsScriptUrl: "",
+    sendTo: "server", // "server" (the Survey alone can still be set back to "sheet")
   },
 
   survey: {
     // The canonical survey's Google Apps Script web app (survey-apps-script/code.gs). On 7 Nov this address answered
     // "Page not found" (FUNNEL.md step 5): paste the redeployed /exec address here and rebuild.
+    // MLP/SRK-122: while earlyAccess.sendTo is "server" the build writes this address into the Survey as '' (the Survey's own
+    // "no address" path), so the built page never calls Google. Kept here for a later task to remove.
     appsScriptUrl:
       "https://script.google.com/macros/s/AKfycbysv3x76e57dsR_VQKo3d85tbH59SDm0OCnNicxLQvPosIvZRULL37bei35SpFm7l4A/exec",
   },

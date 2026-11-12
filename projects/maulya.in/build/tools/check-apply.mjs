@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // MLP/ARK-719, rewritten for MLP/SRK-99: compares the early-access page's words with the founder's content file
-// (EARLY_ACCESS_FORM_CONTENT.md, kept beside this project), by script. Run after any edit to src/pages/early-access-apply.mjs or
-// early-access-apps-script/code.gs, and after `node build/build.mjs`:
+// (EARLY_ACCESS_FORM_CONTENT.md, kept beside this project), by script. Run after any edit to src/pages/early-access-apply.mjs,
+// and after `node build/build.mjs`:
 //
 //   node build/tools/check-apply.mjs [path to EARLY_ACCESS_FORM_CONTENT.md]
 //
@@ -10,8 +10,7 @@
 //   the heading, intro, start line, consent line, button, confirmation; the five parts and their lines; all 27 questions
 //   (text, kind, hint, options, the "Other" box); every reply under every answer, and the two "tick all" replies' headings and lines.
 // It checks them in the page's source AND in what the build shipped (the JSON and the HTML in dist/live/early-access/apply/).
-// It also checks that code.gs has one column per question, in the form's order; that the Privacy page has the founder's
-// early-access line; that the form's own words are the same in the built page; and that the founder's name and photo appear
+// It also checks that the Privacy page has the founder's early-access line; that the form's own words are the same in the built page; and that the founder's name and photo appear
 // on no page but About (in the live build and the preview). It prints every difference; "No differences." is the goal.
 import fs from "node:fs";
 import path from "node:path";
@@ -101,8 +100,8 @@ eq("there is no second confirmation constant", "CONFIRMATION_SERVER" in mod, fal
 eq("waiting-list heading (the founder, 15:06)", mod.HEADING_WAITLIST, "Join Maulya's waiting list");
 eq("'Why is it free?' paragraph (approved 15:06, word for word)", mod.WHY_FREE, "Why is it free? We want honest feedback from real valuation offices. Maulya is free for the firms we choose, for six weeks to start. For firms that reply regularly with their feedback, we will keep extending it until 31 March 2027. We do not ask for a card or any payment, and your firm's files and data stay your firm's own.");
 eq("support WhatsApp", mod.SUPPORT_WHATSAPP, whatsapp);
-eq("sending-not-open line names the WhatsApp", mod.SAYS.notOpen.includes(whatsapp), true);
-eq("failed-send line names the WhatsApp", mod.SAYS.failed.includes(whatsapp), true);
+eq("failed-send line names the WhatsApp", mod.SAYS.failedServer.includes(whatsapp), true);
+eq("the Apps Script lines are gone (SAYS.notOpen, SAYS.failed)", "notOpen" in mod.SAYS || "failed" in mod.SAYS, false);
 eq("intro, paragraphs", mod.INTRO.length, intro.length);
 intro.forEach((t, i) => eq(`intro paragraph ${i + 1}`, mod.INTRO[i], t));
 eq("parts", mod.PARTS.length, expectParts.length);
@@ -211,14 +210,7 @@ if (fs.existsSync(priv)) {
   eq("privacy page has the visit-counting line directly after the early-access line", ph.includes(`${privacyLine}</li>\n        <li>${countLine}</li>`), true);
 } else diffs.push("dist/live/privacy/index.html is missing: run node build/build.mjs first");
 
-// ---- the Sheet script
-const gs = fs.readFileSync(path.join(ROOT, "early-access-apps-script/code.gs"), "utf8");
-const cols = [...gs.matchAll(/^\s+\["(q\d+)", "(.*)"\],?$/gm)].map((m) => [m[1], JSON.parse(`"${m[2]}"`)]);
-eq("code.gs columns", cols.map((c) => c[0]).join(","), mod.QUESTIONS.map((q) => "q" + q.n).join(","));
-cols.forEach((c, i) => { const q = mod.QUESTIONS[i]; if (q) eq(`code.gs heading for Q${q.n}`, c[1], `${q.n}. ${q.text}`); });
-eq("code.gs has no email address in it", /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(gs.replace(/\^\[\^\\s@,;<>\]\+@\[\^\\s@,;<>\]\+\\\.\[\^\\s@,;<>\]\+\$/, "")), false);
-const readme = fs.readFileSync(path.join(ROOT, "early-access-apps-script/README.md"), "utf8");
-eq("README.md names FOUNDER_EMAILS and the Web app steps", ["FOUNDER_EMAILS", "Execute as:** Me", "Who has access:** Anyone"].every((s) => readme.includes(s)), true);
+// (MLP/SRK-122: the Sheet script's checks are gone with early-access-apps-script/.)
 
 // ---- the founder's name and photo: About only (the live build and the preview)
 const walk = (d) => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : [];

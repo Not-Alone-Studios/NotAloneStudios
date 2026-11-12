@@ -1,12 +1,12 @@
-// MLP/SRK-99 addendum 1 and 2: drives /early-access/ and /early-access/apply/ against build/tools/stub-server.cjs (a local stand-in for
-// Maulya's server) and records what the pages send, once with earlyAccess.sendTo = "sheet" and once with "server".
+// MLP/SRK-99 addendum 1 and 2, updated for MLP/SRK-122: drives /early-access/ and /early-access/apply/ against build/tools/stub-server.cjs (a local
+// stand-in for Maulya's server) and records what the pages send. The built page sends only to https://app.maulya.in (sendTo "server");
+// the Apps Script ("sheet") way of sending is gone from the application page.
 //   node server-site.cjs <outdir> [base, default http://127.0.0.1:8768]
 // Playwright: PW=<path to playwright or playwright-core>; CHROME=<path to chrome.exe or msedge.exe> to use an installed browser.
-// How the settings are switched without a rebuild: the shared visit.js reads data-api-base and data-send-to from its own <script id="ea-visit">
-// tag at the moment it needs them, so an init script sets those two attributes before the script runs (the build writes the defaults,
-// https://app.maulya.in and "sheet"). The stub is on http://127.0.0.1:8770, a different origin from the page, so the browser does a real
-// CORS preflight. Nothing here reaches the real server or Google: the Apps Script address is a fake one the test answers itself.
-// It writes the recorded requests to <outdir>/requests-*.json and prints one line per check.
+// The pages refuse any apiBase that is not https://, so the stub (http://127.0.0.1:8770) cannot be the apiBase: a Playwright route answers
+// every https://app.maulya.in request by forwarding it to the stub (or aborts it, a network error, for "no server at all"). Because Playwright
+// answers the request itself, the browser does no CORS preflight here: that is compared with the server by ARK's Lane LW, not tested here.
+// Nothing here reaches the real server or Google. It writes the recorded requests to <outdir>/requests-*.json and prints one line per check.
 const { chromium } = require(process.env.PW || (process.env.HOME || process.env.USERPROFILE) + "/V3/node_modules/playwright");
 const fs = require("fs");
 const C = require("./contract.cjs");
@@ -15,21 +15,23 @@ const BASE = process.argv[3] || "http://127.0.0.1:8768";
 const OUT = process.argv[2];
 const STUB = "http://127.0.0.1:8770";
 const APPLY = "/early-access/apply/";
-const FAKE_SHEET = "https://fake-script.invalid/exec";
 let bad = 0;
 const ok = (what, cond, extra) => { if (!cond) bad++; console.log((cond ? "  ok   " : "  FAIL ") + what + (extra ? "  " + extra : "")); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ADDENDUM_FAIL = "Not sent. Your answers are still on this screen. Please try again, or WhatsApp 99801 40777.";
 const SERVER_THANKS = "Thank you. You're on the waiting list. We read every application and reply to everyone within a week, chosen or not.";
-const SHEET_FAIL = "We couldn't send this just now. Your answers are still here; please try again, or WhatsApp 99801 40777.";
 
-// point the page's visit.js at the stub (base) and/or switch sendTo, before it runs
-function pointAt(ctx, { base, sendTo }) {
-  return ctx.addInitScript(({ base, sendTo }) => {
-    const set = () => { const t = document.getElementById("ea-visit"); if (!t) return false; if (base) t.setAttribute("data-api-base", base); if (sendTo) t.setAttribute("data-send-to", sendTo); return true; };
-    const mo = new MutationObserver(() => { if (set()) mo.disconnect(); });
-    mo.observe(document, { childList: true, subtree: true });
-  }, { base, sendTo });
+// answer https://app.maulya.in/** from the stub (base = STUB), or with a network error (any other base: "no server at all")
+async function pointAt(ctx, { base }) {
+  if (!base) return;
+  await ctx.route("https://app.maulya.in/**", async (route) => {
+    if (base !== STUB) return route.abort();
+    const rq = route.request(), u = new URL(rq.url());
+    try {
+      const r = await fetch(STUB + u.pathname, { method: rq.method(), headers: { "content-type": rq.headers()["content-type"] || "", origin: rq.headers().origin || "*" }, body: rq.postData() || undefined });
+      await route.fulfill({ status: r.status, headers: Object.fromEntries(r.headers), body: Buffer.from(await r.arrayBuffer()) });
+    } catch (e) { await route.abort(); } // the stub dropped the connection
+  });
 }
 
 // fill the whole form; run r picks option r (or the last) of every pick-one question, and ticks one or all options of tick-all ones
@@ -60,50 +62,26 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
   const newCtx = async (opts) => { const c = await browser.newContext({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true }); if (opts) await pointAt(c, opts); return c; };
 
   // =========================================================================================================
-  console.log('\n== A · sendTo = "sheet" (the default): the Sheet gets the application; app.maulya.in gets only the counting events');
+  console.log("\n== A · the counting events (https://app.maulya.in, here answered by the stub)");
   {
-    // A1: the built defaults go to https://app.maulya.in. Record every request to it; answer only the events endpoint.
+    // A1: the built defaults
     const ctx = await newCtx();
     const page = await ctx.newPage();
-    const toApp = [];
-    await page.route("https://app.maulya.in/**", (route) => {
-      const rq = route.request(); toApp.push({ method: rq.method(), path: new URL(rq.url()).pathname, body: rq.postData() });
-      const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
-      if (rq.method() === "OPTIONS" || new URL(rq.url()).pathname.endsWith("/events")) route.fulfill({ status: 204, headers: cors }); else route.abort();
-    });
-    const toSheet = [];
-    await page.route("https://fake-script.invalid/**", (route) => { toSheet.push(route.request().postData()); route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: '{"ok":true}' }); });
+    await page.route("https://app.maulya.in/**", (route) => route.fulfill({ status: 204, headers: { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" } }));
     await page.goto(BASE + APPLY, { waitUntil: "networkidle" });
-    ok("the build's defaults: apiBase https://app.maulya.in, sendTo sheet", await page.evaluate(() => { const t = document.getElementById("ea-visit"); return t.dataset.apiBase === "https://app.maulya.in" && t.dataset.sendTo === "sheet"; }));
-    const data = JSON.parse(await page.evaluate(() => document.getElementById("apply-data").textContent));
-    await page.evaluate((u) => document.getElementById("apply").setAttribute("data-endpoint", u), FAKE_SHEET);
-    await fill(page, data, 0);
-    await page.locator("#apply-btn").click();
-    await page.waitForSelector("#apply-done:not([hidden])", { timeout: 8000 });
-    await sleep(500);
-    ok("sheet: the confirmation is the same one line as under server (10 Nov 15:06)", (await page.locator("#apply-done").innerText()).trim() === SERVER_THANKS);
-    ok("sheet: one body went to the Sheet, with q1..q27", toSheet.length === 1 && Object.keys(JSON.parse(toSheet[0]).answers).join() === Array.from({ length: 27 }, (_, i) => "q" + (i + 1)).join());
-    ok("sheet: the answer is the words people read (not a code)", JSON.parse(toSheet[0]).answers.q1 === "Yes, more than once");
-    const posts = toApp.filter((x) => x.method === "POST");
-    ok("sheet: app.maulya.in got only /api/v3/public/early-access/events", posts.length > 0 && posts.every((x) => x.path === "/api/v3/public/early-access/events"), posts.map((x) => x.path).join(" ") ? "" : "no posts");
-    ok("sheet: nothing was sent to .../applications or .../site-survey", !toApp.some((x) => /applications|site-survey/.test(x.path)));
-    ok("sheet: the events are apply_view, apply_started, survey_done (once each)", posts.map((x) => JSON.parse(x.body).event).join() === "apply_view,apply_started,survey_done", posts.map((x) => JSON.parse(x.body).event).join());
-    fs.writeFileSync(OUT + "/requests-sheet-app.maulya.in.json", JSON.stringify({ toApp, toSheetCount: toSheet.length }, null, 1));
+    ok("the build's defaults: apiBase https://app.maulya.in, sendTo server", await page.evaluate(() => { const t = document.getElementById("ea-visit"); return t.dataset.apiBase === "https://app.maulya.in" && t.dataset.sendTo === "server"; }));
     await ctx.close();
   }
   {
-    // A2: the same, against the stub as apiBase: the browser does a real preflight; the stub validates every event
+    // A2: the stub answers https://app.maulya.in; it validates every event
     stub.reset();
-    const ctx = await newCtx({ base: STUB, sendTo: "sheet" });
+    const ctx = await newCtx({ base: STUB });
     const page = await ctx.newPage();
-    // no page.route yet: while Playwright intercepts requests Chromium skips the preflight, and this check wants the real one
     await page.goto(BASE + "/early-access/", { waitUntil: "networkidle" });
     await sleep(400);
-    ok("/early-access/ counts ea_view (a 204, after a real CORS preflight)", evs(stub).join() === "ea_view" && stub.log.some((e) => e.preflight && e.path.endsWith("/events")), `log: ${JSON.stringify(stub.log.map((e) => e.method + " " + e.path.split("/").pop()))}`);
-    await page.route("https://fake-script.invalid/**", (route) => route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: '{"ok":true}' }));
+    ok("/early-access/ counts ea_view (a 204)", evs(stub).join() === "ea_view", `log: ${JSON.stringify(stub.log.map((e) => e.method + " " + e.path.split("/").pop()))}`);
     await page.goto(BASE + APPLY, { waitUntil: "networkidle" });
     const data = JSON.parse(await page.evaluate(() => document.getElementById("apply-data").textContent));
-    await page.evaluate((u) => document.getElementById("apply").setAttribute("data-endpoint", u), FAKE_SHEET);
     await page.locator('[data-qwrap="1"] .opt').first().click();
     await page.locator('[data-qwrap="1"] .opt').nth(1).click();
     for (let i = 2; i <= 7; i++) await page.locator(`[data-qwrap="${i}"] .opt`).first().click();
@@ -114,19 +92,13 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
     ok("the stub found nothing wrong in any event", stub.log.every((e) => e.problems.length === 0), JSON.stringify(stub.log.filter((e) => e.problems.length).map((e) => e.problems)));
     ok("no cookie was set or sent; the visit id is in sessionStorage only, localStorage is empty", await page.evaluate(() => document.cookie === "" && !!sessionStorage.getItem("maulya_visit") && localStorage.length === 0) && stub.log.every((e) => !e.cookie));
     ok("the visit id is sessionStorage's value", await page.evaluate((v) => sessionStorage.getItem("maulya_visit") === v, [...visits][0]));
-    await fill(page, data, 0);
-    const before = stub.log.length;
-    await page.locator("#apply-btn").click();
-    await page.waitForSelector("#apply-done:not([hidden])", { timeout: 8000 });
-    await sleep(300);
-    ok("sheet: pressing Send made no request to the server's /applications", apps(stub).length === 0, `${stub.log.length - before} new requests to the stub`);
-    fs.writeFileSync(OUT + "/requests-sheet-stub.json", JSON.stringify(stub.log, null, 1));
+    fs.writeFileSync(OUT + "/requests-events-stub.json", JSON.stringify(stub.log, null, 1));
     await ctx.close();
   }
   {
     // A3: the gate. A server that is not live answers the first event badly: nothing more is sent for the visit.
     stub.reset(); stub.setMode("events", "500");
-    const ctx = await newCtx({ base: STUB, sendTo: "sheet" });
+    const ctx = await newCtx({ base: STUB });
     const page = await ctx.newPage();
     await page.goto(BASE + "/early-access/", { waitUntil: "networkidle" });
     await page.goto(BASE + APPLY, { waitUntil: "networkidle" });
@@ -138,7 +110,7 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
     await ctx.close();
     stub.reset();
     // a server that does not exist at all: the same, and no error is shown
-    const ctx2 = await newCtx({ base: "http://127.0.0.1:1", sendTo: "sheet" });
+    const ctx2 = await newCtx({ base: "no-server" }); // every request to https://app.maulya.in fails (a network error)
     const p2 = await ctx2.newPage();
     const errs = []; p2.on("pageerror", (e) => errs.push(String(e)));
     await p2.goto(BASE + APPLY, { waitUntil: "networkidle" });
@@ -148,15 +120,14 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
   }
 
   // =========================================================================================================
-  console.log('\n== B · sendTo = "server": the contract');
+  console.log("\n== B · the application: the contract");
   {
     stub.reset();
-    const ctx = await newCtx({ base: STUB, sendTo: "server" });
+    const ctx = await newCtx({ base: STUB });
     const page = await ctx.newPage();
-    const sheetHits = []; await page.route("https://fake-script.invalid/**", (r) => { sheetHits.push(1); r.abort(); });
+    const googleHits = []; await page.route(/script\.google\.com|googleusercontent\.com/, (r) => { googleHits.push(1); r.abort(); });
     await page.goto(BASE + APPLY, { waitUntil: "networkidle" });
     const data = JSON.parse(await page.evaluate(() => document.getElementById("apply-data").textContent));
-    await page.evaluate((u) => document.getElementById("apply").setAttribute("data-endpoint", u), FAKE_SHEET);
 
     // the trap field is hidden from people and from screen readers
     const trap = await page.evaluate(() => { const i = document.getElementById("website"), w = i.parentElement, r = i.getBoundingClientRect(); return { tab: i.tabIndex, ariaHidden: w.getAttribute("aria-hidden"), off: r.right < 0 || r.left > innerWidth, labelled: !!document.querySelector('label[for="website"]'), value: i.value, placeholder: i.placeholder }; });
@@ -205,7 +176,7 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
     const allValues = Object.entries(C.APPLICATION).filter(([, rule]) => rule.one || rule.many);
     const missed = allValues.flatMap(([k, rule]) => (rule.one || rule.many).filter((v) => !(seenValues[k] && seenValues[k].has(v))).map((v) => `${k}=${v}`));
     ok("across the six runs every value of every pick question in the contract was sent at least once and accepted", missed.length === 0, missed.slice(0, 8).join(", "));
-    ok("sheet: nothing was sent to the Sheet while sendTo is server", sheetHits.length === 0);
+    ok("nothing was sent to Google", googleHits.length === 0);
     await page.screenshot({ path: OUT + "/server-sent__360.png" });
     fs.writeFileSync(OUT + "/requests-server-applications.json", JSON.stringify(stub.log.filter((e) => !e.preflight), null, 1));
     await ctx.close();
@@ -213,7 +184,7 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
   {
     // the server's answers
     stub.reset();
-    const ctx = await newCtx({ base: STUB, sendTo: "server" });
+    const ctx = await newCtx({ base: STUB });
     const page = await ctx.newPage();
     await page.goto(BASE + APPLY, { waitUntil: "networkidle" });
     const data = JSON.parse(await page.evaluate(() => document.getElementById("apply-data").textContent));
@@ -261,7 +232,7 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
   {
     // the trap: a robot fills "website": it is told "thanks" and nothing reaches the server
     stub.reset();
-    const ctx = await newCtx({ base: STUB, sendTo: "server" });
+    const ctx = await newCtx({ base: STUB });
     const page = await ctx.newPage();
     await page.goto(BASE + APPLY, { waitUntil: "networkidle" });
     const data = JSON.parse(await page.evaluate(() => document.getElementById("apply-data").textContent));

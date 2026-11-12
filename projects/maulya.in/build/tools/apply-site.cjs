@@ -20,6 +20,8 @@ const OUT = process.argv[2];
 const PAGE = "/early-access/apply/";
 const N = 27;
 const WHATSAPP = "99801 40777";
+const APPS = "https://app.maulya.in/api/v3/public/early-access/applications"; // MLP/SRK-122: the only address the page sends the application to
+const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
 let bad = 0;
 const ok = (what, cond, extra) => { if (!cond) bad++; console.log((cond ? "  ok   " : "  FAIL ") + what + (extra ? "  " + extra : "")); };
 
@@ -120,8 +122,7 @@ async function fillAll(page, data, pick) {
     await page.goto(BASE + PAGE, { waitUntil: "networkidle" });
     await page.locator('[data-qwrap="1"] .opt').first().click();
     let early = 0;
-    await page.route("https://fake-script.invalid/**", (r) => { early++; r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }); });
-    await page.evaluate(() => document.getElementById("apply").setAttribute("data-endpoint", "https://fake-script.invalid/exec"));
+    await page.route(APPS, (r) => { early++; r.fulfill({ status: 201, headers: CORS, contentType: "application/json", body: '{"ok":true}' }); });
     await page.locator("#apply-btn").click({ force: true }); // aria-disabled: Playwright would wait for it for ever
     const links = await page.locator("#apply-state a[data-goto]").allInnerTexts();
     const head = await page.locator("#apply-state .apply-need-head").innerText();
@@ -148,8 +149,7 @@ async function fillAll(page, data, pick) {
     await page.keyboard.press("Enter");
     ok("keyboard: Enter on a link goes to the question", await page.evaluate(() => document.activeElement.closest("[data-qwrap]")?.getAttribute("data-qwrap") === "2"));
     ok("answering a question clears the list", await (async () => { await page.locator('[data-qwrap="2"] .opt').first().click(); return (await page.locator("#apply-state a").count()) === 0; })());
-    await page.unroute("https://fake-script.invalid/**");
-    await page.evaluate(() => document.getElementById("apply").setAttribute("data-endpoint", ""));
+    await page.unroute(APPS);
 
     // all answered: still off until the consent box is ticked
     await fillAll(page, data);
@@ -167,46 +167,32 @@ async function fillAll(page, data, pick) {
     ok("everything done: send is on and the line is empty", (await page.locator("#apply-btn").getAttribute("aria-disabled")) === "false" && (await page.locator("#apply-missing").innerText()) === "");
     await page.screenshot({ path: `${OUT}/apply-ready__${w}.png`, fullPage: false });
 
-    // no Apps Script address (the page as built today): nothing sent, said plainly, answers stay
-    let posted = 0;
-    await page.route("**/fake-script/**", (r) => { posted++; r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }); });
-    const endpoint = await page.locator("#apply").getAttribute("data-endpoint");
-    if (!endpoint) {
-      await page.locator("#apply-btn").click();
-      const msg = await page.locator("#apply-state").innerText();
-      ok("no address: says applications open shortly and gives the WhatsApp number", msg === `Applications open shortly. Please write to us on WhatsApp: ${WHATSAPP}.`, JSON.stringify(msg));
-      ok("no address: answers stay on the screen", (await page.locator("#q8").inputValue()) === "Test Person" && (await page.locator('[data-qwrap="2"] .opt[aria-pressed=true]').count()) === 1);
-      ok("no address: no request left the page", posted === 0);
-      await page.screenshot({ path: `${OUT}/apply-not-open__${w}.png`, fullPage: false });
-    }
-
-    // a send that fails: says so, answers stay, the button is back
-    await page.evaluate(() => document.getElementById("apply").setAttribute("data-endpoint", "https://fake-script.invalid/exec"));
-    await page.unroute("**/fake-script/**");
-    await page.route("https://fake-script.invalid/**", (r) => r.abort());
+    // MLP/SRK-122: the page sends only to Maulya's server (POST https://app.maulya.in/api/v3/public/early-access/applications).
+    // a send that fails (a network error): the "Not sent" line, answers stay, the button is back
+    await page.route(APPS, (r) => r.abort());
     await page.locator("#apply-btn").click();
-    await page.waitForFunction(() => /couldn't send/.test(document.getElementById("apply-state").textContent), null, { timeout: 8000 });
-    ok("a failed send says the founder's words", (await page.locator("#apply-state").innerText()) === `We couldn't send this just now. Your answers are still here; please try again, or WhatsApp ${WHATSAPP}.`);
+    await page.waitForFunction(() => /^Not sent\./.test(document.getElementById("apply-state").textContent), null, { timeout: 8000 });
+    ok("a failed send says the founder's words", (await page.locator("#apply-state").innerText()) === `Not sent. Your answers are still on this screen. Please try again, or WhatsApp ${WHATSAPP}.`);
     ok("a failed send keeps every answer", (await page.locator("#q13").inputValue()) === "Test Valuers" && (await page.locator('[data-qwrap="22"] .opt[aria-pressed=true]').count()) > 0 && (await page.locator("#consent").isChecked()));
     ok("the button is back, with its words", (await page.locator("#apply-btn").innerText()) === "Send my application" && (await page.locator("#apply-btn").getAttribute("aria-disabled")) === "false");
     await page.screenshot({ path: `${OUT}/apply-failed__${w}.png`, fullPage: false });
 
-    // a send that works: the confirmation, and the right row
-    await page.unroute("https://fake-script.invalid/**");
+    // a send that works: the confirmation, and the right body
+    await page.unroute(APPS);
     let body = null;
-    await page.route("https://fake-script.invalid/**", (r) => { body = r.request().postData(); r.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' }); });
+    await page.route(APPS, (r) => { body = r.request().postData(); r.fulfill({ status: 201, headers: CORS, contentType: "application/json", body: '{"ok":true}' }); });
     await page.locator("#apply-btn").click();
     await page.waitForSelector("#apply-done:not([hidden])", { timeout: 8000 });
     ok("the confirmation is the one approved line (10 Nov 15:06)", (await page.locator("#apply-done").innerText()).trim() === "Thank you. You're on the waiting list. We read every application and reply to everyone within a week, chosen or not.");
     ok("the form is gone and focus is on the confirmation", (await page.locator("#apply").isHidden()) && (await page.evaluate(() => document.activeElement.id)) === "apply-done");
     const p = JSON.parse(body);
     const keys = Object.keys(p.answers);
-    ok(`the payload has q1..q${N} in order and a time`, keys.length === N && keys.every((k, i) => k === "q" + (i + 1)) && /^\d{4}-\d\d-\d\dT/.test(p.timestamp_iso), p.form_version);
-    ok("pick-one answers are the option's words; tick-all are lists", p.answers.q1 === "Yes, more than once" && p.answers.q17 === "1" && Array.isArray(p.answers.q15) && Array.isArray(p.answers.q22));
-    ok("text answers are the typed text", p.answers.q8 === "Test Person" && p.answers.q10 === "98765 43210" && p.answers.q27 === "=1+1 test");
+    ok(`the body has visit, consent true, website "" and ${N} answers under the server's keys`, keys.length === N && /^[0-9a-f-]{36}$/.test(p.visit) && p.consent === true && p.website === "", `${keys.length} keys`);
+    ok("pick-one answers are the server's codes; tick-all are lists", p.answers.lost_next_file === "yes_more_than_once" && p.answers.districts === "1" && Array.isArray(p.answers.team) && Array.isArray(p.answers.time_sinks));
+    ok("text answers are the typed text (the WhatsApp number as ten digits)", p.answers.full_name === "Test Person" && p.answers.whatsapp === "9876543210" && p.answers.anything_else === "=1+1 test");
     await page.screenshot({ path: `${OUT}/apply-sent__${w}.png`, fullPage: false });
     await page.screenshot({ path: `${OUT}/apply-full__${w}.png`, fullPage: true });
-    ok("no console errors or failed requests of the page's own", errs.filter((e) => !/fake-script|ERR_FAILED|net::/.test(e)).length === 0, errs.join(" | ").slice(0, 200));
+    ok("no console errors or failed requests of the page's own", errs.filter((e) => !/ERR_FAILED|net::/.test(e)).length === 0, errs.join(" | ").slice(0, 200));
     await ctx.close();
   }
 

@@ -1,10 +1,12 @@
-// MLP/SRK-99 addendum 2: drives the site's own Survey page (/survey/) against build/tools/stub-server.cjs, once with earlyAccess.sendTo =
-// "sheet" (the default: the Survey sends to its Google Apps Script exactly as before and counts nothing) and once with "server".
+// MLP/SRK-99 addendum 2, updated for MLP/SRK-122: drives the site's own Survey page (/survey/) against build/tools/stub-server.cjs. The built
+// Survey (earlyAccess.sendTo "server") sends only to https://app.maulya.in and is built without its Google address; build/tools/
+// survey-send-test.cjs proves that it never calls Google. This one checks what it sends to the server.
 //   node survey-site.cjs <outdir> [base, default http://127.0.0.1:8768]
 // Playwright: PW=<path to playwright or playwright-core>; CHROME=<path to chrome.exe or msedge.exe> to use an installed browser.
-// The settings are switched without a rebuild, as in server-site.cjs (an init script sets data-api-base / data-send-to on the
-// <script id="ea-visit"> tag before visit.js runs). The Survey's real Apps Script address (script.google.com) is intercepted and answered
-// by the test: nothing here reaches Google or the real server. Writes the recorded requests to <outdir>/requests-survey-*.json.
+// The pages refuse any apiBase that is not https://, so the stub (http://127.0.0.1:8770) cannot be the apiBase: a Playwright route answers
+// every https://app.maulya.in request by forwarding it to the stub. Because Playwright answers the request itself, the browser does no CORS
+// preflight here (ARK's Lane LW compared CORS with the server). Nothing here reaches Google or the real server.
+// Writes the recorded requests to <outdir>/requests-survey-*.json.
 const { chromium } = require(process.env.PW || (process.env.HOME || process.env.USERPROFILE) + "/V3/node_modules/playwright");
 const fs = require("fs");
 const C = require("./contract.cjs");
@@ -17,13 +19,22 @@ const ok = (what, cond, extra) => { if (!cond) bad++; console.log((cond ? "  ok 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const NOT_SENT = "Not sent. Your answers are still on this screen. Please try again.";
 
-function pointAt(ctx, { base, sendTo }) {
-  return ctx.addInitScript(({ base, sendTo }) => {
-    const set = () => { const t = document.getElementById("ea-visit"); if (!t) return false; if (base) t.setAttribute("data-api-base", base); if (sendTo) t.setAttribute("data-send-to", sendTo); return true; };
-    const mo = new MutationObserver(() => { if (set()) mo.disconnect(); });
-    mo.observe(document, { childList: true, subtree: true });
-  }, { base, sendTo });
+// answer https://app.maulya.in/** from the stub (base = STUB)
+async function pointAt(ctx, { base }) {
+  if (!base) return;
+  await ctx.route("https://app.maulya.in/**", async (route) => {
+    if (base !== STUB) return route.abort();
+    const rq = route.request(), u = new URL(rq.url());
+    try {
+      const r = await fetch(STUB + u.pathname, { method: rq.method(), headers: { "content-type": rq.headers()["content-type"] || "", origin: rq.headers().origin || "*" }, body: rq.postData() || undefined });
+      await route.fulfill({ status: r.status, headers: Object.fromEntries(r.headers), body: Buffer.from(await r.arrayBuffer()) });
+    } catch (e) { await route.abort(); } // the stub dropped the connection
+  });
 }
+
+// leaving the page: the Survey sends its partial on "pagehide". The page is kept open and the event is fired by hand, because the stub is reached
+// through a Playwright route, which cannot answer a request that starts as the page is torn down (a real unload is not tested here).
+async function leave(page, ms) { await page.evaluate(() => window.dispatchEvent(new Event("pagehide"))); await sleep(ms); }
 
 // what screen is showing
 const kindOf = (page) => page.evaluate(() => {
@@ -77,43 +88,12 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
   const stub = await start(8770);
   const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME } : {});
   const newCtx = async (opts) => { const c = await browser.newContext({ viewport: { width: 360, height: 800 }, isMobile: true, hasTouch: true }); if (opts) await pointAt(c, opts); return c; };
-  const SHEET_OK = { status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: '{"ok":true}' };
 
   // =====================================================================================================
-  console.log('\n== 1 · sendTo = "sheet" (the default): the Survey sends to its Apps Script exactly as before, and makes no request to app.maulya.in');
-  {
-    const ctx = await newCtx();
-    const page = await ctx.newPage();
-    const toApp = [], toSheet = [];
-    await page.route("https://app.maulya.in/**", (r) => { toApp.push(r.request().method() + " " + r.request().url()); r.abort(); });
-    await page.route("https://script.google.com/**", (r) => { toSheet.push(r.request().postData()); r.fulfill(SHEET_OK); });
-    await page.goto(BASE + "/survey/", { waitUntil: "networkidle" });
-    ok("the build's defaults: apiBase https://app.maulya.in, sendTo sheet", await page.evaluate(() => { const t = document.getElementById("ea-visit"); return t.dataset.apiBase === "https://app.maulya.in" && t.dataset.sendTo === "sheet" && t.dataset.event === "site_survey_view"; }));
-    await answer(page, 0);
-    await submit(page);
-    await page.waitForFunction(() => /Submitted/.test(document.getElementById("sv-submit-status").textContent), null, { timeout: 8000 });
-    ok("sheet: the thank-you shows at once and the status ends 'Submitted ✅'", (await page.locator(".sv-done__title").innerText()) === "Thanks — responses received." && (await page.locator("#sv-submit-status").innerText()).includes("Submitted"));
-    const body = toSheet.length ? JSON.parse(toSheet[0]) : null;
-    ok("sheet: one POST to the Apps Script, in its old shape (timestamp_iso, src, survey_version, answers as the words, page_url…)", toSheet.length === 1 && body && Object.keys(body).join() === "timestamp_iso,src,survey_version,answers,page_url,user_agent,referrer,lang" && body.survey_version === "v3-full-25q" && body.answers.a1 === "Independent practice", body && body.survey_version);
-    ok("sheet: not one request to app.maulya.in (no counting either)", toApp.length === 0, toApp.join(" "));
-    await page.screenshot({ path: OUT + "/survey-sheet-done__360.png" });
-    // leaving part-way sends nothing extra in sheet mode
-    const page2 = await ctx.newPage();
-    await page2.route("https://app.maulya.in/**", (r) => { toApp.push(r.request().url()); r.abort(); });
-    await page2.route("https://script.google.com/**", (r) => { toSheet.push(r.request().postData()); r.fulfill(SHEET_OK); });
-    await page2.goto(BASE + "/survey/", { waitUntil: "networkidle" });
-    await answer(page2, 1, 3);
-    await page2.goto("about:blank"); await sleep(300);
-    ok("sheet: leaving part-way sends nothing anywhere", toApp.length === 0 && toSheet.length === 1);
-    fs.writeFileSync(OUT + "/requests-survey-sheet.json", JSON.stringify({ toApp, toSheetBodies: toSheet.map((x) => x && JSON.parse(x)) }, null, 1));
-    await ctx.close();
-  }
-
-  // =====================================================================================================
-  console.log('\n== 2 · sendTo = "server": the counting events and the answers go to Maulya\'s server, and not to the Sheet');
+  console.log("\n== 1 · the counting events and the answers go to Maulya's server, and not to the Sheet");
   {
     stub.reset();
-    const ctx = await newCtx({ base: STUB, sendTo: "server" });
+    const ctx = await newCtx({ base: STUB });
     const page = await ctx.newPage();
     await page.goto(BASE + "/survey/", { waitUntil: "networkidle" });
     await sleep(300);
@@ -123,7 +103,7 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
   }
   for (let k = 0; k < 4; k++) {
     stub.reset();
-    const ctx = await newCtx({ base: STUB, sendTo: "server" });
+    const ctx = await newCtx({ base: STUB });
     const page = await ctx.newPage();
     const toSheet = [];
     await page.route("https://script.google.com/**", (r) => { toSheet.push(1); r.abort(); });
@@ -148,14 +128,14 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
     ok(`run ${k}: no cookie, localStorage cleared after a good send`, await page.evaluate(() => document.cookie === "" && !localStorage.getItem("maulya_survey_v3_full")));
     if (k === 0) { await page.screenshot({ path: OUT + "/survey-server-done__360.png" }); fs.writeFileSync(OUT + "/requests-survey-server.json", JSON.stringify(stub.log.filter((x) => !x.preflight), null, 1)); }
     // leaving after a good send sends no partial
-    await page.goto("about:blank"); await sleep(300);
+    await leave(page, 300);
     ok(`run ${k}: leaving after a good send sends no partial`, posts(stub, "/responses").length === 1);
     await ctx.close();
   }
   {
     // a send that fails: 5xx, then a dropped connection; no answer lost; Try again works
     stub.reset(); stub.setMode("survey", "500");
-    const ctx = await newCtx({ base: STUB, sendTo: "server" });
+    const ctx = await newCtx({ base: STUB });
     const page = await ctx.newPage();
     await page.goto(BASE + "/survey/", { waitUntil: "networkidle" });
     await answer(page, 0);
@@ -182,20 +162,20 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
   {
     // leaving part-way: the answers so far, once, completed:false
     stub.reset();
-    const ctx = await newCtx({ base: STUB, sendTo: "server" });
+    const ctx = await newCtx({ base: STUB });
     const page = await ctx.newPage();
     await page.goto(BASE + "/survey/", { waitUntil: "networkidle" });
     const { expect } = await answer(page, 2, 3);
     await sleep(300);
     ok("part-way: nothing is posted while the person is still answering", posts(stub, "/responses").length === 0);
-    await page.goto("about:blank"); await sleep(500);
+    await leave(page, 500);
     let part = posts(stub, "/responses");
     ok("leaving part-way: one POST with completed:false and the three answers so far", part.length === 1 && part[0].body.completed === false && Object.keys(part[0].body.answers).length === 3 && part[0].problems.length === 0, part.length ? `${Object.keys(part[0].body.answers).join(",")}; ${part[0].problems.join(";")}` : "none");
     const exp = clean(expect);
     ok("the partial's answers are the contract's codes for the options chosen", part.length === 1 && Object.keys(exp).every((q) => part[0].body.answers[q] === exp[q]));
     await page.goto(BASE + "/survey/", { waitUntil: "networkidle" });
     await answer(page, 1, 2);
-    await page.goto("about:blank"); await sleep(500);
+    await leave(page, 500);
     ok("never more than once per visit: a second part-way leave sends nothing more", posts(stub, "/responses").length === 1);
     ok("the partial reached the server while the page was being left (sent with keepalive)", part.length === 1);
     fs.writeFileSync(OUT + "/requests-survey-partial.json", JSON.stringify(stub.log.filter((x) => !x.preflight), null, 1));

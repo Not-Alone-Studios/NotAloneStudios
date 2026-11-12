@@ -5,8 +5,8 @@
 // Nothing here is a new claim. build/tools/check-apply.mjs compares every one of them with that file by script (run it after
 // any edit here).
 // Lines that file does not give: the "Why it is free" paragraph (WHY_FREE below, approved by the founder 10 Nov 15:06), what is still
-// missing, a send that failed, the page while no Apps Script address is set, the no-script line.
-// The page's behaviour is in src/assets/apply.js; the answers go to early-access-apps-script/code.gs.
+// missing, a send that failed, the no-script line.
+// The page's behaviour is in src/assets/apply.js; the answers go to Maulya's server (MLP/SRK-122; the Apps Script way is gone).
 import { esc } from "../../build/md.mjs";
 
 // The sentences several replies share (the approved file calls them VISIT, RATE, CALC, INVOICE, TRACK).
@@ -37,7 +37,7 @@ export const SUPPORT_WHATSAPP = "99801 40777";
 export const SEND = "Send my application";
 // MLP/SRK-99 addendum 2: earlyAccess.phase "waitlist" replaces the start line with this one (the founder's A7).
 export const WAITLIST_LINE = "The first group is full. Join the waiting list and we'll write when places open.";
-// The one confirmation, for both ways of sending (sendTo "sheet" and "server"). The founder, Tue 10 Nov 2026 15:06 (SRK-101).
+// The one confirmation. The founder, Tue 10 Nov 2026 15:06 (SRK-101).
 export const CONFIRMATION = "Thank you. You're on the waiting list. We read every application and reply to everyone within a week, chosen or not.";
 // earlyAccess.phase "waitlist": the page's heading (the founder, Tue 10 Nov 2026 15:06).
 export const HEADING_WAITLIST = "Join Maulya's waiting list";
@@ -160,7 +160,7 @@ export const PARTS = [
 export const QUESTIONS = PARTS.flatMap((p) => p.questions);
 
 // MLP/SRK-99 addendum 1: the server contract's fixed names. Per question number: [key, [the value of each option, in the page's order], extras].
-// The words people read stay the founder's; only these values are sent to Maulya's server (sendTo "server"). A tick-all question's
+// The words people read stay the founder's; only these values are sent to Maulya's server. A tick-all question's
 // "Other" is the value "other" (22 and 23), with the typed text under keyOther. build/tools/contract.cjs holds the same table,
 // written out separately from the addendum, and the tests check the page's real requests against it.
 export const SERVER = {
@@ -200,12 +200,11 @@ for (const q of QUESTIONS) {
 
 // The lines the content file does not give. The founder (SRK-99) gave the two about sending, and 99801 40777 as the
 // WhatsApp for any fallback; "needed" and the no-script line are this lane's words.
+// (MLP/SRK-122: "Applications open shortly" and the Apps Script "couldn't send" lines are gone with the Apps Script way of sending.)
 export const SAYS = {
   noScript: `This form needs JavaScript. If it will not run for you, please write to us on WhatsApp: ${SUPPORT_WHATSAPP}.`,
   needed: "Still needed before you can send:",
-  notOpen: `Applications open shortly. Please write to us on WhatsApp: ${SUPPORT_WHATSAPP}.`,
-  failed: `We couldn't send this just now. Your answers are still here; please try again, or WhatsApp ${SUPPORT_WHATSAPP}.`,
-  // sendTo "server" (addendum 1): a network error or a 5xx
+  // a network error, a 5xx, or an apiBase that is not https://
   failedServer: `Not sent. Your answers are still on this screen. Please try again, or WhatsApp ${SUPPORT_WHATSAPP}.`,
   sending: "Sending…",
 };
@@ -253,13 +252,11 @@ function dataJson() {
     };
   }
   d.text = Object.fromEntries(QUESTIONS.filter((q) => q.type === "text" || q.type === "para").map((q) => [q.n, { optional: !!q.optional, input: q.input || "", text: q.text, key: q.key, max: q.max || 0 }]));
-  d.says = { needed: SAYS.needed, notOpen: SAYS.notOpen, sending: SAYS.sending, confirm: CONFIRMATION, failedServer: SAYS.failedServer };
-  d.failed = SAYS.failed;
+  d.says = { needed: SAYS.needed, sending: SAYS.sending, confirm: CONFIRMATION, failedServer: SAYS.failedServer };
   return JSON.stringify(d).replace(/</g, "\u003c");
 }
 
 export default ({ cfg, L }) => {
-  const url = String(cfg.earlyAccess.appsScriptUrl || "").trim();
   const waitlist = cfg.earlyAccess.phase === "waitlist";
   const dataText = dataJson();
   if (!cfg.earlyAccess.open) {
@@ -301,7 +298,7 @@ export default ({ cfg, L }) => {
       <div class="wrap apply-wrap">
         <noscript><div class="note"><p>${esc(SAYS.noScript)}</p></div></noscript>
         <div class="apply-done" id="apply-done" tabindex="-1" hidden role="status"><div class="note green"><p><strong>${esc(CONFIRMATION)}</strong></p></div></div>
-        <form class="apply" id="apply" novalidate data-endpoint="${esc(url)}" data-open="${cfg.earlyAccess.open ? "1" : "0"}" autocomplete="on">
+        <form class="apply" id="apply" novalidate data-open="${cfg.earlyAccess.open ? "1" : "0"}" autocomplete="on">
 ${parts}
           <div class="apply-send">
             <div class="hp" aria-hidden="true"><input type="text" id="website" name="website" value="" tabindex="-1" autocomplete="off" /></div>

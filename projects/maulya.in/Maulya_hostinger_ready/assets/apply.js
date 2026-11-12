@@ -4,13 +4,11 @@
 //  - "Send my application" stays off (aria-disabled, so a keyboard can still reach it and ask what is missing) until every
 //    question marked * is answered and the consent box is ticked, and the page says which are still needed. Pressed
 //    half-done it sends nothing and lists what is missing, each item a link to its question
-//  - WHERE THE ANSWERS GO follows the site's earlyAccess.sendTo (window.MaulyaEA.sendTo(), from src/assets/visit.js):
-//      "sheet"  (default): the Google Apps Script web app named in the form's data-endpoint (early-access-apps-script/code.gs):
-//               one q1..q27 JSON body, text/plain. While that address is empty nothing is sent and the page says so.
-//      "server": POST {apiBase}/api/v3/public/early-access/applications, the contract's keys and values:
-//               {"visit","answers":{...},"consent":true,"website":""}. 201 -> the confirmation; 422 early_access.missing -> the
-//               missing questions as links; 429 -> the server's message; a network error or 5xx -> "Not sent...".
-//    Either way a failed send keeps every answer on the screen. No application is lost silently.
+//  - WHERE THE ANSWERS GO (MLP/SRK-122): only to Maulya's server, POST {apiBase}/api/v3/public/early-access/applications, the contract's
+//    keys and values: {"visit","answers":{...},"consent":true,"website":""}. 201 -> the confirmation; 422 early_access.missing -> the
+//    missing questions as links; 429 -> the server's message; a network error or 5xx -> "Not sent...". The address is built in
+//    src/assets/visit.js (post()), which refuses anything that is not https:// (the page then shows the same "Not sent..." line).
+//    A failed send keeps every answer on the screen. No application is lost silently.
 //  - counting (visit.js, fire and forget): apply_started on the first answer, survey_done when the seven Part 1 questions are answered
 //  - "website" is a hidden trap field (aria-hidden, tabindex -1, off screen): a person never sees or reaches it
 (function () {
@@ -19,9 +17,7 @@
   var dataEl = document.getElementById("apply-data");
   if (!form || !dataEl) return;
   var D = JSON.parse(dataEl.textContent);
-  var EA = window.MaulyaEA || null; // visit.js; the form still works without it (sends to the Sheet, counts nothing)
-  var mode = function () { return EA && EA.sendTo() === "server" ? "server" : "sheet"; }; // read at send time
-  var endpointNow = function () { return form.getAttribute("data-endpoint") || ""; };
+  var EA = window.MaulyaEA || null; // visit.js; without it nothing can be sent, and the page says "Not sent..." with the answers kept
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var btn = $("#apply-btn"), consent = $("#consent"), missingEl = $("#apply-missing"), stateEl = $("#apply-state"), trap = $("#website");
@@ -96,20 +92,6 @@
     if (d.length === 12 && d.indexOf("91") === 0) d = d.slice(2);
     else if (d.length === 11 && d.charAt(0) === "0") d = d.slice(1);
     return d.length === 10 ? d : "";
-  }
-
-  // the Sheet's value for a question: the words people read (a list for tick-all)
-  function value(q) {
-    if (q.choice) {
-      var d = D[q.n], a = answers[q.n];
-      var list = a.picked.slice().sort(function (x, y) { return x - y; }).map(function (i) { return d.options[i].label; });
-      if (a.other) {
-        var t = ($("[data-other-text]", q.wrap).value || "").trim();
-        list.push(t ? "Other: " + t : "Other");
-      }
-      return d.kind === "one" ? (list[0] || "") : list;
-    }
-    return (q.field.value || "").trim();
   }
 
   function answered(q) {
@@ -239,21 +221,7 @@
     return { signal: ctl ? ctl.signal : undefined, clear: function () { clearTimeout(timer); } };
   }
 
-  // sendTo "sheet": one q1..q27 body to the Apps Script. text/plain keeps this a "simple" request: Apps Script does not answer a
-  // CORS preflight (the survey sends the same way)
-  function sendSheet() {
-    var payload = { timestamp_iso: new Date().toISOString(), form_version: "early-access-2026-11-10-27q", answers: {} };
-    qs.forEach(function (q) { payload.answers["q" + q.n] = value(q); });
-    begin();
-    function fail() { finish(); setState(D.failed); }
-    var t = withTimeout(25000);
-    fetch(endpointNow(), { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(payload), signal: t.signal })
-      .then(function (r) { return r.json(); })
-      .then(function (r) { t.clear(); if (!r || r.ok !== true) return fail(); succeeded(D.says.confirm); })
-      .catch(function () { t.clear(); fail(); });
-  }
-
-  // sendTo "server": the contract's body. bad: the questions the page itself still finds missing before sending.
+  // the contract's body. bad: the questions the page itself still finds missing before sending.
   function serverBody() {
     var b = { visit: EA.visit(), answers: {}, consent: true, website: trap ? trap.value : "" };
     var bad = [];
@@ -327,11 +295,9 @@
       setState(missingList(itemsFor(m))); // changed() clears the old message first; the list then stands under the button, links in Tab order
       return;
     }
-    var server = mode() === "server";
     if (trap && trap.value) { succeeded(D.says.confirm); return; } // the trap field was filled: a robot. Nothing is sent.
-    if (server) { if (!EA) { setState(D.says.failedServer); return; } sendServer(); return; }
-    if (!endpointNow()) { setState(D.says.notOpen); return; }
-    sendSheet();
+    if (!EA) { setState(D.says.failedServer); return; }
+    sendServer();
   }
   form.addEventListener("submit", submit);
   btn.addEventListener("click", function (e) { e.preventDefault(); submit(); });

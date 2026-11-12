@@ -38,8 +38,14 @@
   function isDown() { try { return sessionStorage.getItem(DOWN) === "1"; } catch (e) { return memDown; } }
   function setDown() { memDown = true; try { sessionStorage.setItem(DOWN, "1"); } catch (e) {} }
 
+  // https only (MLP/SRK-122): this is where every address to the server is built (events, applications, the Survey). If apiBase is
+  // not an https:// address nothing is sent: the promise is rejected, so a page treats it like a network error (apply.js shows its
+  // "Not sent..." line with the answers kept; a count fails quietly).
+  function isHttps(u) { return /^https:\/\/[^\/\s]/i.test(u); }
+
   function post(path, body, options) {
-    var o = { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), credentials: "omit", mode: "cors" };
+    if (!isHttps(apiBase())) return Promise.reject(new Error("apiBase is not an https:// address"));
+    var o ={ method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), credentials: "omit", mode: "cors" };
     if (options) for (var k in options) o[k] = options[k];
     return fetch(apiBase() + path, o);
   }
@@ -51,11 +57,12 @@
     busy = true;
     var e = queue.shift(), p;
     try { p = post("/api/v3/public/early-access/events", e, { keepalive: true }); } catch (x) { fail(); return; }
+    // (post() may return a rejected promise: the .catch(fail) below handles it)
     p.then(function (r) { busy = false; if (r && r.ok) pump(); else fail(); }).catch(fail);
   }
   function count(event) {
     try {
-      if (!event || seen[event] || !apiBase() || !window.fetch || isDown()) return;
+      if (!event || seen[event] || !isHttps(apiBase()) || !window.fetch || isDown()) return;
       seen[event] = true;
       queue.push({ visit: visit(), event: event, page: location.pathname });
       pump();

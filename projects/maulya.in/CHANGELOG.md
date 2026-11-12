@@ -1,5 +1,13 @@
 # Changelog - maulya.in
 
+## [2026-11-12] - The early-access page and the Survey send to Maulya's server; the Apps Script parts are out (MLP/SRK-122)
+- `earlyAccess.sendTo` is `"server"`; `apiBase` stays `https://app.maulya.in`. The application page sends only to `{apiBase}/api/v3/public/early-access/applications`; the built Survey sends only to `{apiBase}/api/v3/public/site-survey/responses`. Not uploaded: ARK uploads the zip after Deploy 14b is live.
+- Out for the application page: `earlyAccess.appsScriptUrl`, the build's empty-address WARNING, the "sheet" way of sending in `src/assets/apply.js` (and `data-endpoint`, `SAYS.notOpen` "Applications open shortly", `SAYS.failed`: they only came from the Apps Script way), the `early-access-apps-script/` folder, and its checks (`check-appsscript.cjs`, the code.gs part of `check-apply.mjs`). Nothing the page shows people changed: its 27 questions, replies, "Not sent" and 429 lines are the same.
+- Kept for a later task: `survey.appsScriptUrl` and the Survey's own Apps Script code. With `sendTo "server"` the build writes the Survey's address as `''`, so even if `visit.js` never loads the built Survey has nothing to call.
+- https only: `window.MaulyaEA.post()` (in `src/assets/visit.js`, where every address to the server is built) refuses an `apiBase` that is not `https://`; the application page then shows its existing "Not sent" line and keeps the answers, and the visit counting sends nothing. The build warns if `apiBase` is not https.
+- The build writes the zip with Windows' own `tar.exe` when there is no `zip` (a Windows machine).
+- Tests: new `build/tools/send-test.cjs` (jsdom, mocked `fetch`) and `build/tools/survey-send-test.cjs` (Chrome: the Survey never calls Google); `apply-site.cjs`, `server-site.cjs` and `survey-site.cjs` brought to the https-only server way.
+
 ## [2026-11-10] - The new Maulya logo everywhere on the site (MLP/SRK-109)
 - The founder's own vector files (from the app's `public/brand/`) are in `src/assets/brand/`: lockups, marks, app icons, `favicon.svg`, `favicon.ico`. Nothing redrawn. PNGs made from them: `maulya-icon-32.png`, `maulya-apple-touch-icon.png` (180), `maulya-icon-192.png`, `maulya-icon-512.png`.
 - Header: the lockup without the tagline (alt "Maulya"). Footer: the reverse lockup on the dark green. Survey intro card: the same header lockup. Tab icon: `favicon.svg` and the 32 px PNG; `apple-touch-icon`; schema.org `logo` is the 512 px icon; `/favicon.ico` is also built at the site root.

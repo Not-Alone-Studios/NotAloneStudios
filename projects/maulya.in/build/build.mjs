@@ -105,7 +105,10 @@ function buildSite(dir, { preview }) {
 
   // the survey: kept as it is (its own full-screen page); only its addresses come from the config
   let survey = fs.readFileSync(path.join(SRC, "survey", "index.html"), "utf8");
-  survey = survey.replace(/const APPS_SCRIPT_URL = '[^']*';/, `const APPS_SCRIPT_URL = '${cfg.survey.appsScriptUrl}';`)
+  // MLP/SRK-122: with sendTo "server" the Survey is built with no Google address at all, so even if the shared visit.js did not load
+  // (blocked, offline) its old Apps Script path has nothing to call: the built page can only ever send to apiBase.
+  const surveyScriptUrl = cfg.earlyAccess.sendTo === "server" ? "" : cfg.survey.appsScriptUrl;
+  survey = survey.replace(/const APPS_SCRIPT_URL = '[^']*';/, `const APPS_SCRIPT_URL = '${surveyScriptUrl}';`)
     .replace(/<a href="\/pilot\/\?src=maulya-survey-done" class="sv-btn sv-btn--primary">\s*Apply for early access →\s*<\/a>/,
       cfg.earlyAccess.open ? L.apply("sv-btn sv-btn--primary", "Apply for early access →") : `<span class="sv-btn sv-btn--secondary">Applications are closed</span>`)
     .replace('<a href="/updates/" class="sv-btn sv-btn--secondary">Read product notes</a>', '<a href="/blog/" class="sv-btn sv-btn--secondary">Read the blog</a>')
@@ -132,7 +135,13 @@ function buildSite(dir, { preview }) {
 function zip(folder, zipPath) {
   rm(zipPath);
   // the zip holds the folder itself, as the March zip did (MIGRATION.md)
-  execFileSync("zip", ["-rqX", zipPath, path.basename(folder)], { cwd: path.dirname(folder) });
+  try {
+    execFileSync("zip", ["-rqX", zipPath, path.basename(folder)], { cwd: path.dirname(folder) });
+  } catch (e) {
+    // MLP/SRK-122: a Windows machine has no `zip`. Windows' own bsdtar (System32\tar.exe, Windows 10 1803 and later) writes the same kind of zip.
+    if (e.code !== "ENOENT" || process.platform !== "win32") throw e;
+    execFileSync(path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe"), ["-a", "-c", "-f", zipPath, path.basename(folder)], { cwd: path.dirname(folder) });
+  }
 }
 
 // keep the zip that was live before this rebuild, once
@@ -161,11 +170,11 @@ console.log(`  Maulya_preview_all_posts.zip ${size(path.join(ROOT, "Maulya_previ
 const ea = cfg.earlyAccess;
 console.log(`  App sign-in: ${links(cfg).signIn}`);
 console.log(`  "Apply for early access": ${!ea.open ? "CLOSED (open: false): the buttons say \"Applications are closed\"" : (String(ea.formUrl || "").trim() || "/early-access/apply/") + " (the site's own application page, same tab)"}`);
-const server = ea.sendTo === "server";
 console.log(`  Phase: ${ea.phase === "waitlist" ? 'WAITLIST (the buttons read "Join the waiting list")' : "open"}`);
-console.log(`  Applications and the Survey are sent to: ${server ? `MAULYA'S SERVER, ${String(ea.apiBase || "").replace(/[/]$/, "")} (sendTo "server")` : `the Google Sheet: ${String(ea.appsScriptUrl || "").trim() || "NOWHERE YET (earlyAccess.appsScriptUrl is empty)"} (sendTo "sheet")`}`);
+console.log(`  Applications${ea.sendTo === "server" ? " and the Survey" : ""} are sent to: MAULYA'S SERVER, ${String(ea.apiBase || "").replace(/[/]$/, "")}${ea.sendTo === "server" ? ' (sendTo "server")' : ' (the Survey alone is set to its Apps Script: sendTo is not "server")'}`);
 console.log(`  Visit counting on the early-access pages: ${String(ea.apiBase || "").trim() ? `to ${String(ea.apiBase).replace(/[/]$/, "")}, only once that server answers` : "OFF (earlyAccess.apiBase is empty)"}`);
-if (ea.open && !server && !String(ea.appsScriptUrl || "").trim()) {
+// https only: the pages refuse to send to any other address (src/assets/visit.js), so a wrong apiBase would collect nothing: say so now.
+if (!/^https:\/\/[^/\s]/i.test(String(ea.apiBase || "").trim())) {
   const bar = "!".repeat(78);
-  console.warn(`\n${bar}\n!! WARNING: earlyAccess.appsScriptUrl in site.config.mjs is EMPTY.\n!! /early-access/apply/ shows the form, but "Send my application" says applications open shortly and\n!! nothing is sent: NO APPLICATION IS COLLECTED. Deploy early-access-apps-script/code.gs in Google\n!! (as a web app, "Anyone"), paste its /exec address into site.config.mjs, run \`node build/build.mjs\`\n!! again, and only then upload the zip.\n${bar}\n`);
+  console.warn(`\n${bar}\n!! WARNING: earlyAccess.apiBase in site.config.mjs is not an https:// address (${JSON.stringify(ea.apiBase)}).\n!! The pages will refuse to send, and no application is collected. Fix it and run \`node build/build.mjs\` again.\n${bar}\n`);
 }
