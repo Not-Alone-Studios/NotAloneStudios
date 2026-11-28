@@ -178,7 +178,7 @@ export default ({ L, shot, latest, card, cfg }) => ({
     <section class="closing on-body">
       <div class="wrap">
         <h2>Bring your firm's files into one place.</h2>
-        <p class="lead">We are choosing 10 to 15 valuation firms from the applications. They use Maulya free for six weeks, in return for real use and feedback.</p>
+        <p class="lead">${cfg.earlyAccess.soon ? "When early access opens, we will choose 10 to 15 valuation firms from the applications." : "We are choosing 10 to 15 valuation firms from the applications."} They use Maulya free for six weeks, in return for real use and feedback.</p>
         <ol class="after-apply" aria-label="What happens after you apply">
           <li><b>You apply</b><span>with your firm's details.</span></li>
           <li><b>We choose 10 to 15 firms</b><span>and write to each firm we choose.</span></li>

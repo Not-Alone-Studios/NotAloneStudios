@@ -9,8 +9,10 @@ export function links(cfg) {
     signIn: app + cfg.app.signInPath,
     signUp,
     // MLP/ARK-683: every "Apply for early access" button. MLP/ARK-719: it opens the site's own application page.
-    apply: (cls = "btn btn-gold", label = "Apply for early access") => {
+    // MLP/ARK-1221: earlyAccess.soon shows `soon` instead (the header passes a short form: the full sentence wraps its menu at 1024 px).
+    apply: (cls = "btn btn-gold", label = "Apply for early access", soon = "Early access will be available soon") => {
       const ea = cfg.earlyAccess;
+      if (ea.soon) return `<span class="btn-closed">${soon}</span>`;
       if (!ea.open) return `<span class="btn-closed">Applications are closed</span>`;
       const form = String(ea.formUrl || "").trim() || "/early-access/apply/";
       return `<a class="${cls}" href="${esc(form)}">${label}</a>`;
@@ -91,7 +93,7 @@ export function page(cfg, opts) {
         <nav class="nav" aria-label="Main">${navLinks}</nav>
         <div class="nav-actions">
           <a class="btn btn-quiet" href="${L.signIn}">Sign in</a>
-          ${L.apply("btn btn-gold")}
+          ${L.apply("btn btn-gold", undefined, "Early access soon")}
         </div>
       </div>
     </div>

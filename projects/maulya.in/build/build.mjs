@@ -105,7 +105,8 @@ function buildSite(dir, { preview }) {
   let survey = fs.readFileSync(path.join(SRC, "survey", "index.html"), "utf8");
   survey = survey.replace(/const APPS_SCRIPT_URL = '[^']*';/, `const APPS_SCRIPT_URL = '${cfg.survey.appsScriptUrl}';`)
     .replace(/<a href="\/pilot\/\?src=maulya-survey-done" class="sv-btn sv-btn--primary">\s*Apply for early access →\s*<\/a>/,
-      cfg.earlyAccess.open ? L.apply("sv-btn sv-btn--primary", "Apply for early access →") : `<span class="sv-btn sv-btn--secondary">Applications are closed</span>`)
+      cfg.earlyAccess.soon ? `<span class="sv-btn sv-btn--secondary">Early access will be available soon</span>` // MLP/ARK-1221
+        : cfg.earlyAccess.open ? L.apply("sv-btn sv-btn--primary", "Apply for early access →") : `<span class="sv-btn sv-btn--secondary">Applications are closed</span>`)
     .replace('<a href="/updates/" class="sv-btn sv-btn--secondary">Read product notes</a>', '<a href="/blog/" class="sv-btn sv-btn--secondary">Read the blog</a>');
   write(path.join(dir, "survey", "index.html"), survey);
   sitemap.push("/survey/");
@@ -154,9 +155,9 @@ console.log(`  Maulya_hostinger_ready.zip   ${size(path.join(ROOT, "Maulya_hosti
 console.log(`  Maulya_preview_all_posts.zip ${size(path.join(ROOT, "Maulya_preview_all_posts.zip"))} (all ${prev.posts} posts, not for upload)`);
 const ea = cfg.earlyAccess;
 console.log(`  App sign-in: ${links(cfg).signIn}`);
-console.log(`  "Apply for early access": ${!ea.open ? "CLOSED (open: false): the buttons say \"Applications are closed\"" : (String(ea.formUrl || "").trim() || "/early-access/apply/") + " (the site's own application page, same tab)"}`);
+console.log(`  "Apply for early access": ${ea.soon ? "SOON (soon: true): the buttons and /early-access/apply/ say \"Early access will be available soon\"; no application is taken" : !ea.open ? "CLOSED (open: false): the buttons say \"Applications are closed\"" : (String(ea.formUrl || "").trim() || "/early-access/apply/") + " (the site's own application page, same tab)"}`);
 console.log(`  Applications are sent to: ${String(ea.appsScriptUrl || "").trim() || "NOWHERE YET (earlyAccess.appsScriptUrl is empty)"}`);
-if (ea.open && !String(ea.appsScriptUrl || "").trim()) {
+if (ea.open && !ea.soon && !String(ea.appsScriptUrl || "").trim()) {
   const bar = "!".repeat(78);
   console.warn(`\n${bar}\n!! WARNING: earlyAccess.appsScriptUrl in site.config.mjs is EMPTY.\n!! /early-access/apply/ shows the form, but "Send my application" says sending opens soon and that\n!! nothing was sent: NO APPLICATION IS COLLECTED. Deploy early-access-apps-script/code.gs in Google\n!! (as a web app, "Anyone"), paste its /exec address into site.config.mjs, run \`node build/build.mjs\`\n!! again, and only then upload the zip.\n${bar}\n`);
 }

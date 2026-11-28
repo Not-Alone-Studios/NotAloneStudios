@@ -23,9 +23,14 @@ export default {
     //                   EMPTY until ARK deploys the script in Google (with chat #31B): while it is empty the page shows the form,
     //                   but at "Send my application" it says sending opens soon and that nothing was sent. The build warns.
     //   open:           false turns every button into the words "Applications are closed" (when the 10 to 15 are chosen).
+    //   soon:           MLP/ARK-1221 (ARK, Sat 28 Nov 22:18: "update the current maulya.in to give prompt as to early access will
+    //                   be available soon"): true turns every button into the words "Early access will be available soon",
+    //                   and /early-access/apply/ shows those words in place of the form. No application is taken.
+    //                   Set it back to false (and rebuild) when applications open.
     formUrl: "/early-access/apply/",
     appsScriptUrl: "",
     open: true,
+    soon: true,
   },
 
   survey: {

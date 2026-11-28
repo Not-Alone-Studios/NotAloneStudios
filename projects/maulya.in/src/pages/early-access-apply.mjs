@@ -205,6 +205,19 @@ export default ({ cfg }) => {
   const url = String(cfg.earlyAccess.appsScriptUrl || "").trim();
   const mail = cfg.site.supportEmail;
   const dataText = dataJson(mail);
+  if (cfg.earlyAccess.soon) {
+    // MLP/ARK-1221 (ARK, Sat 28 Nov 22:18): no application is taken now; the page keeps its address and says so
+    return {
+      path: "/early-access/apply/", title: "Early access will be available soon", noindex: true,
+      description: "Early access to Maulya will be available soon.",
+      body: `
+    <section class="page-head on-body"><div class="wrap">
+      <span class="kicker">Early access</span><h1>Early access will be available soon</h1>
+      <div class="actions"><a class="btn btn-line" href="/early-access/">How early access will work</a></div>
+    </div></section>
+`,
+    };
+  }
   if (!cfg.earlyAccess.open) {
     // earlyAccess.open: false (the 10 to 15 are chosen): the page keeps its address but takes no applications
     return {
