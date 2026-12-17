@@ -3,36 +3,38 @@
 // MLP/ARK-693: office staff and assistant valuer lines follow Shrinivas's train (SRK-84 who checks a visit; SRK-86 R2 the
 // whole form for office staff, the rates with the valuer; R5 approve in one press; R6 who prints; R8 payment at hand-over).
 
+import { FOUNDING_FREE, TRIAL } from "./words.mjs";
+
 const JOBS = [
   {
     id: "owner", name: "Owner",
     line: "Sees every file, the money and the team, and looks after the firm's Maulya plan.",
     does: ["Sees what needs them first on Home: reports to approve, files not given to anyone, payments late.", "Approves and finalises reports as the registered valuer.", "Brings the team in and gives each person their job.", "Looks after the firm's Maulya plan in Settings."],
-    pic: ["desk-home-owner", "The owner's Home with reports to approve and files to give out."],
+    pic: ["desk-home-owner", "The owner's Home with two reports to approve, each with a Read report button, and files to give out."],
   },
   {
     id: "associate", name: "Associate valuer",
     line: "Sees every file, the money and the team. Everything except the subscription.",
     does: ["Works across all the firm's files, like the owner.", "Checks, approves and finalises reports.", "Sees the money and the team."],
-    pic: ["desk-home-associate", "Home for an associate valuer."],
+    pic: ["desk-home-associate", "Home for an associate valuer, with the files longest waiting first."],
   },
   {
     id: "assistant", name: "Assistant valuer",
     line: "Sees every file at every stage. Makes files, gives them out, visits, enters figures and prepares reports.",
     does: ["Makes files and gives them to the right person.", "Goes on site visits, and checks a visit sent to them.", "Enters the valuation figures and prepares and makes reports.", "Approves a report sent to them to check."],
-    pic: ["desk-home-assistant", "Home for an assistant valuer."],
+    pic: ["desk-home-assistant", "Home for an assistant valuer, with the files longest waiting first and what to do on each."],
   },
   {
     id: "office", name: "Office staff",
     line: "Makes files, gives site visits, prepares the report and hands it over. Sees the files they make and the files given to them.",
     does: ["Enters a new file once, as it comes in.", "Gives out the site visit.", "Fills the report form and makes the report; the prevailing rate and the adopted rate stay with the valuer.", "Prints, signs and hands over the report when the valuer chooses them, and records the payment at hand-over.", "Never approves or finalises: that stays with the valuer."],
-    pic: ["desk-home-office-staff", "Home for office staff, with the files waiting at the desk."],
+    pic: ["desk-home-office-staff", "Home for office staff, with readouts for Approval, Visit to check, Visits today and Approved, and the files longest waiting first."],
   },
   {
     id: "engineer", name: "Site engineer",
     line: "Sees the files given to them, for the site visit.",
     does: ["Accepts or declines a visit on the phone.", "Finds the site, meets the contact, and checks the site in steps.", "Takes the photos the report needs; each is kept on the phone, then sent by itself."],
-    pic: ["phone-home-site-engineer", "The site engineer's Home on a phone with visits to accept.", true],
+    pic: ["phone-home-site-engineer", "The site engineer's Home on a phone with two visits waiting for a yes, each with Accept and Decline.", true],
   },
   {
     id: "admin", name: "Admin",
@@ -78,7 +80,8 @@ export default ({ L, shot }) => ({
     </section>
     <section class="closing on-body">
       <div class="wrap">
-        <h2>Early access is free for six weeks.</h2>
+        <h2>${FOUNDING_FREE}</h2>
+        <p class="lead">${TRIAL}</p>
         <div class="actions">${L.apply("btn btn-gold")}<a class="btn btn-line" href="/pricing/">See the prices</a></div>
       </div>
     </section>

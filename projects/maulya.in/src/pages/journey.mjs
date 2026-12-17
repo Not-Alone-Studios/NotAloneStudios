@@ -12,12 +12,15 @@
 //           the payment is taken at hand-over (R8). No approving your own report.
 //   SRK-89: a file closes by itself when handed over and paid ("✓ Complete").
 //   SRK-90: the floors the engineer records on the phone are kept as the actual built-up area.
+// MLP/ARK-1847 (Thu 17 Dec 2026): the seven places carry the names the app shows today (Shrinivas's, SRK-98, 10 Nov): New, Site visit,
+// Visit to check, Reporting, Approval, Approved, Handed over (apps/web/src/pages/assignments/queue/copy.ts:27-37 at production's e14366872).
+// Every quoted "On the screen" line was found in the app's code at e14366872 (Lane LW checked each, 17 Dec).
 // Nothing here is a feature the app doesn't have. The app never says "seal", so neither does this.
 // The moving card is decoration (aria-hidden): the list carries every word, with or without the script or motion.
 
 export const JOURNEY = [
   {
-    place: "Not started",
+    place: "New",
     title: "A new file, made once",
     text: "The office makes the file as it comes in: who sent it, the bank and branch, the property and the borrower, and where it is. Choose the bank and the kind of property, and the file lists the documents this bank will need. Then the site visit is given to someone.",
     said: ["Documents this bank will need", "Give it to someone"],
@@ -25,7 +28,7 @@ export const JOURNEY = [
     card: ["File opened", "Give it to someone"],
   },
   {
-    place: "At site",
+    place: "Site visit",
     title: "The site visit, on the phone",
     text: "The site engineer accepts the visit, finds the site, meets the contact and checks the site in steps. Each photo the report needs is kept on the phone first, then goes to the office by itself. The floors measured on the phone are kept as the actual built-up area.",
     said: ["Done at the site", "Who should check this visit?"],
@@ -33,7 +36,7 @@ export const JOURNEY = [
     card: ["Given to the site engineer for the site visit", "Done at the site"],
   },
   {
-    place: "Waiting at desk",
+    place: "Visit to check",
     title: "The visit is checked",
     text: "The visit goes to the person the engineer chose: the owner or an assistant valuer. They see what came in from the site, then accept the visit, or send it back to the site engineer to be corrected. No visit skips the check.",
     said: ["Check the site visit", "Accept the visit"],
@@ -41,7 +44,7 @@ export const JOURNEY = [
     card: ["Site work sent in", "Check the site visit"],
   },
   {
-    place: "At desk",
+    place: "Reporting",
     title: "Make the report",
     text: "The report form comes in groups, with starting answers from the file, the enclosures from its documents, and the valuer's details from Settings. Office staff can fill the whole form; the prevailing rate and the adopted rate stay with the valuer. The report is made in the bank's format, as a Word file and its PDF, then sent to be checked.",
     said: ["Make the report", "Next: they read it and approve it."],
@@ -49,7 +52,7 @@ export const JOURNEY = [
     card: ["Site work checked", "Make the report"],
   },
   {
-    place: "With the valuer",
+    place: "Approval",
     title: "Approve the report, in one press",
     text: "The valuer reads the report: the preview, the Word file or the PDF. One press approves it, and the same question asks who prints, signs and hands it over. Or the valuer sends it back with a note. Nobody approves their own report.",
     said: ["Approve the report", "Who prints, signs and hands it over?"],
@@ -58,7 +61,7 @@ export const JOURNEY = [
     equals: true,
   },
   {
-    place: "Ready to go",
+    place: "Approved",
     title: "Print, sign and hand over",
     text: "The person the valuer chose prints the report, signs it and hands it over, marking each step on the file. At hand-over the file shows the bill, what has been received and what is still owed, and the payment is recorded there: who paid, how, and how much.",
     said: ["Mark it printed", "Mark it signed", "Mark it handed over", "Record a payment"],
@@ -66,7 +69,7 @@ export const JOURNEY = [
     card: ["The report is approved.", "Mark it printed"],
   },
   {
-    place: "Delivered",
+    place: "Handed over",
     title: "Handed over, paid, and kept",
     text: "When the report is handed over and nothing is owed, the file closes by itself. The report stays with its file, with the photos, the documents and who did what, so it can be found when a bank asks about it months later.",
     said: ["✓ Complete"],

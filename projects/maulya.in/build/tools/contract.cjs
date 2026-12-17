@@ -2,6 +2,10 @@
 // (src/pages/early-access-apply.mjs SERVER, src/survey/index.html CODES), so the tests can check the page against it.
 // Source: PROMPT_LANE_A_SRK99_ADDENDUM_SERVER_CONTRACT.md §2 (ARK's plan §3 to 4) and ADDENDUM2 §2. Do not change a name here
 // without the server's owner: these names are fixed. build/tools/stub-server.cjs uses the validators.
+// MLP/ARK-1847 (Lane LW, Thu 17 Dec 2026): brought to the server's 28 questions (Shrinivas's D43, Sat 14 Nov 10:45): "age_group" (Part 2, right
+// after years_in_practice) and "other_lender_kinds" (tick all, required, "none" stands alone) replace "other_lenders". Source of the names:
+// services/api/app/services/early_access/answers.py (Deploy 20's block, 1816-l3-d20-block, `PERSON_CHOICES`, `LISTS`, `ALONE`). And the
+// launch status (STATUS below): GET /api/v3/public/early-access/status -> {"open": bool, "opened_at": str | null}, nothing else (main chat #42).
 const UUID4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
 const EVENTS = ["ea_view", "apply_view", "apply_started", "survey_done", "site_survey_view", "site_survey_started", "site_survey_done"];
@@ -20,12 +24,13 @@ const APPLICATION = {
   whatsapp: { digits: 10 },
   place: { text: 120 },
   years_in_practice: { one: ["under_3", "3_10", "over_10"] },
+  age_group: { one: ["under_30", "30_39", "40_44", "45_plus"] },
   firm_name: { text: 160 },
   people_on_files: { one: ["just_me", "2_5", "6_15", "more_than_15"] },
   team: { many: ["assistant_valuers", "site_engineers", "office_staff", "associates"] },
   files_per_month: { one: ["under_10", "10_30", "30_60", "over_60"] },
   nationalised_banks: { one: ["none", "1_2", "3_5", "6_or_more"] },
-  other_lenders: { one: ["none", "1_2", "3_5", "6_or_more"] },
+  other_lender_kinds: { many: ["cooperative", "private", "nbfc_hfc", "none"], alone: "none" },
   districts: { one: ["1", "2_3", "4_6", "more_than_6"] },
   property_types: { many: ["houses", "flats", "plots", "commercial", "industrial", "agricultural_land"] },
   report_method: { one: ["word_templates", "excel", "other_software", "someone_else_types"] },
@@ -49,11 +54,24 @@ function checkAnswers(table, answers, problems, label) {
     if (rule.one) { if (!rule.one.includes(v)) problems.push(`${label}: "${k}" = ${JSON.stringify(v)} is not one of ${rule.one.join("/")}`); }
     else if (rule.many) {
       if (!Array.isArray(v) || !v.length || v.some((x) => !rule.many.includes(x)) || new Set(v).size !== v.length) problems.push(`${label}: "${k}" = ${JSON.stringify(v)} is not a list of ${rule.many.join("/")}`);
+      else if (rule.alone && v.includes(rule.alone) && v.length > 1) problems.push(`${label}: "${k}" has "${rule.alone}" ticked with another choice`);
     } else if (rule.text !== undefined) { if (typeof v !== "string" || v.length > rule.text) problems.push(`${label}: "${k}" is not text of at most ${rule.text} characters`); }
     else if (rule.email) { if (typeof v !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) problems.push(`${label}: "${k}" is not an email address`); }
     else if (rule.digits) { if (typeof v !== "string" || !new RegExp("^\\d{" + rule.digits + "}$").test(v)) problems.push(`${label}: "${k}" is not ${rule.digits} digits`); }
   }
 }
+
+// The launch status (MLP/ARK-1847): exactly these two keys. `open` is the only thing the site acts on.
+function validateStatus(b) {
+  const p = [];
+  if (!b || typeof b !== "object" || Array.isArray(b)) return ["status: body is not an object"];
+  if (typeof b.open !== "boolean") p.push("status: open is not true/false");
+  if (!("opened_at" in b) || !(b.opened_at === null || typeof b.opened_at === "string")) p.push("status: opened_at is not a string or null");
+  const extra = Object.keys(b).filter((k) => !["open", "opened_at"].includes(k));
+  if (extra.length) p.push("status: unexpected keys " + extra.join(","));
+  return p;
+}
+const STATUS_PATH = "/api/v3/public/early-access/status";
 
 function validateEvent(b) {
   const p = [];
@@ -125,4 +143,4 @@ function validateSurvey(b, rawLength) {
   return p;
 }
 
-module.exports = { UUID4, EVENTS, APPLICATION, SURVEY, SURVEY_VERSION, validateEvent, validateApplication, validateSurvey };
+module.exports = { UUID4, EVENTS, APPLICATION, SURVEY, SURVEY_VERSION, STATUS_PATH, validateEvent, validateApplication, validateSurvey, validateStatus };

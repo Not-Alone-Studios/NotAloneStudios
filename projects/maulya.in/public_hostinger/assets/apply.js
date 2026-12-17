@@ -11,6 +11,12 @@
 //    A failed send keeps every answer on the screen. No application is lost silently.
 //  - counting (visit.js, fire and forget): apply_started on the first answer, survey_done when the seven Part 1 questions are answered
 //  - "website" is a hidden trap field (aria-hidden, tabindex -1, off screen): a person never sees or reaches it
+//  - MLP/ARK-1847, THE LAUNCH SWITCH (main chat #42's contract): when the page opens it reads GET {apiBase}/api/v3/public/early-access/status
+//    -> {"open": bool, "opened_at": str|null}. open === false: the form is hidden and the page says early access opens soon. open === true,
+//    or ANYTHING else (no answer, an error, a slow server, an answer that is not that shape, a blocked script): the form is shown. The
+//    only thing that hides the form is the server saying, in plain JSON, that early access is closed. Never lose an applicant.
+//  - MLP/ARK-1847, D43 (a): a choice marked alone ("None" under "Which other lenders ...") cannot be ticked with another choice: ticking it
+//    clears the others, ticking another clears it. (The server refuses the two together as well: early_access.missing + not_alone.)
 (function () {
   "use strict";
   var form = document.getElementById("apply");
@@ -78,6 +84,12 @@
             var at = a.picked.indexOf(i);
             if (at === -1) a.picked.push(i); else a.picked.splice(at, 1);
             b.setAttribute("aria-pressed", String(at === -1));
+            if (at === -1) { // D43 (a): "None" stands alone
+              var mine = d.options[i].alone;
+              a.picked = a.picked.filter(function (j) { return j === i || (!mine && !d.options[j].alone); });
+              btns.forEach(function (x) { if (x.hasAttribute("data-i")) x.setAttribute("aria-pressed", String(a.picked.indexOf(+x.getAttribute("data-i")) !== -1)); });
+              if (mine && a.other) { a.other = false; var ob = $("[data-other]", q.wrap); if (ob) ob.setAttribute("aria-pressed", "false"); if (otherBox) otherBox.hidden = true; }
+            }
           }
         }
         showReply(q);
@@ -303,4 +315,36 @@
   btn.addEventListener("click", function (e) { e.preventDefault(); submit(); });
 
   changed();
+
+  // ---- the launch switch (MLP/ARK-1847). The markup starts in data-state "checking" only when JavaScript runs (css: .js); a six-second timer
+  // in the page itself opens it if this script never gets that far, so the form can never stay hidden by a stuck check.
+  var door = document.getElementById("apply-door");
+  function setDoor(state) {
+    if (!door) return;
+    door.setAttribute("data-state", state);
+    var closed = state === "closed";
+    var soon = document.getElementById("door-soon");
+    if (soon) soon.hidden = !closed;
+    document.body.classList.toggle("door-closed", closed);
+    if (closed) {
+      var h1 = document.getElementById("apply-h1");
+      if (h1) h1.textContent = D.says.soonTitle;
+      document.title = D.says.soonTitle + " | Maulya";
+    }
+  }
+  if (door && door.getAttribute("data-state") === "checking") {
+    var settled = false;
+    var settle = function (state) { if (!settled) { settled = true; setDoor(state); } };
+    setTimeout(function () { settle("open"); }, 4000); // whatever the browser does with the abort signal: the form is never kept back longer than this
+    try {
+      if (!EA || !EA.get) { settle("open"); }
+      else {
+        var tmo = withTimeout(4000);
+        EA.get(door.getAttribute("data-status-path") || "/api/v3/public/early-access/status", { signal: tmo.signal })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) { tmo.clear(); settle(j && j.open === false ? "closed" : "open"); })
+          .catch(function () { tmo.clear(); settle("open"); });
+      }
+    } catch (e) { settle("open"); }
+  }
 })();

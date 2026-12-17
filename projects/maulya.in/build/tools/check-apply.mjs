@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// MLP/ARK-1847 (Lane LW, 17 Dec 2026): brought to the 28 questions and the 17 Dec lines of the content file ("Updates of 17 Dec 2026", each
+// with its founder's words): D43's two changes, the free-period lines, the consent and the privacy line without "one year". The overlay is
+// marked "17 Dec" below. Everything else is still compared with Shrinivas's approved words, as before.
 // MLP/ARK-719, rewritten for MLP/SRK-99: compares the early-access page's words with the founder's content file
 // (EARLY_ACCESS_FORM_CONTENT.md, kept beside this project), by script. Run after any edit to src/pages/early-access-apply.mjs,
 // and after `node build/build.mjs`:
@@ -38,13 +41,16 @@ const quoted = (re) => { const l = md.find((x) => re.test(x)); const m = l && l.
 const heading = field("Heading:");
 const button = field("Button:");
 const confLine = field("After sending (the confirmation):");
-const consent = (quoted(/\*\*The consent box\*\* reads/) || "").replace(/ \*$/, "");
-const startLine = quoted(/\*\*A line after the intro:\*\*/);
+let consent = (quoted(/\*\*The consent box\*\* reads/) || "").replace(/ \*$/, "");
+let startLine = quoted(/\*\*A line after the intro:\*\*/);
 const emailHint = (md.find((x) => /\*\*Under "Email"\*\*, the hint is/.test(x)) || "").match(/the hint is "(.*)"/)?.[1];
 const whatsapp = (md.find((x) => /\*\*The support WhatsApp\*\*/.test(x)) || "").match(/(\d{5} \d{5})/)?.[1];
-const privacyLine = quoted(/\*\*The Privacy page's early-access line:\*\*/);
+let privacyLine = quoted(/\*\*The Privacy page's early-access line:\*\*/);
 const introStart = md.findIndex((x) => x.startsWith("**Intro:**"));
 const intro = [];
+// ---- 17 Dec (MLP/ARK-1847): the lines the "Updates of 17 Dec 2026" section changes, read from the content file itself
+const u17 = (label) => { const l = md.find((x) => x.startsWith(`- **17 Dec ${label}:**`)); const m = l && l.match(/:\*\* "(.*?)"(?: \(|$)/); if (!m) { diffsEarly.push(`the content file has no "17 Dec ${label}" line`); return ""; } return m[1]; };
+const diffsEarly = [];
 for (let i = introStart + 1; i < md.length && (md[i].startsWith(">") || md[i] === ""); i++) if (md[i].startsWith(">") && md[i].replace(/^>\s?/, "").trim()) intro.push(md[i].replace(/^>\s?/, ""));
 
 const expectParts = [];
@@ -85,6 +91,27 @@ for (let i = 0; i < md.length; i++) {
     else for (const label of labels.split(" / ")) curQ.options.push({ label, reply: expandReply(after) });
   }
 }
+// ---- 17 Dec (MLP/ARK-1847): D43. A new Question 13 (age group) shifts every later number by one; Question 19 (other lenders, pick one) becomes 20 with a new
+// wording, tick all, "None" alone. The lines of the section "Updates of 17 Dec 2026" replace the free-period lines.
+{
+  const renum = {};
+  for (const [k, e] of Object.entries(expectQ)) { e.n = +k >= 13 ? +k + 1 : +k; renum[e.n] = e; }
+  const line = (label) => md.find((x) => x.startsWith(`- **17 Dec ${label}:**`)) || "";
+  const age = line("age group (D43 b)").match(/\(pick one; required\): (.+?)\. It has no reply/);
+  const lenders = line("other lenders (D43 a)").match(/"(Which other lenders[^"]*)" \(tick all that apply; required\): (.+?)\. "None" cannot/);
+  if (!age || !lenders) diffsEarly.push("the content file's 17 Dec age group / other lenders lines could not be read");
+  else {
+    renum[13] = { n: 13, text: "Your age group", kind: "one", options: age[1].split(" / ").map((label) => ({ label })), head: "", hint: "", other: false };
+    expectParts[1].qs.splice(expectParts[1].qs.findIndex((q) => q.n === 12) + 1, 0, renum[13]);
+    renum[20].text = lenders[1]; renum[20].kind = "many"; renum[20].options = lenders[2].split(" / ").map((label) => ({ label }));
+  }
+  for (const k of Object.keys(expectQ)) delete expectQ[k];
+  Object.assign(expectQ, renum);
+  n += 1;
+  consent = u17("consent"); startLine = u17("start line"); intro[1] = u17("intro paragraph 2"); privacyLine = u17("privacy line");
+  expectParts[4].sub = u17("part 5 line"); expectQ[25].text = u17("question 25");
+}
+const whyFree = u17("why it is free");
 const nQuestions = n;
 // "Text questions in a list" have their options in the bullet itself; tick-all questions' options come from the reply lines (above)
 
@@ -98,7 +125,9 @@ eq("confirmation (one constant; the founder's 15:06 answer, word for word)", mod
 eq("confirmation ends with the content file's line", mod.CONFIRMATION.endsWith(" " + confLine), true);
 eq("there is no second confirmation constant", "CONFIRMATION_SERVER" in mod, false);
 eq("waiting-list heading (the founder, 15:06)", mod.HEADING_WAITLIST, "Join Maulya's waiting list");
-eq("'Why is it free?' paragraph (approved 15:06, word for word)", mod.WHY_FREE, "Why is it free? We want honest feedback from real valuation offices. Maulya is free for the firms we choose, for six weeks to start. For firms that reply regularly with their feedback, we will keep extending it until 31 March 2027. We do not ask for a card or any payment, and your firm's files and data stay your firm's own.");
+for (const d of diffsEarly) diffs.push(d);
+eq("'Why is it free?' paragraph (17 Dec: D42, ARK; the rest as approved 10 Nov 15:06)", mod.WHY_FREE, whyFree);
+eq("the page says no 'six weeks' and no '16 November' anywhere in its words", /six weeks|16 November|kept for one year/.test(JSON.stringify([mod.INTRO, mod.START_LINE, mod.WHY_FREE, mod.CONSENT, mod.PARTS.map((p) => [p.title, p.sub, p.questions.map((q) => q.text)])])), false);
 eq("support WhatsApp", mod.SUPPORT_WHATSAPP, whatsapp);
 eq("failed-send line names the WhatsApp", mod.SAYS.failedServer.includes(whatsapp), true);
 eq("the Apps Script lines are gone (SAYS.notOpen, SAYS.failed)", "notOpen" in mod.SAYS || "failed" in mod.SAYS, false);
@@ -110,8 +139,8 @@ expectParts.forEach((p, i) => {
   eq(`part ${i + 1} title`, g.title, p.title); eq(`part ${i + 1} line`, g.sub, p.sub);
   eq(`part ${i + 1} questions`, g.questions.map((q) => q.n).join(","), p.qs.map((q) => q.n).join(","));
 });
-eq("number of questions in the file", nQuestions, 27);
-eq("number of questions on the page", mod.QUESTIONS.length, 27);
+eq("number of questions in the file", nQuestions, 28);
+eq("number of questions on the page", mod.QUESTIONS.length, 28);
 eq("the Email hint (Question 9)", (mod.QUESTIONS.find((q) => q.n === 9) || {}).hint, emailHint);
 let replies = 0;
 for (const q of mod.QUESTIONS) {
@@ -132,8 +161,14 @@ for (const q of mod.QUESTIONS) {
 }
 // the new district question: Part 3, straight after "Bank files per month", pick one, no reply
 const dq = mod.QUESTIONS.find((q) => q.text === "How many districts do you work in?");
-eq("districts question is Q17, straight after Bank files per month", dq && dq.n, 17);
-eq("districts question follows Bank files per month", (mod.QUESTIONS[15] || {}).text, "Bank files per month");
+eq("districts question is Q18 (Q17 before D43's age group), straight after Bank files per month", dq && dq.n, 18);
+eq("districts question follows Bank files per month", (mod.QUESTIONS[16] || {}).text, "Bank files per month");
+// D43 (a) and (b), 17 Dec
+const aq = mod.QUESTIONS.find((q) => q.key === "age_group"), lq = mod.QUESTIONS.find((q) => q.key === "other_lender_kinds");
+eq("age group is Q13, right after Years in practice", aq && aq.n, 13);
+eq("age group options (D43 b)", aq && aq.options.map((o) => o.label).join(" | "), "Under 30 | 30 to 39 | 40 to 44 | 45 and above");
+eq("other lenders is Q20, tick all, required, 'None' alone (D43 a)", lq && [lq.n, lq.type, !lq.optional, lq.options.map((o) => o.label + (o.alone ? "*" : "")).join(" | ")].join(" / "), "20 / many / true / Co-operative banks | Private banks | NBFCs and housing finance companies | None*");
+eq("the old 'other_lenders' key is gone", mod.QUESTIONS.some((q) => q.key === "other_lenders"), false);
 eq("districts options", dq && dq.options.map((o) => o.label).join(" | "), "1 | 2–3 | 4–6 | More than 6");
 eq("districts has no reply message", dq && dq.options.every((o) => !o.reply), true);
 
@@ -157,7 +192,7 @@ else {
   const textOf = (s) => un(s.replace(/<[^>]+>/g, "")).replace(/\s+/g, " ");
   const has = (what, t) => eq(`page shows ${what}`, textOf(html).includes(t.replace(/\s+/g, " ")), true);
   has(waitlistPhase ? "the waiting-list heading (phase waitlist)" : "the heading", waitlistPhase ? mod.HEADING_WAITLIST : heading);
-  eq("the page's h1 is the heading of this phase", textOf((html.match(/<h1>(.*?)<\/h1>/) || [])[1] || ""), waitlistPhase ? mod.HEADING_WAITLIST : heading);
+  eq("the page's h1 is the heading of this phase", textOf((html.match(/<h1[^>]*>(.*?)<\/h1>/) || [])[1] || ""), waitlistPhase ? mod.HEADING_WAITLIST : heading);
   eq("the page's <title> starts with the heading of this phase", un(((html.match(/<title>(.*?)<\/title>/) || [])[1] || "")).startsWith(waitlistPhase ? mod.HEADING_WAITLIST : heading), true);
   has("the consent line", consent); has(waitlistPhase ? "the waiting-list start line (phase waitlist)" : "the start line", waitlistPhase ? mod.WAITLIST_LINE : startLine); has("the button", button);
   has("the 'why it is free' draft", mod.WHY_FREE);
@@ -166,7 +201,7 @@ else {
   eq("the shipped data carries the one confirmation and no second one", data.says.confirm === mod.CONFIRMATION && !("confirmServer" in data.says), true);
   for (const p of expectParts) { has(`"${p.title}"`, p.title); has("its line", p.sub); for (const q of p.qs) has(`question ${q.n}`, `${q.n}. ${q.text}`); }
   for (const [num, e] of Object.entries(expectQ)) for (const o of e.options) eq(`page has a button "${o.label}" (Q${num})`, html.includes(`>${o.label.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}</button>`), true);
-  eq("every question has its own wrapper id (the missing list links to it)", [...html.matchAll(/id="qw(\d+)"/g)].map((m) => +m[1]).join(","), Array.from({ length: 27 }, (_, i) => i + 1).join(","));
+  eq("every question has its own wrapper id (the missing list links to it)", [...html.matchAll(/id="qw(\d+)"/g)].map((m) => +m[1]).join(","), Array.from({ length: 28 }, (_, i) => i + 1).join(","));
   eq("the trap field 'website' is hidden from people and screen readers", /<div class="hp" aria-hidden="true"><input type="text" id="website" name="website" value="" tabindex="-1" autocomplete="off" \/><\/div>/.test(html), true);
   eq("the apply page loads the shared visit script with apply_view", /<script src="\/assets\/visit\.js\?v=[^"]+" id="ea-visit" defer data-api-base="https:\/\/app\.maulya\.in" data-send-to="(sheet|server)" data-event="apply_view"><\/script>/.test(html), true);
   eq("the apply page names no tracker", /google-analytics|googletagmanager|gtag\(|fbq\(|doubleclick|plausible|hotjar/i.test(html), false);
@@ -197,7 +232,7 @@ eq("waiting-list start line (addendum 2)", mod.WAITLIST_LINE, "The first group i
     eq(`Q${q.n} (${q.key}) is required exactly as in the contract`, !q.optional, !rule.optional);
   }
   eq("every contract key is covered by a question (or is an other-text key)", Object.keys(contract.APPLICATION).filter((k) => !covered.has(k)).join(","), "");
-  eq("27 keys + 2 other-text keys in the contract", Object.keys(contract.APPLICATION).length, 29);
+  eq("28 keys + 2 other-text keys in the contract", Object.keys(contract.APPLICATION).length, 30);
 }
 
 // ---- the Privacy page: the founder's early-access line, shipped

@@ -1,3 +1,4 @@
+// MLP/ARK-1847 (Lane LW, 17 Dec 2026): now 28 questions (D43), the free-period words of 17 Dec, no "kept for one year" (D7).
 // MLP/ARK-719, updated by MLP/SRK-99 (the page is /early-access/, 27 questions): drives the early-access application page in a
 // browser and checks what it does.
 //   node apply-site.cjs <outdir> [base, default http://127.0.0.1:8768]
@@ -18,7 +19,7 @@ const fs = require("fs");
 const BASE = process.argv[3] || "http://127.0.0.1:8768";
 const OUT = process.argv[2];
 const PAGE = "/early-access/apply/";
-const N = 27;
+const N = 28; // MLP/ARK-1847: 28 questions (D43: age group is Q13; the lenders question is Q20; the questions after Q12 moved up by one)
 const WHATSAPP = "99801 40777";
 const APPS = "https://app.maulya.in/api/v3/public/early-access/applications"; // MLP/SRK-122: the only address the page sends the application to
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
@@ -35,8 +36,8 @@ async function fillAll(page, data, pick) {
     else if (i === 9) await w.locator("input").fill("test@example.com");
     else if (i === 10) await w.locator("input").fill("9000000000");
     else if (i === 11) await w.locator("input").fill("Testville, Karnataka");
-    else if (i === 13) await w.locator("input").fill("Test Valuers");
-    else if (i === 27) await w.locator("textarea").fill("=1+1 test");
+    else if (i === 14) await w.locator("input").fill("Test Valuers");
+    else if (i === 28) await w.locator("textarea").fill("=1+1 test");
   }
 }
 
@@ -55,7 +56,7 @@ async function fillAll(page, data, pick) {
     const data = JSON.parse(await page.evaluate(() => document.getElementById("apply-data").textContent));
 
     ok("one h1", (await page.locator("h1").count()) === 1, await page.locator("h1").innerText());
-    ok("the start line is under the intro", (await page.locator(".apply-start").innerText()).trim() === "The first firms start on 16 November and use Maulya free for six weeks.");
+    ok("the start line is under the intro", (await page.locator(".apply-start").innerText()).trim() === "Founding firms use Maulya free until 31 March 2027.");
     ok("the 'why it is free' paragraph is there (draft)", /^Why is it free\? We want honest feedback from real valuation offices\./.test((await page.locator(".apply-why").innerText()).trim()));
     ok(`${N} questions`, (await page.locator("[data-qwrap]").count()) === N);
     ok("no sideways scroll", await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
@@ -67,7 +68,7 @@ async function fillAll(page, data, pick) {
     ok("replies are role=status", (await page.locator(".reply[role=status]").count()) === Object.keys(data).filter((k) => /^\d+$/.test(k)).length);
     const small = await page.evaluate(() => [...document.querySelectorAll("a, button, input:not([type=checkbox]), textarea, .consent")].filter((e) => e.offsetParent && !e.closest("p, li, .hp")).map((e) => ({ t: (e.textContent || e.id || "").trim().slice(0, 24), h: Math.round(e.getBoundingClientRect().height), w: Math.round(e.getBoundingClientRect().width) })).filter((e) => e.h < 44));
     ok("no other control under 44 px tall", small.length === 0, JSON.stringify(small.slice(0, 4)));
-    ok("the consent line is the founder's words, with its *", await page.evaluate(() => { const s = document.querySelector(".consent > span"); return s.childNodes[0].textContent === "I agree that Maulya may contact me about early access and later about Maulya. My answers are used to choose early-access firms and are kept for one year." && s.querySelector(".req").textContent.trim() === "*"; }));
+    ok("the consent line is the founder's words, with its *", await page.evaluate(() => { const s = document.querySelector(".consent > span"); return s.childNodes[0].textContent === "I agree that Maulya may contact me about early access and later about Maulya. My answers are used to choose early-access firms." && s.querySelector(".req").textContent.trim() === "*"; }));
     await page.screenshot({ path: `${OUT}/apply-top__${w}.png`, fullPage: false });
 
     // the send button starts off and says what is missing
@@ -91,10 +92,10 @@ async function fillAll(page, data, pick) {
       }
     }
     ok(`${replies} pick-one replies show exactly their words, ${none} answers with no reply show nothing, one answer pressed at a time`, wrong.length === 0, wrong.join("; "));
-    const dq = data[17];
-    ok("Q17 (districts) has four answers and no reply to any", dq.options.map((o) => o.label).join("|") === "1|2–3|4–6|More than 6" && dq.options.every((o) => !o.reply));
+    const dq = data[18];
+    ok("Q18 (districts) has four answers and no reply to any", dq.options.map((o) => o.label).join("|") === "1|2–3|4–6|More than 6" && dq.options.every((o) => !o.reply));
     // tick all: one line per ticked option under a heading, "Other" opens a box and adds no line
-    for (const k of ["22", "23"]) {
+    for (const k of ["23", "24"]) {
       const d = data[k], q = page.locator(`[data-qwrap="${k}"]`);
       for (let i = 0; i < d.options.length; i++) await q.locator(".opt").nth(i).click();
       const lines = await q.locator(".reply li").allInnerTexts();
@@ -107,7 +108,7 @@ async function fillAll(page, data, pick) {
       await q.locator(".opt").nth(0).click();
       ok(`Q${k}: unticking removes its line`, (await q.locator(".reply li").count()) === d.options.length - 1);
     }
-    await page.locator('[data-qwrap="22"]').scrollIntoViewIfNeeded();
+    await page.locator('[data-qwrap="23"]').scrollIntoViewIfNeeded();
     await page.screenshot({ path: `${OUT}/apply-replies__${w}.png`, fullPage: false });
 
     // keyboard: Tab to a question's buttons, Space and Enter press one; the focus ring shows
@@ -129,7 +130,7 @@ async function fillAll(page, data, pick) {
     ok("pressing send half-done says what is still needed", head === "Still needed before you can send:", JSON.stringify(head));
     ok(`it lists every missing question (2–${N - 1}) and the consent box, each a link`, links.length === N - 2 + 1 && links[0].startsWith("2. ") && links[links.length - 2].startsWith(`${N - 1}. `), `${links.length} links; first "${links[0]}", last "${links[links.length - 1]}"`);
     ok("the last link is the box to agree", links[links.length - 1] === "The box to agree");
-    ok("Q27 (optional) is not listed as missing", !links.some((t) => t.startsWith("27. ")));
+    ok("Q28 (optional) is not listed as missing", !links.some((t) => t.startsWith("28. ")));
     ok("each link names its question", links.slice(0, -1).every((t) => /^\d+\. .{4,}/.test(t)));
     ok("every link is at least 44 px tall", await page.evaluate(() => [...document.querySelectorAll("#apply-state a")].every((a) => a.getBoundingClientRect().height >= 44)));
     ok("it sent nothing", early === 0);
@@ -173,7 +174,7 @@ async function fillAll(page, data, pick) {
     await page.locator("#apply-btn").click();
     await page.waitForFunction(() => /^Not sent\./.test(document.getElementById("apply-state").textContent), null, { timeout: 8000 });
     ok("a failed send says the founder's words", (await page.locator("#apply-state").innerText()) === `Not sent. Your answers are still on this screen. Please try again, or WhatsApp ${WHATSAPP}.`);
-    ok("a failed send keeps every answer", (await page.locator("#q13").inputValue()) === "Test Valuers" && (await page.locator('[data-qwrap="22"] .opt[aria-pressed=true]').count()) > 0 && (await page.locator("#consent").isChecked()));
+    ok("a failed send keeps every answer", (await page.locator("#q14").inputValue()) === "Test Valuers" && (await page.locator('[data-qwrap="23"] .opt[aria-pressed=true]').count()) > 0 && (await page.locator("#consent").isChecked()));
     ok("the button is back, with its words", (await page.locator("#apply-btn").innerText()) === "Send my application" && (await page.locator("#apply-btn").getAttribute("aria-disabled")) === "false");
     await page.screenshot({ path: `${OUT}/apply-failed__${w}.png`, fullPage: false });
 

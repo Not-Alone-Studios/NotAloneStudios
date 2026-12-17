@@ -9,7 +9,7 @@
 //    more is sent for the rest of the visit (a flag in sessionStorage), so a server that is not live yet is not hit by every page.
 //  - Each event is sent at most once per page load. No tracker of any other kind: no analytics, no pixel.
 //  - window.MaulyaEA offers: visit(), apiBase(), sendTo() (read live from the tag, so a page can follow the setting), count(event),
-//    post(path, body, options) for the pages' own sends to the server.
+//    post(path, body, options) for the pages' own sends to the server, and get(path, options) (MLP/ARK-1847) for the launch status.
 (function () {
   "use strict";
   var tag = document.getElementById("ea-visit");
@@ -50,6 +50,15 @@
     return fetch(apiBase() + path, o);
   }
 
+  // MLP/ARK-1847: a read, for the launch status (the application page asks whether early access is open). Same rules as post(): https only,
+  // no cookies, the answer is the caller's to read; a failure is the caller's to treat as "open" (never lose an applicant).
+  function get(path, options) {
+    if (!isHttps(apiBase())) return Promise.reject(new Error("apiBase is not an https:// address"));
+    var o = { method: "GET", credentials: "omit", mode: "cors", headers: { "Accept": "application/json" } };
+    if (options) for (var k in options) o[k] = options[k];
+    return fetch(apiBase() + path, o);
+  }
+
   var queue = [], busy = false, seen = {};
   function fail() { busy = false; queue = []; setDown(); }
   function pump() {
@@ -69,7 +78,7 @@
     } catch (e) { /* a count never shows anything and never stops anyone */ }
   }
 
-  window.MaulyaEA = { visit: visit, apiBase: apiBase, sendTo: sendTo, count: count, post: post };
+  window.MaulyaEA = { visit: visit, apiBase: apiBase, sendTo: sendTo, count: count, post: post, get: get };
   var first = tag.getAttribute("data-event");
   // The Survey counts only when it sends to the server (addendum 2); the early-access pages count whichever sendTo is set.
   if (first && (first.indexOf("site_survey") !== 0 || sendTo() === "server")) count(first);

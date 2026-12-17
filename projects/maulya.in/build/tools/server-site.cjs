@@ -1,3 +1,4 @@
+// MLP/ARK-1847 (Lane LW, 17 Dec 2026): 28 questions (D43), "None" stands alone, and section C, the launch switch (the stub answers the status).
 // MLP/SRK-99 addendum 1 and 2, updated for MLP/SRK-122: drives /early-access/ and /early-access/apply/ against build/tools/stub-server.cjs (a local
 // stand-in for Maulya's server) and records what the pages send. The built page sends only to https://app.maulya.in (sendTo "server");
 // the Apps Script ("sheet") way of sending is gone from the application page.
@@ -34,20 +35,28 @@ async function pointAt(ctx, { base }) {
   });
 }
 
+// which options run r picks. A tick-all question with a "stands alone" choice ("None", D43 a) is ticked as a person can: run 3 picks the alone
+// choice, an odd run picks every other choice, an even run picks one of the others.
+const picksFor = (d, r) => {
+  if (d.kind === "one") return [Math.min(r, d.options.length - 1)];
+  const alone = d.options.findIndex((o) => o.alone);
+  if (alone >= 0) { const rest = d.options.map((_, k) => k).filter((k) => k !== alone); return r === 3 ? [alone] : r % 2 ? rest : [rest[r % rest.length]]; }
+  return r % 2 ? d.options.map((_, k) => k) : [r % d.options.length];
+};
 // fill the whole form; run r picks option r (or the last) of every pick-one question, and ticks one or all options of tick-all ones
 async function fill(page, data, r) {
-  for (let i = 1; i <= 27; i++) {
+  for (let i = 1; i <= 28; i++) {
     const w = page.locator(`[data-qwrap="${i}"]`), d = data[i];
-    if (d && d.kind === "one") await w.locator(".opt").nth(Math.min(r, d.options.length - 1)).click();
+    if (d && d.kind === "one") await w.locator(".opt").nth(picksFor(d, r)[0]).click();
     else if (d) {
-      if (r % 2) { for (let k = 0; k < d.options.length; k++) await w.locator(".opt").nth(k).click(); } else await w.locator(".opt").nth(r % d.options.length).click();
+      for (const k of picksFor(d, r)) await w.locator(".opt").nth(k).click();
       if (d.keyOther && r % 3 === 1) { await w.locator(".opt[data-other]").click(); await w.locator("[data-other-text]").fill(`Other thing ${r}`); }
     } else if (i === 8) await w.locator("input").fill(`Test Person ${r}`);
     else if (i === 9) await w.locator("input").fill(`test${r}@example.com`);
     else if (i === 10) await w.locator("input").fill(r % 2 ? "+91 98765 43210" : "98765 43210");
     else if (i === 11) await w.locator("input").fill("Testville, Karnataka");
-    else if (i === 13) await w.locator("input").fill("Test Valuers");
-    else if (i === 27 && r % 2 === 0) await w.locator("textarea").fill("Nothing else. =1+1");
+    else if (i === 14) await w.locator("input").fill("Test Valuers");
+    else if (i === 28 && r % 2 === 0) await w.locator("textarea").fill("Nothing else. =1+1");
   }
   await page.locator("#consent").check();
 }
@@ -154,10 +163,10 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
         const b = last.body;
         // each answer is the contract's value at the chosen option's position
         let wrong = [];
-        for (let n = 1; n <= 26; n++) {
+        for (let n = 1; n <= 27; n++) {
           const d = data[n]; if (!d) continue;
           const rule = C.APPLICATION[d.key], vals = (rule.one || rule.many).filter((v) => v !== "other");
-          const picks = d.kind === "one" ? [Math.min(r, d.options.length - 1)] : (r % 2 ? d.options.map((_, k) => k) : [r % d.options.length]);
+          const picks = picksFor(d, r);
           const want = picks.map((k) => vals[k]);
           if (d.keyOther && r % 3 === 1) want.push("other");
           const got = b.answers[d.key];
@@ -192,11 +201,11 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
     const kept = async () => (await page.locator("#q8").inputValue()) === "Test Person 0" && (await page.locator('[data-qwrap="2"] .opt[aria-pressed=true]').count()) === 1 && (await page.locator("#consent").isChecked());
     const buttonBack = async () => (await page.locator("#apply-btn").innerText()) === "Send my application" && (await page.locator("#apply-btn").getAttribute("aria-disabled")) === "false";
 
-    stub.setMode("applications", "missing"); stub.setMissing(["whatsapp", "consent", "districts", "time_sinks_other"]);
+    stub.setMode("applications", "missing"); stub.setMissing(["whatsapp", "consent", "districts", "time_sinks_other", "other_lender_kinds"]);
     await page.locator("#apply-btn").click();
     await page.waitForSelector("#apply-state a[data-goto]", { timeout: 8000 });
     const links = await page.locator("#apply-state a[data-goto]").allInnerTexts();
-    ok("422 early_access.missing: each missing question named, with a link (10, the box, 17, 22)", links.length === 4 && links[0].startsWith("10. WhatsApp number") && links[1] === "The box to agree" && links[2].startsWith("17. How many districts") && links[3].startsWith("22. What takes the most time"), JSON.stringify(links.map((t) => t.slice(0, 28))));
+    ok("422 early_access.missing: each missing question named, with a link (10, the box, 18, 23, 20)", links.length === 5 && links[0].startsWith("10. WhatsApp number") && links[1] === "The box to agree" && links[2].startsWith("18. How many districts") && links[3].startsWith("23. What takes the most time") && links[4].startsWith("20. Which other lenders"), JSON.stringify(links.map((t) => t.slice(0, 28))));
     ok("422: the head says what is still needed", (await page.locator("#apply-state .apply-need-head").innerText()) === "Still needed before you can send:");
     ok("422: every answer is still on the screen, the button is back", (await kept()) && (await buttonBack()));
     await page.locator('#apply-state a[data-goto="10"]').click();
@@ -242,6 +251,58 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
     await page.waitForSelector("#apply-done:not([hidden])", { timeout: 8000 });
     ok("a filled trap field: a robot is thanked and no application is posted", apps(stub).length === 0);
     await ctx.close();
+  }
+
+  // =========================================================================================================
+  console.log("\n== C · the launch switch (MLP/ARK-1847): the page asks the stub for the status when it opens");
+  {
+    const stateOf = (page) => page.evaluate(() => document.getElementById("apply-door").getAttribute("data-state"));
+    const formVisible = (page) => page.locator("#apply").isVisible();
+    const soonVisible = (page) => page.locator("#door-soon").isVisible();
+    const statusEntries = () => stub.log.filter((e) => e.method === "GET" && e.path === C.STATUS_PATH);
+    for (const [mode, wantState] of [["closed", "closed"], ["open", "open"], ["500", "open"], ["drop", "open"], ["junk", "open"]]) {
+      stub.reset(); stub.setMode("status", mode);
+      const ctx = await newCtx({ base: STUB });
+      const page = await ctx.newPage();
+      const errs = []; page.on("pageerror", (e) => errs.push(String(e)));
+      await page.goto(BASE + APPLY, { waitUntil: "networkidle" });
+      await page.waitForFunction(() => document.getElementById("apply-door").getAttribute("data-state") !== "checking", null, { timeout: 8000 });
+      const state = await stateOf(page);
+      ok(`status "${mode}": the door is ${wantState}`, state === wantState, state);
+      if (wantState === "closed") {
+        ok("closed: \"Early access opens soon.\" is on the page and no form or question is visible", (await soonVisible(page)) && !(await formVisible(page)) && (await page.locator("h1").innerText()) === "Early access opens soon." && (await page.locator(".opt:visible").count()) === 0);
+        ok("closed: the intro and the 'why it is free' paragraph are hidden", (await page.locator(".page-head .apply-intro:visible").count()) === 0);
+        await page.screenshot({ path: OUT + "/launch-closed__360.png" });
+        await page.setViewportSize({ width: 1280, height: 800 }); await page.screenshot({ path: OUT + "/launch-closed__1280.png" });
+      } else {
+        ok(`${mode}: the form is on the page, the "soon" words are not`, (await formVisible(page)) && !(await soonVisible(page)));
+        await page.screenshot({ path: OUT + `/launch-${mode}__360.png` });
+      }
+      ok(`status "${mode}": asked once, a GET with no cookie; the stub found nothing wrong; no page error`, statusEntries().length === 1 && statusEntries().every((e) => e.problems.length === 0) && errs.length === 0, `${statusEntries().length} asks; ${errs.join("; ")}`);
+      await ctx.close();
+    }
+    {
+      // the form waits for a slow status, and is shown at the latest after about 4 seconds
+      stub.reset(); stub.setMode("status", "slow");
+      const ctx = await newCtx({ base: STUB });
+      const page = await ctx.newPage();
+      const t0 = Date.now();
+      await page.goto(BASE + APPLY, { waitUntil: "domcontentloaded" });
+      ok("slow status: the form is held back for a moment (checking) ...", (await stateOf(page)) === "checking" && !(await formVisible(page)));
+      await page.waitForFunction(() => document.getElementById("apply-door").getAttribute("data-state") === "open", null, { timeout: 8000 });
+      const took = Date.now() - t0;
+      ok("... then shown within about 4 seconds, never lost", (await formVisible(page)) && took < 6500, `${took} ms`);
+      await ctx.close();
+    }
+    {
+      // no JavaScript: as before (SRK-99), the form is not shown (it could not send) and the page's WhatsApp line is; the status is never asked
+      stub.reset(); stub.setMode("status", "closed");
+      const ctx = await browser.newContext({ viewport: { width: 360, height: 800 }, javaScriptEnabled: false });
+      const page = await ctx.newPage();
+      await page.goto(BASE + APPLY, { waitUntil: "domcontentloaded" });
+      ok("no JavaScript: no form, the WhatsApp line is shown, no \"soon\" words, the status is never asked", !(await formVisible(page)) && !(await soonVisible(page)) && /WhatsApp: 99801 40777/.test(await page.locator("noscript").first().textContent()) && statusEntries().length === 0);
+      await ctx.close();
+    }
   }
 
   await browser.close();

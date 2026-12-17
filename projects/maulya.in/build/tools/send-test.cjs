@@ -1,3 +1,5 @@
+// MLP/ARK-1847 (Lane LW, 17 Dec 2026): 28 questions (D43), "None" stands alone (D43 a), and the launch switch: the page asks
+// GET https://app.maulya.in/api/v3/public/early-access/status when it opens (sections 9 and 10).
 // MLP/SRK-122: the built /early-access/apply/ page against a MOCKED fetch (no browser, no network, no server).
 //   node build/tools/send-test.cjs [dist/live folder, default dist/live]
 // jsdom: JSDOM=<path to the jsdom package> (default: node's own lookup, then ~/Projects/maulya-srk/node_modules/jsdom).
@@ -30,7 +32,7 @@ const APPS = "https://app.maulya.in/api/v3/public/early-access/applications";
 const EVENTS = "https://app.maulya.in/api/v3/public/early-access/events";
 
 // a page with a mocked fetch. onApplication(call) -> a Response, or throws for a network error. Every call is recorded in `calls`.
-function open({ apiBase, onApplication }) {
+function open({ apiBase, onApplication, onStatus }) {
   const dom = new JSDOM(html, { url: "https://maulya.in/early-access/apply/", runScripts: "outside-only", pretendToBeVisual: true });
   const w = dom.window;
   const calls = [];
@@ -38,7 +40,9 @@ function open({ apiBase, onApplication }) {
   w.fetch = (url, opts) => {
     const call = { url: String(url), method: (opts && opts.method) || "GET", body: opts && opts.body ? JSON.parse(opts.body) : null };
     calls.push(call);
+    call.credentials = opts && opts.credentials; call.mode = opts && opts.mode;
     if (call.url.endsWith("/events")) return Promise.resolve(new Response(null, { status: 204 }));
+    if (call.url.endsWith("/status")) { try { return Promise.resolve(onStatus ? onStatus(call) : new Response(JSON.stringify({ open: true, opened_at: "2026-12-19T04:30:00+00:00" }), { status: 200, headers: { "content-type": "application/json" } })); } catch (e) { return Promise.reject(e); } }
     try { return Promise.resolve(onApplication(call)); } catch (e) { return Promise.reject(e); }
   };
   if (apiBase !== undefined) w.document.getElementById("ea-visit").setAttribute("data-api-base", apiBase);
@@ -51,7 +55,7 @@ function open({ apiBase, onApplication }) {
 function fill(p) {
   const { doc, w } = p;
   const typed = (el, v) => { el.value = v; el.dispatchEvent(new w.Event("input", { bubbles: true })); };
-  for (let n = 1; n <= 27; n++) {
+  for (let n = 1; n <= 28; n++) {
     const wrap = doc.querySelector(`[data-qwrap="${n}"]`);
     const opt = wrap.querySelector(".opt");
     if (opt) opt.click();
@@ -59,8 +63,8 @@ function fill(p) {
     else if (n === 9) typed(wrap.querySelector("input"), "test@example.com");
     else if (n === 10) typed(wrap.querySelector("input"), "98765 43210");
     else if (n === 11) typed(wrap.querySelector("input"), "Testville, Karnataka");
-    else if (n === 13) typed(wrap.querySelector("input"), "Test Valuers");
-    else if (n === 27) typed(wrap.querySelector("textarea"), "Nothing else.");
+    else if (n === 14) typed(wrap.querySelector("input"), "Test Valuers");
+    else if (n === 28) typed(wrap.querySelector("textarea"), "Nothing else.");
   }
   const c = doc.getElementById("consent"); c.checked = true; c.dispatchEvent(new w.Event("change", { bubbles: true }));
 }
@@ -72,11 +76,11 @@ function kept(p) {
   const { doc } = p;
   return doc.querySelector('[data-qwrap="1"] .opt[aria-pressed="true"]') !== null
     && doc.getElementById("q8").value === "Test Person" && doc.getElementById("q9").value === "test@example.com"
-    && doc.getElementById("q27").value === "Nothing else." && doc.getElementById("consent").checked
+    && doc.getElementById("q28").value === "Nothing else." && doc.getElementById("consent").checked
     && !doc.getElementById("apply").hidden;
 }
 const buttonBack = (p) => btn(p).textContent === "Send my application" && btn(p).getAttribute("aria-disabled") === "false" && !p.doc.getElementById("apply").hasAttribute("aria-busy");
-const onlyAppMaulya = (p) => p.calls.every((c) => /^https:\/\/app\.maulya\.in\/api\/v3\/public\/early-access\/(events|applications)$/.test(c.url));
+const onlyAppMaulya = (p) => p.calls.every((c) => /^https:\/\/app\.maulya\.in\/api\/v3\/public\/early-access\/(events|applications|status)$/.test(c.url));
 const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json" } });
 
 (async () => {
@@ -96,7 +100,8 @@ const json = (status, obj) => new Response(JSON.stringify(obj), { status, header
     ok("the form is gone", p.doc.getElementById("apply").hidden);
     ok("one application was posted, to https://app.maulya.in/.../applications", p.apps().length === 1 && p.apps()[0].url === APPS && p.apps()[0].method === "POST");
     const b = p.apps()[0].body;
-    ok("the body has visit, 27 answers' keys (26 + the optional one written), consent true, website empty", /^[0-9a-f-]{36}$/.test(b.visit) && b.consent === true && b.website === "" && Object.keys(b.answers).length === 27, `${Object.keys(b.answers).length} keys`);
+    ok("the body has visit, 28 answers' keys (27 + the optional one written), consent true, website empty", /^[0-9a-f-]{36}$/.test(b.visit) && b.consent === true && b.website === "" && Object.keys(b.answers).length === 28, `${Object.keys(b.answers).length} keys`);
+    ok("D43: the age group and the lenders are sent with the server's new keys (and the old other_lenders is not)", b.answers.age_group === "under_30" && JSON.stringify(b.answers.other_lender_kinds) === '["cooperative"]' && !("other_lenders" in b.answers), JSON.stringify([b.answers.age_group, b.answers.other_lender_kinds, "other_lenders" in b.answers]));
     ok("the answers are the server's codes, not the words people read", b.answers.lost_next_file === "yes_more_than_once" && b.answers.whatsapp === "9876543210");
     ok("nothing went anywhere but https://app.maulya.in/api/v3/public/early-access/", onlyAppMaulya(p), p.calls.map((c) => c.url).join(" "));
   }
@@ -171,6 +176,82 @@ const json = (status, obj) => new Response(JSON.stringify(obj), { status, header
     fill(p); await tick(100);
     const evs = p.calls.filter((c) => c.url === EVENTS).map((c) => c.body.event);
     ok("apply_view, apply_started and survey_done were counted, once each, to https://app.maulya.in", evs.join() === "apply_view,apply_started,survey_done", evs.join());
+  }
+
+  console.log("\n== 9 · the launch switch (MLP/ARK-1847): the page asks Maulya's server whether early access is open");
+  {
+    ok("the built page starts in data-state checking, names the status path, and has the six-second fallback", /id="apply-door" data-state="checking" data-status-path="\/api\/v3\/public\/early-access\/status"/.test(html) && /setTimeout\(function\(\)\{var d=document\.getElementById\("apply-door"\)/.test(html) && /,6000\)/.test(html));
+    const css = fs.readFileSync(path.join(DIST, "assets/site.css"), "utf8");
+    ok("the stylesheet hides the form while checking (with JavaScript) and when closed", /\.js \.apply-door\[data-state="checking"\] > form/.test(css) && /\.apply-door\[data-state="closed"\] > form/.test(css));
+    const door = (p) => p.doc.getElementById("apply-door").getAttribute("data-state");
+    const soonShown = (p) => !p.doc.getElementById("door-soon").hidden;
+    const statusCalls = (p) => p.calls.filter((c) => c.url.endsWith("/status"));
+    const answer = (status, body, raw) => () => new Response(raw !== undefined ? raw : JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+    {
+      const p = open({ onStatus: answer(200, { open: false, opened_at: null }) });
+      await tick(80);
+      ok('closed ({"open": false}): the state is closed, "Early access opens soon." shows, the heading and title say it, no form is offered', door(p) === "closed" && soonShown(p) && p.doc.getElementById("apply-h1").textContent === "Early access opens soon." && p.doc.title.startsWith("Early access opens soon.") && p.doc.body.classList.contains("door-closed"), door(p));
+      ok("closed: the status was asked once, with GET, no cookies, to https://app.maulya.in/api/v3/public/early-access/status", statusCalls(p).length === 1 && statusCalls(p)[0].url === "https://app.maulya.in/api/v3/public/early-access/status" && statusCalls(p)[0].method === "GET" && statusCalls(p)[0].credentials === "omit", JSON.stringify(statusCalls(p).map((c) => [c.method, c.url, c.credentials])));
+      ok("closed: no application is posted by merely opening the page", p.apps().length === 0 && onlyAppMaulya(p));
+    }
+    {
+      const p = open({ onStatus: answer(200, { open: true, opened_at: "2026-12-19T04:30:00+00:00" }) });
+      await tick(80);
+      ok('open ({"open": true}): the form is shown, the "soon" words are not', door(p) === "open" && !soonShown(p) && !p.doc.body.classList.contains("door-closed") && p.doc.getElementById("apply-h1").textContent === "Apply to use Maulya free, and help shape it", door(p));
+    }
+    for (const [name, onStatus] of [
+      ["a 500", answer(500, { error_code: "server_error" })],
+      ["a 404", answer(404, { detail: "Not Found" })],
+      ["a network error", () => { throw new TypeError("Failed to fetch"); }],
+      ["a 200 that is not JSON", answer(200, null, "<html>maintenance</html>")],
+      ["a 200 with the wrong shape", answer(200, { status: "maybe" })],
+      ['"open" as the word false (not a boolean)', answer(200, { open: "false", opened_at: null })],
+      ['"open": null', answer(200, { open: null, opened_at: null })],
+      ["an empty object", answer(200, {})],
+    ]) {
+      const p = open({ onStatus });
+      await tick(80);
+      ok(`${name}: the form is shown (never lose an applicant)`, door(p) === "open" && !soonShown(p), door(p));
+    }
+    {
+      const p = open({ onStatus: () => new Promise(() => {}) }); // never answers
+      await tick(300);
+      ok("a status that never answers: the page is still waiting after 300 ms (the form waits)", door(p) === "checking");
+      await tick(4300);
+      ok("a status that never answers: after 4 seconds the form is shown", door(p) === "open" && !soonShown(p), door(p));
+    }
+    for (const base of ["http://app.maulya.in", ""]) {
+      const p = open({ apiBase: base, onStatus: answer(200, { open: false, opened_at: null }) });
+      await tick(80);
+      ok(`apiBase ${JSON.stringify(base)} (not https): no status request, the form is shown`, statusCalls(p).length === 0 && door(p) === "open");
+    }
+    {
+      // closed, then the form still works if the page is later told the door is open (a reload): a fresh page reads the new answer
+      const p = open({ onStatus: answer(200, { open: true, opened_at: "2026-12-19T04:30:00+00:00" }), onApplication: () => json(201, { ok: true }) });
+      await tick(80); fill(p); await press(p);
+      ok("open: a full application is sent and thanked", p.apps().length === 1 && !p.doc.getElementById("apply-done").hidden);
+    }
+  }
+
+  console.log("\n== 10 · D43 (a): \"None\" under \"Which other lenders do you do valuations for?\" stands alone");
+  {
+    const p = open({ onApplication: () => json(201, { ok: true }) });
+    const wrap = p.doc.querySelector('[data-qwrap="20"]');
+    const btns = [...wrap.querySelectorAll(".opt")];
+    const pressed = () => btns.filter((b) => b.getAttribute("aria-pressed") === "true").map((b) => b.textContent);
+    ok("the question is Question 20 and its four choices are the approved words", btns.map((b) => b.textContent).join(" | ") === "Co-operative banks | Private banks | NBFCs and housing finance companies | None", btns.map((b) => b.textContent).join(" | "));
+    btns[0].click(); btns[2].click();
+    ok("two kinds can be ticked together", pressed().join() === "Co-operative banks,NBFCs and housing finance companies", pressed().join());
+    btns[3].click();
+    ok('ticking "None" clears the others', pressed().join() === "None", pressed().join());
+    btns[1].click();
+    ok('ticking another kind clears "None"', pressed().join() === "Private banks", pressed().join());
+    btns[3].click(); btns[3].click();
+    ok('"None" can be ticked off again, leaving the question unanswered', pressed().length === 0 && p.doc.querySelector('[data-qwrap="20"] .opt[aria-pressed="true"]') === null);
+    btns[3].click(); fill(p); // fill() clicks the first choice, which clears None
+    await press(p);
+    const b = p.apps()[0] && p.apps()[0].body;
+    ok("what is sent is never None together with another kind", b && JSON.stringify(b.answers.other_lender_kinds) === '["cooperative"]', b && JSON.stringify(b.answers.other_lender_kinds));
   }
 
   console.log(bad ? `\n${bad} FAILED` : "\nall passed");

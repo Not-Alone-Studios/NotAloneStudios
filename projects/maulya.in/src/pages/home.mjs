@@ -3,6 +3,7 @@
 // app says them. MLP/ARK-693: the working day in his words (the five places), the file's journey in motion, Ruling 20,
 // who built it (as About has it), and what happens after applying (the early-access page's own steps).
 import { fileJourney } from "./journey.mjs";
+import { FREE_LEAD } from "./words.mjs";
 
 // "Who built it" (the maker block below: "Built by a practising registered valuer." and the two-founders paragraph):
 // Approved by the founder, Tue 10 Nov 2026 15:06. The visible text does not change.
@@ -16,7 +17,7 @@ export default ({ L, shot, latest, card, cfg }) => ({
     "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Maulya", applicationCategory: "BusinessApplication",
     operatingSystem: "Web browser, on a computer or a phone",
     description: "Workflow software for property valuation offices in India: files, site visits, evidence, reports, approvals and fees.",
-    offers: { "@type": "Offer", price: "2000", priceCurrency: "INR", description: "Platform plan, a month, before GST" },
+    offers: { "@type": "Offer", price: "3999", priceCurrency: "INR", description: "Tier 1 plan, a month, before GST" },
   }],
   body: `
     <section class="hero on-body">
@@ -34,7 +35,7 @@ export default ({ L, shot, latest, card, cfg }) => ({
           </div>
         </div>
         <div class="hero-stage">
-          <figure class="frame-desk">${shot("desk-home-owner", "Maulya's Home for the owner: readouts for files with you, waiting at the desk, visits today, ready to go and payments late, then the files, longest waiting first, each with what to do next.", { eager: true })}</figure>
+          <figure class="frame-desk">${shot("desk-home-owner", "Maulya's Home for the owner: readouts for files at Approval, Visit to check, Visits today, Approved and Payments late, then the files, longest waiting first, each with where it is and what to do next.", { eager: true })}</figure>
           <figure class="frame-phone">${shot("phone-home-owner", "Maulya on a phone: 2 reports are waiting for your approval, and tiles for files not given to anyone, late files, reports to fix and payments late.", { phone: true, eager: true })}</figure>
         </div>
       </div>
@@ -80,32 +81,32 @@ export default ({ L, shot, latest, card, cfg }) => ({
           <div>
             <span class="kicker">On the computer</span>
             <h2>The desk sees what needs it first.</h2>
-            <p>Home opens on "Needs your attention": files with you, files waiting at the desk, visits today, reports ready to go and payments late. Below that, the files, longest waiting first, each with one thing to do.</p>
+            <p>Home opens on "Needs your attention": files at Approval, files at Visit to check, visits today, files Approved and payments late. Below that, the files, longest waiting first, each with where it is and one thing to do.</p>
             <ul>
-              <li>The Queue shows every file by where it is: given to you, with you, waiting at desk, at site, ready to go, finished.</li>
-              <li>A file's page shows where the work stands, which documents have come and which are missing, and the site visit.</li>
+              <li>The Queue shows every file by where it is: Given to you, Approval, Visit to check, Reporting, Site visit, New, Approved and Handed over.</li>
+              <li>A file's page shows where the work stands, which documents have come and which are missing, and the site visit, with tabs for the property, photos and documents, valuation, activity, report and finance.</li>
               <li>A new file asks only what the office knows, and shows the documents that bank will need.</li>
             </ul>
             <p style="margin-top:20px"><a href="/product/">The whole product</a></p>
           </div>
-          <figure class="frame-desk">${shot("desk-queue-owner", "Maulya's Queue: tabs for all files, given to you, with you, waiting at desk, at desk, at site, not started, ready to go and finished; each file with its reference, borrower, bank branch, where it is and its next step.")}</figure>
+          <figure class="frame-desk">${shot("desk-queue-owner", "Maulya's Queue: 33 open files, with tabs for Open, Given to you, Approval, Visit to check, Reporting, Site visit, New, Approved and Handed over; each file with its reference, borrower, bank branch, where it is, its next step and its fee.")}</figure>
         </div>
 
         <div class="feature flip">
           <div>
             <span class="kicker">On the phone</span>
             <h2>The site engineer's visit, step by step.</h2>
-            <p>The visit opens with when and where, who to meet, buttons to go there and to call, the site's exact location from the phone, and a check of the site in steps.</p>
+            <p>The visit opens with when and where, who to meet, buttons for directions and to call, and a check of the site in steps, with the six steps listed before you start.</p>
             <ul>
               <li>Each photo is kept on the phone first, then goes to the office by itself.</li>
               <li>The office sees what came, while the engineer can still be reached.</li>
               <li>"Done at the site" when the visit is finished.</li>
             </ul>
-            <p class="small muted" style="margin-top:16px"><span class="tag">In beta</span> Maulya works in the phone's browser today. The new phone design in these pictures is in beta.</p>
+            <p class="small muted" style="margin-top:16px">Maulya works in the phone's browser, for every job.</p>
           </div>
           <div class="phones">
-            <figure class="frame-phone">${shot("phone-visit", "A site visit on the phone: today at 9:30 am, the address and survey number, who to meet, buttons to go there, call to meet and call the office, and the site's exact location.", { phone: true })}</figure>
-            <figure class="frame-phone">${shot("phone-visit-photos", "Photos for the report on the phone: 1 of 2 needed photos, each kept on this phone first then sent to the office by itself.", { phone: true })}</figure>
+            <figure class="frame-phone">${shot("phone-visit", "A site visit on the phone: today at 9:30 am, the address and survey number, who to meet, buttons for Directions, Call to meet and Call office, a button to start the site visit, and the six steps ahead.", { phone: true })}</figure>
+            <figure class="frame-phone">${shot("phone-visit-photos", "Photos for the report on the phone: 1 of 2 needed photos taken, each kept on this phone first then sent to the office by itself, with the first one marked taken and sent.", { phone: true })}</figure>
           </div>
         </div>
       </div>
@@ -179,11 +180,11 @@ export default ({ L, shot, latest, card, cfg }) => ({
     <section class="closing on-body">
       <div class="wrap">
         <h2>Bring your firm's files into one place.</h2>
-        <p class="lead">We are choosing 10 to 15 valuation firms from the applications. They use Maulya free for six weeks, in return for real use and feedback.</p>
+        <p class="lead">${FREE_LEAD}</p>
         <ol class="after-apply" aria-label="What happens after you apply">
           <li><b>You apply</b><span>with your firm's details.</span></li>
-          <li><b>We choose 10 to 15 firms</b><span>and write to each firm we choose.</span></li>
-          <li><b>Six weeks, free</b><span>on your firm's real work. Tell us what helps and what doesn't.</span></li>
+          <li><b>We reply within a week</b><span>to every firm, chosen or not.</span></li>
+          <li><b>Free to start</b><span>on your firm's real work. Tell us what helps and what doesn't.</span></li>
         </ol>
         <div class="actions">
           ${L.apply("btn btn-gold")}

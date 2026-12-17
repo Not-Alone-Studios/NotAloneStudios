@@ -1,5 +1,25 @@
 # Maulya · early-access form content · founder-approved · with the 10 Nov updates
 
+## Updates of 17 Dec 2026 (Lane LW, MLP/ARK-1847). These win over everything below. Each line says whose words it carries.
+
+Shrinivas's own page words are kept except where a founder's later dated words made a line untrue. The three kinds of change:
+**D43** is Shrinivas's, Sat 14 Nov 10:45 ("as recommended"); **D42/D7** are his too (D42: founding firms free until 31 March 2027, "six weeks to start" is words only; D7, Thu 12 Nov 11:13:
+"just drop that angle": no retention period stated anywhere); **ARK** is ARK's, Thu 17 Dec 11:14 and 11:29 (the first firms are colleague firms, free; any other firm: a 15-day trial and 15 more days when it sends the survey).
+The sentences are written by Lane LW (my call, ARK and Shrinivas may overrule); the facts in them are the founders' words above. The checker (`build/tools/check-apply.mjs`) reads these lines.
+
+- **17 Dec age group (D43 b):** Question 13, Part 2, right after "Years in practice as a valuer", "Your age group" (pick one; required): Under 30 / 30 to 39 / 40 to 44 / 45 and above. It has no reply message. The questions then number 1–28.
+- **17 Dec other lenders (D43 a):** Question 20, Part 3, replaces "How many other banks and lenders are you empanelled with (co-operative banks, private banks, NBFCs)?": "Which other lenders do you do valuations for?" (tick all that apply; required): Co-operative banks / Private banks / NBFCs and housing finance companies / None. "None" cannot be ticked with another choice. The nationalised-banks count stays. It has no reply message.
+- **17 Dec intro paragraph 2:** "We are choosing the first firms to use Maulya free until 31 March 2027, on real files, and to tell us honestly what works and what doesn't. Any other firm can apply for a free 15-day trial, with 15 more days when it sends us a short survey." (replaces "We are choosing 10–15 firms to use Maulya free for six weeks, ...": ARK 17 Dec, D42)
+- **17 Dec start line:** "Founding firms use Maulya free until 31 March 2027." (replaces "The first firms start on 16 November and use Maulya free for six weeks.": D42; the date has passed)
+- **17 Dec why it is free:** "Why is it free? We want honest feedback from real valuation offices. Founding firms use Maulya free until 31 March 2027. Any other firm can apply for a free 15-day trial, with 15 more days when it sends us a short survey. We do not ask for a card or any payment, and your firm's files and data stay your firm's own." (replaces the six-weeks paragraph: D42, ARK 17 Dec; "no card or payment" and "files and data stay your firm's" are his, as before)
+- **17 Dec consent:** "I agree that Maulya may contact me about early access and later about Maulya. My answers are used to choose early-access firms." (D7: "and are kept for one year" is dropped)
+- **17 Dec part 5 line:** "Free for founding firms until 31 March 2027. In return, we ask for real use and honest feedback." (replaces "Free for six weeks. ...")
+- **17 Dec question 25:** "Will you use Maulya on your real bank files during early access?" (was "... for six weeks?"; the server key stays `real_files_six_weeks`)
+- **17 Dec privacy line:** "An application for early access: your name, email, WhatsApp number, place, firm details and answers are used to choose early-access firms and to contact you about Maulya." (D7: "and are kept for one year" is dropped)
+- **17 Dec launch switch (ARK 11:29, main chat #42's contract):** when the page opens it reads Maulya's launch status. Closed: it says "Early access opens soon." and shows no form. Open, or if the status can't be read: the form.
+
+---
+
 ## Updates of 10 Nov 2026 (the founder's answers). These win over anything below.
 
 1. **New question in Part 3, after "Bank files per month":** "How many districts do you work in?" (pick one; required): 1 / 2–3 / 4–6 / More than 6. It has no reply message. The questions then number 1–27.

@@ -1,10 +1,14 @@
-// MLP/ARK-683: /early-access/: the programme, in Shrinivas's words only (Sat 7 Nov ~21:00): 10 to 15 valuation firms chosen
-// from the applications; free for six weeks; in return for real use and feedback. Nothing more is promised: no price after
-// the six weeks, no start date (the internal "Deploy 14" is not published), no features beyond what the site already says.
+// MLP/ARK-683: /early-access/: the programme, in Shrinivas's words only (Sat 7 Nov ~21:00): firms chosen from the applications; in
+// return for real use and feedback. Nothing more is promised: no start date (the internal "Deploy 14" is not published), no
+// features beyond what the site already says.
+// MLP/ARK-1847 (Thu 17 Dec 2026): "10 to 15" and "free for six weeks" are gone (ARK 11:14: the first few firms are colleagues; Shrinivas
+// D42: six weeks is words only, founding firms are free until 31 March 2027). The free-period lines are words.mjs's, each with its source.
 // This page replaces the old /start/ ("Start your firm", 7 Nov): /start/ and /pilot/ now 301 here (build.mjs, MOVED).
 // #29's call, ARK may overrule.
 // MLP/ARK-693: "what happens after applying, in three plain steps" (the same steps, the button above them), a real h2
 // (the heading order went h1 to h3), and Ruling 20 in its own words (25 Sep; quoted in MAULYA_LAUNCH_V2_PLAN.md and A38_REFERENCE_DATA_CONSENT_DRAFT), with the privacy notice.
+
+import { FREE_LEAD, FOUNDING_FREE, TRIAL, IN_RETURN } from "./words.mjs";
 
 export default ({ L, cfg }) => {
   const ea = cfg.earlyAccess;
@@ -13,13 +17,13 @@ export default ({ L, cfg }) => {
   return {
     path: "/early-access/",
     title: "Apply for early access",
-    description: "We are choosing 10 to 15 valuation firms from the applications. They use Maulya free for six weeks, in return for real use and feedback.",
+    description: FREE_LEAD,
     body: `
     <section class="page-head on-body">
       <div class="wrap">
         <span class="kicker">Early access</span>
         <h1>Apply for early access to Maulya.</h1>
-        <p class="lead">We are choosing 10 to 15 valuation firms from the applications. They use Maulya free for six weeks, in return for real use and feedback.</p>
+        <p class="lead">${FREE_LEAD}</p>
         <div class="actions">${button}</div>
       </div>
     </section>
@@ -30,16 +34,17 @@ export default ({ L, cfg }) => {
         <p class="muted">${ea.open ? "You fill in the application form with your firm's details. Then:" : "The firms have been chosen. This is how early access works:"}</p>
         <ol class="steps" style="margin-top:28px">
           <li>
-            <h3>We choose 10 to 15 valuation firms</h3>
-            <p>We choose from the applications. Not every firm that applies will be chosen.</p>
+            <h3>We choose the first firms</h3>
+            <p>We read every application ourselves and choose from them. Not every firm that applies will be chosen as a founding firm.</p>
           </li>
           <li>
-            <h3>We write to the firms we choose</h3>
-            <p>Each chosen firm hears from us before it starts.</p>
+            <h3>We write to every firm that applies</h3>
+            <p>We reply to everyone within a week, chosen or not. Each firm we choose hears from us before it starts.</p>
           </li>
           <li>
-            <h3>Six weeks, free</h3>
-            <p>Chosen firms use Maulya free for six weeks. In return we ask for real use and feedback: use it on your firm's real work, and tell us what helps and what doesn't.</p>
+            <h3>Free to start</h3>
+            <p>${FOUNDING_FREE} ${IN_RETURN} Use it on your firm's real work, and tell us what helps and what doesn't.</p>
+            <p>${TRIAL}</p>
           </li>
         </ol>
         </div>

@@ -11,9 +11,10 @@ It writes `public_clean/`, `public_hostinger/`, `Maulya_hostinger_ready/` and `M
 
 ## What the site may say
 - Product lines trace to the app's review-mode screens (`~/V3` `main` 9a94cade8) or to Shrinivas's posts.
-- Prices come from the app's plan list: `services/api/app/services/billing/catalogue.py` (Platform ₹2,000, Tier 1 ₹3,500 with 100 reports, Assisted ₹6,000 coming soon, Enterprise; 7 places, ₹500 an extra place; GST on top).
-- Kept off the site until the founders say so: trial numbers, the founding-firm offer, the 50-firm cap (not enforced in the app: FUNNEL.md step 4), and the address lock (not in code).
-- The phone's new design is shown as "in beta" (`PHONE_V2_ENABLED` is off in production).
+- Prices (from 17 Dec 2026, MLP/ARK-1847): Tier 1 ₹3,999, Tier 2 ₹5,999, Tier 3 ₹7,999 a month plus GST; the founding price is 30% less (the shared lines are in `src/pages/words.mjs`, each with its source: ARK's brief of 17 Dec and the Terms v2 §4.5). The old ₹2,000 / ₹3,500 / ₹6,000 list is gone. Extra place ₹500, 7 places, 100 GB as before; the founding extra-place price is NOT printed (STILL UNKNOWN).
+- Free period (founders' words, 17 Dec 2026, ARK 11:14 and 11:29; Shrinivas D42): founding firms use Maulya free until 31 March 2027; any other firm gets a 15-day free trial, plus 15 more days when it sends the survey. The shared lines `FOUNDING_FREE`, `TRIAL`, `FREE_LEAD` in `src/pages/words.mjs` carry them: change them there only. Still kept off the site until the founders say so: the 50-firm cap and the address lock (not in code).
+- The file's seven places are named as the app names them (New, Site visit, Visit to check, Reporting, Approval, Approved, Handed over; `apps/web/src/pages/assignments/queue/copy.ts`). The "in beta" line for the phone is gone (17 Dec): the phone works in the browser, for every job.
+- Terms and Privacy: the footer links go to the app's own pages (`https://app.maulya.in/terms`, `/privacy`); `/terms/` and `/privacy/` stay on this site as short pointer pages because the app's emails link to them.
 - The line from the blogs stands everywhere: Maulya organises the work around the valuer's judgment; it does not decide a property's value.
 
 ## Pictures

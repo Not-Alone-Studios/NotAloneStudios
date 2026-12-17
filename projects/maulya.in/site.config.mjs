@@ -34,15 +34,19 @@ export default {
     phase: "open", // "open" | "waitlist"
     apiBase: "https://app.maulya.in",
     sendTo: "server", // "server" (the Survey alone can still be set back to "sheet")
+    //   launchSwitch:   MLP/ARK-1847 (main chat #42's contract). true (default): when /early-access/apply/ opens it asks Maulya's server
+    //                   GET {apiBase}/api/v3/public/early-access/status -> {"open": bool, "opened_at": str|null}. open === false: the page says
+    //                   early access opens soon and shows no form. open === true, or any failure to read it: the form is shown (never lose
+    //                   an applicant). The record is Studio's ("Launch day"); opening it needs no restart, no deploy and no new upload.
+    //                   false: the page always shows the form and never asks.
+    launchSwitch: true,
   },
 
   survey: {
-    // The canonical survey's Google Apps Script web app (survey-apps-script/code.gs). On 7 Nov this address answered
-    // "Page not found" (FUNNEL.md step 5): paste the redeployed /exec address here and rebuild.
-    // MLP/SRK-122: while earlyAccess.sendTo is "server" the build writes this address into the Survey as '' (the Survey's own
-    // "no address" path), so the built page never calls Google. Kept here for a later task to remove.
-    appsScriptUrl:
-      "https://script.google.com/macros/s/AKfycbysv3x76e57dsR_VQKo3d85tbH59SDm0OCnNicxLQvPosIvZRULL37bei35SpFm7l4A/exec",
+    // The canonical survey's old Google Apps Script web app (survey-apps-script/code.gs). It answered 404 "Page not found" on 7 Nov and
+    // again on 17 Dec (FUNNEL.md step 5; LW's ARK-1844 check). MLP/ARK-1847: emptied. While earlyAccess.sendTo is "server" the build writes
+    // the Survey's address as '' anyway (MLP/SRK-122), so the built Survey sends only to apiBase, to {apiBase}/api/v3/public/site-survey/responses.
+    appsScriptUrl: "",
   },
 
   blog: {

@@ -5,10 +5,13 @@
 //   POST /api/v3/public/early-access/events         {"visit","event","page"}                      -> 204
 //   POST /api/v3/public/early-access/applications   {"visit","answers","consent","website"}      -> 201 {"ok":true} (or the mode set below)
 //   POST /api/v3/public/site-survey/responses       {"visit","version","answers","completed"}    -> 201 {"ok":true} (or the mode set below)
+//   GET  /api/v3/public/early-access/status         (MLP/ARK-1847, the launch switch)             -> 200 {"open":bool,"opened_at":str|null}
+//                                                    stub.setMode("status", "open" | "closed" | "500" | "drop" | "slow" | "junk")
 //
 // Used in a test:   const stub = await require("./stub-server.cjs").start(8770);
 //   stub.log            every request: { method, path, body (parsed or null), raw (length), problems: [...] , preflight }
 //   stub.setMode(name, mode)   name: "events" | "applications" | "survey"; mode: "ok" | "missing" | "429" | "500" | "drop" (close the connection)
+//                              name "status": "open" (the default) | "closed" | "500" | "drop" | "slow" (no answer for 12 s) | "junk" (200, not the contract's shape)
 //   stub.setMissing([keys])    what a "missing" answer lists
 //   stub.reset()        clears the log and sets every mode back to "ok"
 //   stub.close()
@@ -18,7 +21,7 @@ const C = require("./contract.cjs");
 
 function start(port) {
   const log = [];
-  const modes = { events: "ok", applications: "ok", survey: "ok" };
+  const modes = { events: "ok", applications: "ok", survey: "ok", status: "open" };
   let missingKeys = ["whatsapp", "consent"];
   const PATHS = {
     "/api/v3/public/early-access/events": "events",
@@ -29,6 +32,18 @@ function start(port) {
     const origin = req.headers.origin || "*";
     const cors = { "Access-Control-Allow-Origin": origin, "Vary": "Origin", "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "content-type", "Access-Control-Max-Age": "600" };
     const path = req.url.split("?")[0];
+    if (req.method === "GET" && path === C.STATUS_PATH) {
+      const entry = { method: "GET", path, raw: 0, body: null, problems: [], cookie: req.headers.cookie || "" };
+      log.push(entry);
+      if (entry.cookie) entry.problems.push("the request carried a cookie");
+      const mode = modes.status;
+      if (mode === "drop") { req.socket.destroy(); return; }
+      if (mode === "slow") { const t = setTimeout(() => { try { res.writeHead(200, { "Content-Type": "application/json", ...cors }); res.end(JSON.stringify({ open: false, opened_at: null })); } catch (e) {} }, 12000); req.on("close", () => clearTimeout(t)); return; }
+      if (mode === "500") { res.writeHead(500, { "Content-Type": "application/json", ...cors }); res.end(JSON.stringify({ error_code: "server_error" })); return; }
+      const body = mode === "closed" ? { open: false, opened_at: null } : mode === "junk" ? { status: "maybe" } : { open: true, opened_at: "2026-12-19T04:30:00+00:00" };
+      entry.body = body; if (mode !== "junk") entry.problems.push(...C.validateStatus(body));
+      res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "public, max-age=30", ...cors }); res.end(JSON.stringify(body)); return;
+    }
     if (req.method === "OPTIONS") {
       log.push({ method: "OPTIONS", path, preflight: true, problems: [] });
       res.writeHead(204, cors); res.end(); return;

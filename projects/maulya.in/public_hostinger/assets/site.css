@@ -516,3 +516,11 @@ textarea.field { min-height: 132px; resize: vertical; line-height: 1.5; }
 
 /* MLP/SRK-99 addendum 1: the hidden trap field "website": off screen, out of the Tab order and aria-hidden (a person never sees or reaches it) */
 .hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+
+/* MLP/ARK-1847: the launch switch on /early-access/apply/. With JavaScript the page asks Maulya's server whether early access is open
+   (apply.js); until it answers (never more than 6 seconds) the form waits. Without JavaScript the form is simply there. */
+.apply-door .door-wait { display: none; }
+.js .apply-door[data-state="checking"] .door-wait { display: block; margin: 0; padding: 32px 0; }
+.js .apply-door[data-state="checking"] > form, .js .apply-door[data-state="checking"] > .apply-done { display: none; }
+.apply-door[data-state="closed"] > form, .apply-door[data-state="closed"] > .apply-done { display: none; }
+body.door-closed .page-head .lead, body.door-closed .page-head .apply-intro { display: none; }
