@@ -30,3 +30,6 @@ It writes `public_clean/`, `public_hostinger/`, `Maulya_hostinger_ready/` and `M
 - Home's journey is `src/pages/journey.mjs` (the words, each step's source in its header), `src/assets/journey.css` (Home only) and the "how a file moves" block in `src/assets/site.js`.
 - The words follow the app as of Deploy 14 (Shrinivas's train). When the app's steps or buttons change, change `JOURNEY` there and Product's `STAGES` in `src/pages/parts.mjs` together.
 - Motion: transforms and opacity only; `prefers-reduced-motion` and no-script show the same list still. Check with `build/tools/journey-site.cjs`.
+
+## The founders' walk (MLP/ARK-1849, 17 Dec 2026; #43's call, ARK may overrule)
+`/early-access/apply/?walk=1` (exactly `walk=1`) shows the application form even while the server's launch status says closed. It never asks for the status, shows a short note ("Founders' walk: ..."), and sends to the same server address as the real form. Nothing on the site links to it; the code is in `src/assets/apply.js` (the "launch switch" part), the checks in `build/tools/server-site.cjs` section D. The Survey never read the status, so it needs no walk address.

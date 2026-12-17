@@ -305,6 +305,53 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
     }
   }
 
+  // =========================================================================================================
+  console.log("\n== D · the founders' walk (MLP/ARK-1849): /early-access/apply/?walk=1 shows the form while the status says closed");
+  {
+    const stateOf = (page) => page.evaluate(() => document.getElementById("apply-door").getAttribute("data-state"));
+    const statusEntries = () => stub.log.filter((e) => e.method === "GET" && e.path === C.STATUS_PATH);
+    // D1: closed status, ?walk=1: the form, a note, the status never asked
+    stub.reset(); stub.setMode("status", "closed");
+    let ctx = await newCtx({ base: STUB });
+    let page = await ctx.newPage();
+    const errs = []; page.on("pageerror", (e) => errs.push(String(e)));
+    await page.goto(BASE + APPLY + "?walk=1", { waitUntil: "networkidle" });
+    ok("walk=1 while the stub says closed: the door is open, the form is visible, the \"soon\" words are not", (await stateOf(page)) === "open" && (await page.locator("#apply").isVisible()) && !(await page.locator("#door-soon").isVisible()) && !(await page.evaluate(() => document.body.classList.contains("door-closed"))));
+    ok("walk=1: the heading is the form's heading, not \"Early access opens soon.\"", (await page.locator("h1").innerText()) !== "Early access opens soon.");
+    ok("walk=1: a short note tells the founder this is the walk address", (await page.locator("#walk-note").isVisible()) && /Founders' walk/.test(await page.locator("#walk-note").innerText()));
+    ok("walk=1: the status is never asked", statusEntries().length === 0);
+    // D2: a whole application from the walk address goes to the same server address as the real form, with the same body rules
+    const data = JSON.parse(await page.evaluate(() => document.getElementById("apply-data").textContent));
+    await fill(page, data, 2);
+    await page.locator("#apply-btn").click();
+    await page.waitForSelector("#apply-done:not([hidden])", { timeout: 8000 });
+    const a = apps(stub);
+    ok("walk=1: the application is posted once to https://app.maulya.in/api/v3/public/early-access/applications and the stub accepts it", a.length === 1 && a[0].path === "/api/v3/public/early-access/applications" && a[0].problems.length === 0, a.length ? a[0].path + " " + a[0].problems.join("; ") : "no request");
+    ok("walk=1: no page error", errs.length === 0, errs.join("; "));
+    await page.screenshot({ path: OUT + "/walk-sent__360.png" });
+    await ctx.close();
+    // D3: the same stub, the plain address and look-alikes: still closed, the status is asked
+    for (const q of ["", "?walk=0", "?walk=10", "?xwalk=1", "?walk=1x", "?walk"]) {
+      stub.reset(); stub.setMode("status", "closed");
+      ctx = await newCtx({ base: STUB }); page = await ctx.newPage();
+      await page.goto(BASE + APPLY + q, { waitUntil: "networkidle" });
+      await page.waitForFunction(() => document.getElementById("apply-door").getAttribute("data-state") !== "checking", null, { timeout: 8000 });
+      ok(`"${APPLY}${q}" while the stub says closed: still closed, no form, no walk note, the status asked once`, (await stateOf(page)) === "closed" && !(await page.locator("#apply").isVisible()) && (await page.locator("#walk-note").count()) === 0 && statusEntries().length === 1);
+      await ctx.close();
+    }
+    // D4: other parameters beside walk=1 still work
+    stub.reset(); stub.setMode("status", "closed");
+    ctx = await newCtx({ base: STUB }); page = await ctx.newPage();
+    await page.goto(BASE + APPLY + "?src=x&walk=1&a=2", { waitUntil: "networkidle" });
+    ok("?src=x&walk=1&a=2: the walk works with other parameters", (await stateOf(page)) === "open" && (await page.locator("#apply").isVisible()) && statusEntries().length === 0);
+    await ctx.close();
+    // D5: no JavaScript: as before, no form (it could not send)
+    ctx = await browser.newContext({ viewport: { width: 360, height: 800 }, javaScriptEnabled: false }); page = await ctx.newPage();
+    await page.goto(BASE + APPLY + "?walk=1", { waitUntil: "domcontentloaded" });
+    ok("walk=1 with no JavaScript: no form, the WhatsApp line (as for everyone)", !(await page.locator("#apply").isVisible()) && /WhatsApp: 99801 40777/.test(await page.locator("noscript").first().textContent()));
+    await ctx.close();
+  }
+
   await browser.close();
   await stub.close();
   console.log(bad ? `\n${bad} FAILED` : "\nall passed");

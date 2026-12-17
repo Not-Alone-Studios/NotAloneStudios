@@ -332,7 +332,22 @@
       document.title = D.says.soonTitle + " | Maulya";
     }
   }
-  if (door && door.getAttribute("data-state") === "checking") {
+  // MLP/ARK-1849 (#43's call, ARK may overrule): the founders' walk. On the address /early-access/apply/?walk=1 the status is not read and
+  // the form shows even while Studio's record says closed. Nothing links to that address. The form, its keys and its sending are the
+  // same as for everyone: what is sent goes to the same server address. A short note says so, so the founder knows which page this is.
+  var walk = false;
+  try { walk = /^\?(.*&)?walk=1(&.*)?$/.test(window.location.search); } catch (e) {}
+  if (door && walk) {
+    setDoor("open");
+    var wnote = document.createElement("div");
+    wnote.className = "note";
+    wnote.id = "walk-note";
+    wnote.setAttribute("role", "note");
+    var wp = document.createElement("p");
+    wp.textContent = "Founders' walk: this address shows the form whatever the launch status says. What you send goes to the real server.";
+    wnote.appendChild(wp);
+    door.insertBefore(wnote, door.firstChild);
+  } else if (door && door.getAttribute("data-state") === "checking") {
     var settled = false;
     var settle = function (state) { if (!settled) { settled = true; setDoor(state); } };
     setTimeout(function () { settle("open"); }, 4000); // whatever the browser does with the abort signal: the form is never kept back longer than this
