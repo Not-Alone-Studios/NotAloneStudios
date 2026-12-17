@@ -32,7 +32,7 @@ PAGES = {
                             "clickable demo) and Revalk (earlier work, no longer in development).", "/products/", True),
     "products/maulya/index.html": ("/products/maulya/", "Maulya · Not Alone Studios",
                                    "Maulya is office software for property valuers in India. It is in use with its founding "
-                                   "firms and not yet open to new firms.",
+                                   "firms.",
                                    "/products/", True),
     "products/calvetra/index.html": ("/products/calvetra/", "Calvetra · Not Alone Studios",
                                      "Calvetra, in development: a study planner for NEET PG and INI-CET aspirants, with an "
