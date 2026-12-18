@@ -1,8 +1,8 @@
 // MLP/ARK-668: the frame every page shares: <head> (meta, Open Graph, structured data), the header, the footer.
 import { esc } from "./md.mjs";
 
-// MLP/ARK-1847: the footer's Privacy and Terms go to the app's own public pages (Shrinivas's final texts, Deploy 20, #811). The site's
-// /privacy/ and /terms/ stay at their addresses (the app's emails and menus link to maulya.in/privacy/) and point there first.
+// MLP/ARK-1905: the footer's Privacy and Terms go to maulya.in's own /privacy/ and /terms/, which carry the full Privacy Notice and
+// Terms of Use (production, Deploy 19, has no app /terms or /privacy this week; main chat #43). Before: the app's pages (MLP/ARK-1847).
 export function links(cfg) {
   const app = cfg.app.origin.replace(/\/$/, "");
   const signUp = app + cfg.app.signUpPath;
@@ -129,7 +129,7 @@ ${body}
       </nav>
       <nav class="foot-nav" aria-label="Policies">
         <h2 class="foot-h">Policies</h2>
-        <a href="${L.app}/privacy">Privacy</a><a href="${L.app}/terms">Terms</a><a href="/blog/feed.xml">Blog feed</a>
+        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/blog/feed.xml">Blog feed</a>
       </nav>
     </div>
     <div class="wrap foot-small"><p>© ${new Date().getFullYear()} Not Alone Studios. Pictures of the app are from its review mode: every name, bank branch and place in them is made up.</p></div>

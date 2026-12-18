@@ -6,7 +6,7 @@
 //   POST /api/v3/public/early-access/applications   {"visit","answers","consent","website"}      -> 201 {"ok":true} (or the mode set below)
 //   POST /api/v3/public/site-survey/responses       {"visit","version","answers","completed"}    -> 201 {"ok":true} (or the mode set below)
 //   GET  /api/v3/public/early-access/status         (MLP/ARK-1847, the launch switch)             -> 200 {"open":bool,"opened_at":str|null}
-//                                                    stub.setMode("status", "open" | "closed" | "500" | "drop" | "slow" | "junk")
+//                                                    stub.setMode("status", "open" | "closed" | "500" | "404" | "drop" | "slow" | "junk")
 //
 // Used in a test:   const stub = await require("./stub-server.cjs").start(8770);
 //   stub.log            every request: { method, path, body (parsed or null), raw (length), problems: [...] , preflight }
@@ -40,6 +40,8 @@ function start(port) {
       if (mode === "drop") { req.socket.destroy(); return; }
       if (mode === "slow") { const t = setTimeout(() => { try { res.writeHead(200, { "Content-Type": "application/json", ...cors }); res.end(JSON.stringify({ open: false, opened_at: null })); } catch (e) {} }, 12000); req.on("close", () => clearTimeout(t)); return; }
       if (mode === "500") { res.writeHead(500, { "Content-Type": "application/json", ...cors }); res.end(JSON.stringify({ error_code: "server_error" })); return; }
+      // MLP/ARK-1905: "404" is production on Deploy 19 this week: the status door does not exist yet (FastAPI's own "Not Found").
+      if (mode === "404") { res.writeHead(404, { "Content-Type": "application/json", ...cors }); res.end(JSON.stringify({ detail: "Not Found" })); return; }
       const body = mode === "closed" ? { open: false, opened_at: null } : mode === "junk" ? { status: "maybe" } : { open: true, opened_at: "2026-12-19T04:30:00+00:00" };
       entry.body = body; if (mode !== "junk") entry.problems.push(...C.validateStatus(body));
       res.writeHead(200, { "Content-Type": "application/json", "Cache-Control": "public, max-age=30", ...cors }); res.end(JSON.stringify(body)); return;

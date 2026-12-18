@@ -352,6 +352,44 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
     await ctx.close();
   }
 
+  // =========================================================================================================
+  console.log("\n== E · Saturday on Deploy 19 (MLP/ARK-1905): the status door answers 404; the counts are sent without keepalive");
+  {
+    const statusEntries = () => stub.log.filter((e) => e.method === "GET" && e.path === C.STATUS_PATH);
+    const stateOf = (page) => page.evaluate(() => document.getElementById("apply-door").getAttribute("data-state"));
+    // record what each fetch to the server was asked for (keepalive), before any page script runs
+    const spy = () => { window.__fetches = []; const f = window.fetch; window.fetch = function (u, o) { window.__fetches.push({ u: String(u), keepalive: !!(o && o.keepalive) }); return f.apply(this, arguments); }; };
+    // E1: the plain address while the status is 404 (as Deploy 19 answers): the form, the status asked once
+    stub.reset(); stub.setMode("status", "404");
+    let ctx = await newCtx({ base: STUB }); let page = await ctx.newPage(); await page.addInitScript(spy);
+    const errs = []; page.on("pageerror", (e) => errs.push(String(e)));
+    await page.goto(BASE + APPLY, { waitUntil: "networkidle" });
+    await page.waitForFunction(() => document.getElementById("apply-door").getAttribute("data-state") !== "checking", null, { timeout: 8000 });
+    ok("the plain address while the status answers 404: the form shows, no \"soon\" words, the status asked once", (await stateOf(page)) === "open" && (await page.locator("#apply").isVisible()) && !(await page.locator("#door-soon").isVisible()) && statusEntries().length === 1);
+    await sleep(500);
+    const fx = await page.evaluate(() => window.__fetches);
+    const counts = fx.filter((f) => f.u.endsWith("/api/v3/public/early-access/events"));
+    ok("the view is counted (apply_view reaches the stub)", evs(stub).includes("apply_view"), evs(stub).join());
+    ok("no count asks for keepalive", counts.length >= 1 && counts.every((f) => !f.keepalive), JSON.stringify(counts));
+    // E2: a whole application from the plain address, with the status 404, reaches the stub
+    const data = JSON.parse(await page.evaluate(() => document.getElementById("apply-data").textContent));
+    await fill(page, data, 2);
+    await page.locator("#apply-btn").click();
+    await page.waitForSelector("#apply-done:not([hidden])", { timeout: 8000 }).catch(() => {});
+    const a = apps(stub);
+    ok("404 status: a whole application is posted once and the stub accepts it", a.length === 1 && a[0].problems.length === 0, a.length ? a[0].problems.join("; ") : "no request");
+    ok("404 status: the confirmation shows", await page.locator("#apply-done").isVisible());
+    ok("404 status: no page error", errs.length === 0, errs.join("; "));
+    await page.screenshot({ path: OUT + "/status404-sent__360.png" });
+    await ctx.close();
+    // E3: the walk address still works (the status never asked)
+    stub.reset(); stub.setMode("status", "404");
+    ctx = await newCtx({ base: STUB }); page = await ctx.newPage();
+    await page.goto(BASE + APPLY + "?walk=1", { waitUntil: "networkidle" });
+    ok("?walk=1 with the status 404: the form shows, the walk note, the status never asked", (await stateOf(page)) === "open" && (await page.locator("#apply").isVisible()) && (await page.locator("#walk-note").isVisible()) && statusEntries().length === 0);
+    await ctx.close();
+  }
+
   await browser.close();
   await stub.close();
   console.log(bad ? `\n${bad} FAILED` : "\nall passed");

@@ -20,10 +20,10 @@ export const FREE_LEAD =
   "We are choosing the first firms to use Maulya free until 31 March 2027, in return for real use and feedback. "
   + "Any other firm can apply for a free 15-day trial, with 15 more days when it sends us a short survey.";
 
-// Where Terms of Use and the Privacy Notice live: the app's own public pages (Shrinivas OK'd both texts on Sun 6 Dec 19:20, INBOX
-// 6560, "to be published on maulya.in and in the app"; the app's pages arrive with Deploy 20: #811, legalWords.ts termsPath and privacyPath).
-export const TERMS_PATH = "/terms";
-export const PRIVACY_PATH = "/privacy";
+// Where Terms of Use and the Privacy Notice live: this site's own pages, which carry the full texts (MLP/ARK-1905; Shrinivas OK'd both
+// texts on Sun 6 Dec 19:20, INBOX 6560, "to be published on maulya.in and in the app"; production, Deploy 19, has no app pages for them).
+export const TERMS_PATH = "/terms/";
+export const PRIVACY_PATH = "/privacy/";
 
 // The three plans, as Terms of Use v2 section 5.1 lists them. `kept` is the founding price (30% less).
 export const PLANS = [

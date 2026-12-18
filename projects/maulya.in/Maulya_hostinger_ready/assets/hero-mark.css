@@ -1,0 +1,9 @@
+/* MLP/ARK-1905 (Fri 18 Dec 2026): Home's hero mark. The approved Drop + Settle loader (maulya-loader.css and maulya-loader.motion.css,
+ * byte for byte from maulya-brand-2026-09-24/animation/, checked against APPROVED.sha256) plays ONE cycle, 4.7 s, and then rests on the
+ * exact still mark (the cycle's end is the rest pose: APPROVED.md, "Verification"). With "reduce motion" on, only the still mark shows:
+ * no drop and no "breathe" (#43's call, Shrinivas may overrule: his question 18). This file only limits the approved motion; it adds none. */
+.hero-mark { grid-column: 1 / -1; justify-self: start; margin: 0 0 4px; }
+.hero-mark .maulya-loader__svg * { animation-iteration-count: 1 !important; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark .maulya-loader__svg * { animation: none !important; }
+}

@@ -4,7 +4,8 @@
 //  - The visit id is a random uuid v4 kept in sessionStorage only. Never a cookie, never localStorage. If sessionStorage is not
 //    available the id lives in memory for the page.
 //  - Counting is "fire and forget": POST {apiBase}/api/v3/public/early-access/events, JSON {"visit","event","page"}, answered 204,
-//    sent with fetch + keepalive, credentials omitted. A failed count never shows anything and never stops anyone.
+//    sent with fetch, credentials omitted (MLP/ARK-1905: no keepalive; a keepalive request with a JSON body needs a preflight, and
+//    some browsers refuse that pair, so counts were lost; the counts go on a page's view and first answer, never as a page closes). A failed count never shows anything and never stops anyone.
 //  - It sends events only once the server has answered: the first event is the probe. If it fails (no network, not a 2xx), nothing
 //    more is sent for the rest of the visit (a flag in sessionStorage), so a server that is not live yet is not hit by every page.
 //  - Each event is sent at most once per page load. No tracker of any other kind: no analytics, no pixel.
@@ -65,7 +66,7 @@
     if (busy || !queue.length) return;
     busy = true;
     var e = queue.shift(), p;
-    try { p = post("/api/v3/public/early-access/events", e, { keepalive: true }); } catch (x) { fail(); return; }
+    try { p = post("/api/v3/public/early-access/events", e); } catch (x) { fail(); return; }
     // (post() may return a rejected promise: the .catch(fail) below handles it)
     p.then(function (r) { busy = false; if (r && r.ok) pump(); else fail(); }).catch(fail);
   }

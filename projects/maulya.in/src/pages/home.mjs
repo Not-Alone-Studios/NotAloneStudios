@@ -8,7 +8,11 @@ import { FREE_LEAD } from "./words.mjs";
 // "Who built it" (the maker block below: "Built by a practising registered valuer." and the two-founders paragraph):
 // Approved by the founder, Tue 10 Nov 2026 15:06. The visible text does not change.
 export default ({ L, shot, latest, card, cfg }) => ({
-  extraHead: `<link rel="stylesheet" href="/assets/journey.css?v=${cfg.__buildId}" />`,
+  // MLP/ARK-1905: the M mark's approved motion in the hero (hero-mark.css says how it plays once).
+  extraHead: `<link rel="stylesheet" href="/assets/journey.css?v=${cfg.__buildId}" />`
+    + `<link rel="stylesheet" href="/assets/brand/maulya-loader.css?v=${cfg.__buildId}" />`
+    + `<link rel="stylesheet" href="/assets/brand/maulya-loader.motion.css?v=${cfg.__buildId}" />`
+    + `<link rel="stylesheet" href="/assets/hero-mark.css?v=${cfg.__buildId}" />`,
   path: "/",
   title: "Maulya: office software for property valuers",
   description:
@@ -23,6 +27,7 @@ export default ({ L, shot, latest, card, cfg }) => ({
     <section class="hero on-body">
       <div class="wrap hero-grid">
         <div class="hero-copy">
+          <div class="maulya-loader maulya-loader--lg maulya-loader--dark hero-mark" role="img" aria-label="Maulya"><svg class="maulya-loader__svg" viewBox="0 0 576 360.6" aria-hidden="true" focusable="false"><defs><clipPath id="mly-loader-slot"><rect x="129.9" y="0" width="312.5" height="376.6"/></clipPath></defs><g clip-path="url(#mly-loader-slot)"><g class="maulya-loader__coins"><g class="maulya-loader__coin maulya-loader__coin--top"><g class="maulya-loader__coin-body"><circle class="maulya-loader__coin-far" cx="286.15" cy="264.2" r="86.95" fill="var(--mly-gold, #DA9F34)"/><rect class="maulya-loader__coin-rim" x="199.2" y="238.6" width="173.9" height="51.2" rx="19.5" fill="var(--mly-gold, #DA9F34)"/><g class="maulya-loader__coin-face"><circle cx="286.15" cy="264.2" r="86.95" fill="var(--mly-gold-face, #EDB85A)"/><circle cx="286.15" cy="264.2" r="69.6" fill="none" stroke="var(--mly-gold-back, #B6802B)" stroke-width="7"/></g></g></g><g class="maulya-loader__coin maulya-loader__coin--bottom"><g class="maulya-loader__coin-body"><circle class="maulya-loader__coin-far" cx="286.15" cy="335" r="86.95" fill="var(--mly-gold, #DA9F34)"/><rect class="maulya-loader__coin-rim" x="199.2" y="309.4" width="173.9" height="51.2" rx="19.5" fill="var(--mly-gold, #DA9F34)"/><g class="maulya-loader__coin-face"><circle cx="286.15" cy="335" r="86.95" fill="var(--mly-gold-back, #B6802B)"/><circle cx="286.15" cy="335" r="69.6" fill="none" stroke="var(--mly-gold-face, #EDB85A)" stroke-width="7"/></g></g></g></g><g class="maulya-loader__bars"><rect class="maulya-loader__bar maulya-loader__bar--bottom" x="199.2" y="309.4" width="173.9" height="51.2" rx="19.5" fill="var(--mly-gold, #DA9F34)"/><rect class="maulya-loader__bar maulya-loader__bar--top" x="199.2" y="238.6" width="173.9" height="51.2" rx="19.5" fill="var(--mly-gold, #DA9F34)"/></g></g><path class="maulya-loader__m" fill="var(--mly-ink, #094030)" d="M442.4 322.4V123.6L343.9 219H224.5l-94.6-94v195.7c0 12.1 8.8 21.3 19.7 24.9 2.4.8 7.7 1.6 9.3 3.1 2.7 2.6 2.9 11.9-2.5 11.9H4.4c-5.5 0-5.3-9.8-2.4-12.5 1.7-1.6 8.8-3.1 11.5-4.2 10.2-4.2 19.9-17.5 19.9-28.6V50.4c0-15.7-5.5-27.3-21-32.3-2.7-.8-7.8-1.6-9.6-3.6C-.4 10.8.7 0 7 0h113a49 49 0 0 1 26.3 9.9l144.1 140.4L439.2 6.6A36 36 0 0 1 456.8 0h116.7c1.4 0 2.5 1.2 2.5 2.5v9.9c0 1.3-1 2.8-2 3.6-1.7 1.3-8.2 2.5-10.8 3.4a31.5 31.5 0 0 0-19.7 29.8v269c0 13.2 7.7 23.9 20.2 28 2.3.8 7.6 1.4 9.2 3 2.6 2.6 2.3 11.4-2.9 11.4H417.5c-5.1 0-5.1-8.4-2.5-10.8 1.6-1.6 6.8-2.3 9.2-3.1a26 26 0 0 0 18.2-24.3"/></svg></div>
           <span class="kicker">For property valuers and their offices</span>
           <h1>Know where every valuation file stands.</h1>
           <div class="hero-side">

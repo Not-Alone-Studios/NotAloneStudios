@@ -6,7 +6,13 @@
 // LW.md for ARK): no updates reader on the app host, no auth.maulya.in host in the app's routing, no 50-firm waitlist in
 // force, and the property address is not locked after the first report (only borrower and bank are, in the code).
 
-import { TERMS_PATH, PRIVACY_PATH } from "./words.mjs";
+import { legalHtml, readLegalSource } from "./legal-text.mjs";
+
+// MLP/ARK-1905 (Fri 18 Dec 2026, main chat #43): production (Deploy 19) has no app /terms or /privacy this week, so each page keeps
+// the site's own part as it was, minus the lines that sent the reader to app.maulya.in/terms or /privacy, and then carries the full
+// text itself (src/pages/legal-text.mjs). Out of Privacy: the two notes that pointed to the app's notice. Out of Terms: the note that
+// pointed to the app's terms, and the last sentence of "Changes" ("The latest public version of this page is published here, and the
+// Terms of Use for Maulya are at app.maulya.in/terms."), my call: it is one sentence and it sends the reader to the app.
 
 const head = (title, lead) => `
     <section class="page-head">
@@ -19,7 +25,6 @@ export const privacy = ({ L }) => ({
   description: "The privacy notice for the public Maulya website, maulya.in.",
   body: `${head("Privacy notice", "How the public site at maulya.in handles information. It is not a substitute for the Privacy Notice for the Maulya app.")}
     <section class="section"><div class="wrap prose">
-      <div class="note green"><p><strong>The Privacy Notice for Maulya</strong>, the app and your firm's files, is at <a href="${L.app}${PRIVACY_PATH}">${L.app.replace("https://", "")}${PRIVACY_PATH}</a>. This page is only about this website.</p></div>
       <h2>What this notice covers</h2>
       <p>The public marketing and information site served from <strong>maulya.in</strong> and <strong>www.maulya.in</strong>: the product pages, pricing, the blog, the workflow survey, and the links into the app.</p>
       <h2>What it does not cover</h2>
@@ -36,7 +41,7 @@ export const privacy = ({ L }) => ({
       <p>The site sets no advertising cookies. The blog's checklists and search work only in your browser and are not sent anywhere.</p>
       <h2>Questions</h2>
       <p>Write to <a href="${L.mail("Privacy")}">support@maulya.in</a>.</p>
-      <div class="note"><p><strong>The app's Privacy Notice is the one that counts for your work.</strong> If you use Maulya, it is at <a href="${L.app}${PRIVACY_PATH}">${L.app.replace("https://", "")}${PRIVACY_PATH}</a>.</p></div>
+      ${legalHtml(readLegalSource("privacyNotice.md"), "privacy-notice")}
     </div></section>`,
 });
 
@@ -46,7 +51,6 @@ export const terms = ({ L }) => ({
   description: "The public terms for the Maulya website and the product rules that matter before you start: reports, assisted reports and informational content.",
   body: `${head("Terms", "The public terms for the Maulya site, and the product rules that matter before you start.")}
     <section class="section"><div class="wrap prose">
-      <div class="note green"><p><strong>The Terms of Use for Maulya</strong>, for firms that use the app, are at <a href="${L.app}${TERMS_PATH}">${L.app.replace("https://", "")}${TERMS_PATH}</a>. This page is about this website and the rules that matter before you start.</p></div>
       <h2>Using this site</h2>
       <p>maulya.in is an informational site: the product, pricing, the blog, the survey and the way in. Reading it does not create an account or give access to the Maulya app.</p>
       <h2>The app</h2>
@@ -60,7 +64,8 @@ export const terms = ({ L }) => ({
       <p>A report is counted the first time it is made. Making the same report again in a new version does not count again.</p>
       <p>The borrower's name and the bank can't be changed on a file after its first report. A report with a different borrower or bank needs a new file.</p>
       <h2>Changes</h2>
-      <p>These terms can be updated as the product, pricing and onboarding evolve. The latest public version of this page is published here, and the Terms of Use for Maulya are at <a href="${L.app}${TERMS_PATH}">${L.app.replace("https://", "")}${TERMS_PATH}</a>.</p>
+      <p>These terms can be updated as the product, pricing and onboarding evolve.</p>
+      ${legalHtml(readLegalSource("termsOfUse.md"), "terms-of-use")}
     </div></section>`,
 });
 

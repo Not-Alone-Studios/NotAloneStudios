@@ -1,0 +1,195 @@
+/* Maulya loader (approved 2026-09-25): Drop + Settle. The bars fall through the baseline; each coin appears in the opening at the top of the M, turns over in full view, drops behind the V and lands; then the pair sways like a balance and settles level.
+ * Markup: animation/maulya-loader.markup.html. Keyframes: animation/maulya-loader.motion.css (load both). Rest pose = the exact static mark.
+ * Animates transform and opacity only. Cycle 4.7 s (set --mly-loader-cycle to change it); rest pose held for 40 % of each cycle.
+ */
+.maulya-loader {
+  --mly-ink: #094030;
+  --mly-gold: #DA9F34;
+  --mly-gold-face: #EDB85A;
+  --mly-gold-back: #B6802B;
+  --mly-gold-glint: #FAE6BD;
+  --mly-loader-w: 80px;
+  --mly-loader-h: 50px;
+  --mly-loader-label-size: 14px;
+  --mly-loader-gap: 8px;
+  display: inline-grid;
+  justify-items: center;
+  align-items: center;
+  gap: var(--mly-loader-gap);
+  color: var(--mly-label, #3f5750);
+}
+
+.maulya-loader__svg {
+  display: block;
+  width: var(--mly-loader-w);
+  height: var(--mly-loader-h);
+  overflow: visible;
+}
+
+.maulya-loader__bars,
+.maulya-loader__bar {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+}
+
+.maulya-loader__label {
+  display: none;
+  max-width: 18ch;
+  margin: 0;
+  font-size: var(--mly-loader-label-size);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+.maulya-loader--with-label .maulya-loader__label {
+  display: block;
+}
+
+.maulya-loader--sm {
+  --mly-loader-w: 40px;
+  --mly-loader-h: 25px;
+  --mly-loader-label-size: 0px;
+  --mly-loader-gap: 0px;
+}
+
+.maulya-loader--md {
+  --mly-loader-w: 80px;
+  --mly-loader-h: 50px;
+  --mly-loader-label-size: 14px;
+  --mly-loader-gap: 8px;
+}
+
+.maulya-loader--lg {
+  --mly-loader-w: 120px;
+  --mly-loader-h: 75px;
+  --mly-loader-label-size: 15px;
+  --mly-loader-gap: 10px;
+}
+
+.maulya-loader--xl {
+  --mly-loader-w: 176px;
+  --mly-loader-h: 110px;
+  --mly-loader-label-size: 16px;
+  --mly-loader-gap: 12px;
+}
+
+.maulya-loader--sm .maulya-loader__label {
+  display: none;
+}
+
+.maulya-loader--dark {
+  --mly-ink: #F3F0E7;
+  --mly-label: rgba(243, 240, 231, 0.78);
+}
+
+.maulya-loader__coin {
+  opacity: 0;
+}
+
+.maulya-loader__coin-body {
+  transform-box: view-box;
+}
+
+.maulya-loader__coin--top .maulya-loader__coin-body {
+  transform-origin: 286.15px 264.2px;
+}
+
+.maulya-loader__coin--bottom .maulya-loader__coin-body {
+  transform-origin: 286.15px 335px;
+}
+
+.maulya-loader__coin-rim,
+.maulya-loader__coin-face,
+.maulya-loader__coin-far {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.maulya-loader__coin-face,
+.maulya-loader__coin-far {
+  transform: scaleY(0);
+}
+
+.maulya-loader__coin--bottom .maulya-loader__coin-body {
+  animation: mly-ds-bottom-group var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+.maulya-loader__coin--bottom .maulya-loader__coin-rim {
+  animation: mly-ds-bottom-rim var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+.maulya-loader__coin--bottom .maulya-loader__coin-face {
+  animation: mly-ds-bottom-face var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+.maulya-loader__coin--bottom .maulya-loader__coin-far {
+  animation: mly-ds-bottom-far var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+.maulya-loader__coin--bottom {
+  animation: mly-ds-bottom-show var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+.maulya-loader__bar--bottom {
+  animation: mly-ds-bottom-bar var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+.maulya-loader__coin--top .maulya-loader__coin-body {
+  animation: mly-ds-top-group var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+.maulya-loader__coin--top .maulya-loader__coin-rim {
+  animation: mly-ds-top-rim var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+.maulya-loader__coin--top .maulya-loader__coin-face {
+  animation: mly-ds-top-face var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+.maulya-loader__coin--top .maulya-loader__coin-far {
+  animation: mly-ds-top-far var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+.maulya-loader__coin--top {
+  animation: mly-ds-top-show var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+.maulya-loader__bar--top {
+  animation: mly-ds-top-bar var(--mly-loader-cycle, 4.7s) linear infinite;
+}
+
+
+/* three classes deep, so these always beat the per-coin animation rules above */
+.maulya-loader--paused .maulya-loader__svg .maulya-loader__bars,
+.maulya-loader--paused .maulya-loader__svg .maulya-loader__bar,
+.maulya-loader--paused .maulya-loader__svg .maulya-loader__coin,
+.maulya-loader--paused .maulya-loader__svg .maulya-loader__coin-body,
+.maulya-loader--paused .maulya-loader__svg .maulya-loader__coin-rim,
+.maulya-loader--paused .maulya-loader__svg .maulya-loader__coin-face,
+.maulya-loader--paused .maulya-loader__svg .maulya-loader__coin-far,
+.maulya-loader--paused .maulya-loader__svg .maulya-loader__flip,
+.maulya-loader--paused .maulya-loader__svg .maulya-loader__flip-face,
+.maulya-loader--paused .maulya-loader__svg .maulya-loader__flip-glint {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maulya-loader .maulya-loader__svg .maulya-loader__bars,
+  .maulya-loader .maulya-loader__svg .maulya-loader__bar,
+  .maulya-loader .maulya-loader__svg .maulya-loader__coin,
+  .maulya-loader .maulya-loader__svg .maulya-loader__coin-body,
+  .maulya-loader .maulya-loader__svg .maulya-loader__coin-rim,
+  .maulya-loader .maulya-loader__svg .maulya-loader__coin-face,
+  .maulya-loader .maulya-loader__svg .maulya-loader__coin-far,
+  .maulya-loader .maulya-loader__svg .maulya-loader__flip,
+  .maulya-loader .maulya-loader__svg .maulya-loader__flip-face,
+  .maulya-loader .maulya-loader__svg .maulya-loader__flip-glint {
+    animation: none;
+  }
+
+  .maulya-loader:not(.maulya-loader--paused) .maulya-loader__svg .maulya-loader__bars {
+    animation: mly-loader-breathe 2.4s ease-in-out infinite;
+  }
+}

@@ -63,7 +63,7 @@ export default ({ L }) => ({
 
         <div class="note green" style="margin-top:48px" id="founding">
           <h2 style="font-size:1.25rem">The founding price</h2>
-          <p>${FOUNDING_FREE} From 1 April 2027 to 31 March 2030 a founding firm pays 30% less than the listed price of its plan, if it earns the founding price in its first 3 months on Maulya: 50 real files completed, 25 pieces of feedback sent through "Send feedback", and 12 feedback calls with us. Maulya counts all three, and your firm can see its own count in the app. The full terms are in <a href="${L.app}${TERMS_PATH}">the Terms of Use</a>, section 4.</p>
+          <p>${FOUNDING_FREE} From 1 April 2027 to 31 March 2030 a founding firm pays 30% less than the listed price of its plan, if it earns the founding price in its first 3 months on Maulya: 50 real files completed, 25 pieces of feedback sent through "Send feedback", and 12 feedback calls with us. Maulya counts all three, and your firm can see its own count in the app. The full terms are in <a href="${TERMS_PATH}#terms-of-use">the Terms of Use</a>, section 4.</p>
         </div>
 
         <div class="note" style="margin-top:24px">
