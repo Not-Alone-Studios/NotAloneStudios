@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Property value estimator | Maulya</title>
+  <meta name="description" content="Land and building, worked out the way a bank valuation report does it. Free to use, and nothing you type leaves this page." />
+  <link rel="canonical" href="https://maulya.in/tools/" />
+  
+  <meta name="theme-color" content="#094030" />
+  <meta property="og:site_name" content="Maulya" />
+  <meta property="og:title" content="Property value estimator" />
+  <meta property="og:description" content="Land and building, worked out the way a bank valuation report does it. Free to use, and nothing you type leaves this page." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maulya.in/tools/" />
+  <meta property="og:image" content="https://maulya.in/assets/media/app/og-maulya.png" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/maulya-icon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/brand/maulya-apple-touch-icon.png" />
+  <link rel="alternate" type="application/atom+xml" title="Maulya blog" href="/blog/feed.xml" />
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css?v=mxt9wh3h" />
+  <link rel="stylesheet" href="/assets/tools.css?v=mxt9wh3h" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Maulya","url":"https://maulya.in/","logo":"https://maulya.in/assets/brand/maulya-icon-512.png","email":"support@maulya.in","parentOrganization":{"@type":"Organization","name":"Not Alone Studios"}}</script>
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" aria-label="Maulya, home"><img src="/assets/brand/maulya-lockup-no-tagline.svg" alt="Maulya" width="132" height="33" class="brand-img" /></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <div class="nav-panel" id="site-nav">
+        <nav class="nav" aria-label="Main"><a href="/product/">Product</a><a href="/for-whom/">Who it's for</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/tools/" aria-current="page">Tools</a></nav>
+        <div class="nav-actions">
+          <a class="btn btn-quiet" href="https://app.maulya.in/auth/sign-in">Sign in</a>
+          <a class="btn btn-gold" href="/early-access/apply/?src=tools">Apply for early access</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="tl-head">
+      <div class="wrap">
+        <nav class="tl-tabs" aria-label="Tools"><a href="/tools/" aria-current="page">Value estimator</a><a href="/tools/unit-converter/">Unit converter</a></nav>
+        <h1>Property value estimator</h1>
+        <p class="lead">Land and building, worked out the way a bank valuation report does it. Free to use, and nothing you type leaves this page.</p>
+      </div>
+    </section>
+    <section class="tl-main">
+      <div class="wrap tl-layout" data-estimator>
+        <form class="tl-form" novalidate>
+          <section class="tl-card" aria-labelledby="unit-h">
+            <h2 id="unit-h">1 · Unit</h2>
+            <p class="tl-sub">The land's area and rate follow this unit. Each area also shows in its partner unit.</p>
+            <div class="tl-chips" role="group" aria-labelledby="unit-h"><button type="button" class="tl-chip" data-unit="sqft" aria-pressed="true">Sq. Ft</button><button type="button" class="tl-chip" data-unit="sqm" aria-pressed="false">Sq. M</button><button type="button" class="tl-chip" data-unit="acre" aria-pressed="false">Acre</button><button type="button" class="tl-chip" data-unit="gunta" aria-pressed="false">Gunta</button><button type="button" class="tl-chip" data-unit="ha" aria-pressed="false">Hectare</button></div>
+          </section>
+
+          <section class="tl-card" aria-labelledby="land-h">
+            <h2 id="land-h">2 · Land</h2>
+            <div class="tl-grid tl-grid-2">
+              <div class="tl-field">
+                <label for="land-a">Land area</label>
+                <div class="tl-input"><input id="land-a" data-f="land-main" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,400" aria-describedby="land-a-unit" /><span class="tl-suffix" id="land-a-unit" data-unit-label>Sq. Ft</span></div>
+              </div>
+              <div class="tl-field">
+                <label for="land-b">Same area in <span data-partner-label>Sq. M</span></label>
+                <div class="tl-input"><input id="land-b" data-f="land-partner" inputmode="decimal" autocomplete="off" aria-describedby="land-b-unit" /><span class="tl-suffix" id="land-b-unit" data-partner-label>Sq. M</span></div>
+              </div>
+            </div>
+            <p class="tl-sub tl-gap">Type in either box. A figure you type stays exactly as you typed it.</p>
+            <div class="tl-field tl-rate">
+              <label for="land-r">Adopted market rate</label>
+              <div class="tl-input"><span class="tl-prefix" aria-hidden="true">₹</span><input id="land-r" data-f="land-rate" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,900" aria-describedby="land-r-unit" /><span class="tl-suffix" id="land-r-unit"><span>per <span data-unit-label>Sq. Ft</span></span></span></div>
+            </div>
+            <p class="tl-line">Land value <b data-land-value>₹0</b></p>
+          </section>
+
+          <section class="tl-card" aria-labelledby="build-h">
+            <h2 id="build-h">3 · Building</h2>
+            <div class="tl-bunit" data-bunit-box hidden>
+              <div class="tl-label" id="bu-h">The building's unit</div>
+              <div class="tl-chips" role="group" aria-labelledby="bu-h"><button type="button" class="tl-chip" data-bunit="sqft" aria-pressed="true">Sq. Ft</button><button type="button" class="tl-chip" data-bunit="sqm" aria-pressed="false">Sq. M</button></div>
+            </div>
+            <div data-floors>
+          <div class="tl-floor" data-floor>
+            <div class="tl-floor-head"><b data-name>Ground floor</b><button type="button" class="tl-remove" data-remove aria-label="Remove the ground floor">Remove</button></div>
+            <div class="tl-grid">
+              <div class="tl-field"><label data-label="a" for="fa0">Area (Sq. Ft)</label><input id="fa0" data-f="area-main" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,800" /></div>
+              <div class="tl-field"><label data-label="b" for="fb0">Area (Sq. M)</label><input id="fb0" data-f="area-partner" inputmode="decimal" autocomplete="off" /></div>
+              <div class="tl-field"><label data-label="r" for="fr0">Rate per Sq. Ft (₹)</label><input id="fr0" data-f="rate" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,200" /></div>
+              <p class="tl-cost">Cost <b data-cost>₹0</b></p>
+            </div>
+          </div>
+            </div>
+            <button type="button" class="tl-add" data-add-floor>+ Add a floor</button>
+            <div class="tl-year">
+              <div class="tl-field">
+                <label for="yr">Year of construction</label>
+                <input id="yr" data-f="year" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="e.g. 2016" aria-describedby="yr-note" />
+              </div>
+              <p class="tl-sub" id="yr-note">The whole building is depreciated from this year, over a 65-year life for an RCC building, as Maulya's reports do. <span data-age></span></p>
+            </div>
+            <p class="tl-line">Built-up area <b data-b-area>0 Sq. Ft</b> · Cost before depreciation <b data-b-cost>₹0</b></p>
+          </section>
+
+          <section class="tl-card" aria-labelledby="amen-h">
+            <h2 id="amen-h">4 · Amenities</h2>
+            <div data-amenities></div>
+            <button type="button" class="tl-add" data-add-amenity>+ Add an amenity</button>
+            <p class="tl-line">Amenities <b data-amen>₹0</b></p>
+          </section>
+
+          <div class="tl-buttons">
+            <button type="submit" class="btn btn-gold">Calculate the value</button>
+            <button type="button" class="btn btn-line" data-clear>Clear all</button>
+          </div>
+        </form>
+
+        <aside class="tl-aside" aria-label="The value">
+          <p class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-status></p>
+          <div class="tl-empty" data-empty>Fill in the land, the building and any amenities, then press <b>Calculate the value</b>. The value and how it was worked out show here.</div>
+          <div data-result hidden>
+            <div class="tl-total">
+              <div class="tl-total-k">Value of the property</div>
+              <div class="tl-total-v" data-total>₹0</div>
+              <div class="tl-total-a" data-about></div>
+              <div class="tl-total-w" data-words></div>
+            </div>
+            <div class="tl-card tl-how">
+              <h2>How it was worked out</h2>
+              <div data-lines></div>
+              <p class="tl-fine">This is an estimate, not a valuation report.</p>
+            </div>
+            <div class="tl-cream">
+              <p>In Maulya, these figures go straight into the bank's report format, with the site visit, photos and invoice on the same file.</p>
+              <p class="tl-cream-go"><a class="tl-link" href="/early-access/apply/?src=tools">Apply for early access →</a></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <template data-floor-tpl><div class="tl-floor" data-floor>
+            <div class="tl-floor-head"><b data-name>Ground floor</b><button type="button" class="tl-remove" data-remove aria-label="Remove the ground floor">Remove</button></div>
+            <div class="tl-grid">
+              <div class="tl-field"><label data-label="a" for="fa0">Area (Sq. Ft)</label><input id="fa0" data-f="area-main" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,800" /></div>
+              <div class="tl-field"><label data-label="b" for="fb0">Area (Sq. M)</label><input id="fb0" data-f="area-partner" inputmode="decimal" autocomplete="off" /></div>
+              <div class="tl-field"><label data-label="r" for="fr0">Rate per Sq. Ft (₹)</label><input id="fr0" data-f="rate" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,200" /></div>
+              <p class="tl-cost">Cost <b data-cost>₹0</b></p>
+            </div>
+          </div></template>
+      <template data-amenity-tpl><div class="tl-amen" data-amenity>
+            <div class="tl-field tl-amen-name"><label data-label="n" for="an0">Amenity 1</label><input id="an0" data-f="amen-name" autocomplete="off" placeholder="e.g. Compound wall" /></div>
+            <div class="tl-field tl-amen-value"><label data-label="v" for="av0">Value (₹)</label><input id="av0" data-f="amen-value" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,50,000" /></div>
+            <button type="button" class="tl-remove" data-remove>Remove</button>
+          </div></template>
+    </section>
+
+    <section class="closing on-body tl-band">
+      <div class="wrap tl-band-row">
+        <div>
+          <h2>Every file, report and payment of your firm in one place.</h2>
+          <p class="lead">Free until 31 March 2027 for founding firms.</p>
+        </div>
+        <a class="btn btn-gold" href="/early-access/apply/?src=tools">Apply for early access</a>
+      </div>
+    </section>
+    <script src="/assets/tools-core.js?v=mxt9wh3h" defer></script>
+    <script src="/assets/tools-estimator.js?v=mxt9wh3h" defer></script>
+
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <p class="foot-name"><img src="/assets/brand/maulya-lockup-reverse.svg" alt="Maulya" width="220" height="63" class="foot-logo" /></p>
+        <p>Office software for property valuers in India: files, site visits, photos, reports and fees in one place. The valuation stays the valuer's.</p>
+        <p>Built by Not Alone Studios, Karnataka.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Site">
+        <h2 class="foot-h">The site</h2>
+        <a href="/product/">Product</a><a href="/for-whom/">Who it's for</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a>
+      </nav>
+      <nav class="foot-nav" aria-label="Getting started">
+        <h2 class="foot-h">Getting started</h2>
+        <a class="" href="/early-access/apply/?src=tools">Apply for early access</a><a href="https://app.maulya.in/auth/sign-in">Sign in</a><a href="/survey/">The office survey</a><a href="mailto:support@maulya.in?subject=Maulya">support@maulya.in</a>
+      </nav>
+      <nav class="foot-nav" aria-label="Policies">
+        <h2 class="foot-h">Policies</h2>
+        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/blog/feed.xml">Blog feed</a>
+      </nav>
+    </div>
+    <div class="wrap foot-small"><p>© 2026 Not Alone Studios. Pictures of the app are from its review mode: every name, bank branch and place in them is made up.</p></div>
+  </footer>
+  <script src="/assets/site.js?v=mxt9wh3h" defer></script>
+</body>
+</html>

@@ -22,6 +22,8 @@ import pricing from "../src/pages/pricing.mjs";
 import about from "../src/pages/about.mjs";
 import earlyAccess from "../src/pages/early-access.mjs";
 import earlyAccessApply from "../src/pages/early-access-apply.mjs";
+import tools from "../src/pages/tools.mjs"; // MLP/ARK-1929: /tools/ and /tools/unit-converter/
+import toolsConverter from "../src/pages/tools-converter.mjs";
 import { privacy, terms, notFound } from "../src/pages/legal.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -39,7 +41,7 @@ const MOVED = {
   "/updates/": "/blog/",
 };
 
-const STATIC_PAGES = [home, product, forWhom, pricing, about, earlyAccess, earlyAccessApply, privacy, terms, notFound];
+const STATIC_PAGES = [home, product, forWhom, pricing, about, earlyAccess, earlyAccessApply, tools, toolsConverter, privacy, terms, notFound];
 
 function rm(p) { fs.rmSync(p, { recursive: true, force: true }); }
 function write(file, text) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); }

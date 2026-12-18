@@ -89,6 +89,15 @@ p { margin: 0 0 1em; }
   .nav-actions { flex-direction: column; align-items: stretch; }
 }
 @media (min-width: 981px) { .nav-panel { display: flex !important; } }
+/* MLP/ARK-1929: with the Tools link the header has six links; between 981 and 1180 px they sit closer so the row stays one row. */
+@media (min-width: 981px) and (max-width: 1180px) {
+  .top-row { gap: 12px; }
+  .nav-panel { gap: 8px; }
+  .nav { gap: 0; }
+  .nav a { padding: 10px 8px; }
+  .nav-actions { gap: 6px; }
+  .nav-actions .btn { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
+}
 
 /* Sections */
 .section { padding: clamp(56px, 7vw, 104px) 0; }

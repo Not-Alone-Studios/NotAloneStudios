@@ -1,5 +1,11 @@
 # Changelog - maulya.in
 
+## [2026-12-18] - The Tools: a property value estimator and a unit converter (MLP/ARK-1929, Lane LW)
+- Branch `maulya-site/2026-12-21-tools`, from `9e55c0a` (Saturday's rebuild), NOT on the form tracker's branch: the tools may go up before the combined deploy. Shrinivas's approved brief and two approved mockups (Fri 18 Dec 2026, 20:19, "the tools look perfect. proceed"): their words, order, fields and sums.
+- New pages `/tools/` (the value estimator) and `/tools/unit-converter/` (the converter), each with the tab bar "Value estimator · Unit converter", the site's green band and footer; a **Tools** link in the header of every page (and the phone's menu). Every "Apply for early access" link on the two pages, header and footer included, goes to `/early-access/apply/?src=tools` (`links(cfg, "tools")` and the page option `applySrc` in `build/layout.mjs`; without them every link is as before).
+- Everything runs in the visitor's browser (`src/assets/tools-core.js` the sums, `tools-estimator.js`, `tools-converter.js`, `tools.css`): no request, no storage, no cookie, no count, no third-party script. `visit.js` is not on these pages (no existing count fits them).
+- The checks: `build/tools/tools-cases.json` (the one list of cases, for #42's in-app calculator too), `tools-engine.py` (the cases through the calc engine, read only), `tools-check.cjs` (Node alone), `tools-site.cjs` (Chrome).
+
 ## [2026-12-17] - maulya.in for early access, part 2: words, links, pictures, the launch switch (MLP/ARK-1847, Lane LW)
 - Branch `maulya-site/2026-12-17-early-access`, started from Shrinivas's `srk/early-access-server-1112` (`2f0d21b`, SRK-122: his page words and the sending code), which is a direct descendant of the live build; his wording is kept except where a founder's later dated words made a line untrue. Not brought in: the 28 Nov "soon" build and the 20 Nov polish branch (ARK-992).
 - Words (one place: `src/pages/words.mjs`): prices Tier 1/2/3 ₹3,999 / ₹5,999 / ₹7,999 a month plus GST, the founding price 30% less; founding firms free until 31 March 2027; any other firm a 15-day trial plus 15 days when it sends the survey; no more "six weeks", "10 to 15" or "16 November"; no "kept for one year" (D7); "in beta" lines gone.
