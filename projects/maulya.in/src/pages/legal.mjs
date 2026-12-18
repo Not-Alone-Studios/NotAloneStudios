@@ -23,12 +23,12 @@ export const privacy = ({ L }) => ({
   path: "/privacy/",
   title: "Privacy notice",
   description: "The privacy notice for the public Maulya website, maulya.in.",
-  body: `${head("Privacy notice", "How the public site at maulya.in handles information. It is not a substitute for the Privacy Notice for the Maulya app.")}
+  body: `${head("Privacy notice", "How the public site at maulya.in handles information.")}
     <section class="section"><div class="wrap prose">
       <h2>What this notice covers</h2>
       <p>The public marketing and information site served from <strong>maulya.in</strong> and <strong>www.maulya.in</strong>: the product pages, pricing, the blog, the workflow survey, and the links into the app.</p>
       <h2>What it does not cover</h2>
-      <p>Using Maulya itself, signing in and working in your firm happen in the app at <strong>${L.app.replace("https://", "")}</strong>. The app has its own policy, which you accept inside the product.</p>
+      <p>Using Maulya itself, signing in and working in your firm happen in the app at <strong>${L.app.replace("https://", "")}</strong>.</p>
       <h2>Information this site handles</h2>
       <ul>
         <li>Basic visit and hosting information needed to serve the site.</li>
@@ -54,7 +54,7 @@ export const terms = ({ L }) => ({
       <h2>Using this site</h2>
       <p>maulya.in is an informational site: the product, pricing, the blog, the survey and the way in. Reading it does not create an account or give access to the Maulya app.</p>
       <h2>The app</h2>
-      <p>Working in Maulya happens in the app at <strong>${L.app.replace("https://", "")}</strong>: signing in, your firm's files, reports, billing and settings. The app's own terms apply there.</p>
+      <p>Working in Maulya happens in the app at <strong>${L.app.replace("https://", "")}</strong>: signing in, your firm's files, reports, billing and settings.</p>
       <h2>Informational material</h2>
       <p>Articles, pricing explanations and product notes are informational. They do not replace the professional judgment of a registered valuer and are not legal, financial or regulatory advice.</p>
       <h2>Assisted report generation</h2>

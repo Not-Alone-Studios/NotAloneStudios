@@ -253,6 +253,9 @@ for (const base of ["dist/live", "dist/preview"]) {
   for (const f of walk(path.join(ROOT, base)).filter((x) => /\.(html|xml)$/.test(x))) {
     const rel = path.relative(path.join(ROOT, base), f).replace(/\\/g, "/");
     if (rel === "about/index.html" || rel.endsWith("/about/index.html")) continue;
+    // MLP/ARK-1917, Shrinivas's answer 23 (SRK ANSWER MC43 23, Fri 18 Dec 2026 20:19 IST): the Terms and Privacy pages name him as the
+    // trader and the grievance officer, so this check skips those two pages only; every other page is still checked.
+    if (/^(.*\/)?(terms|privacy)\/index\.html$/.test(rel) && !/\/blog\//.test("/" + rel)) continue;
     const t = fs.readFileSync(f, "utf8");
     eq(`${base}/${rel}: no founder name or photo`, /Shrinivas|founders\/shrinivas/i.test(t), false);
   }
