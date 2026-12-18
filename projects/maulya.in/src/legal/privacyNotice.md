@@ -36,7 +36,10 @@ If your firm's owner agrees to share map data, we keep only these for each finis
 - the site's location;
 - the kind of property;
 - the rate adopted, and the government guideline rate;
+- the valuation amount;
 - the month it was valued.
+
+We use this map data to show your firm the map, and to build Maulya's larger valuation maps and area statistics, now and in the future.
 
 We **never** share a name, phone number, bank, branch or file number. A firm that does not agree shares nothing, and doesn't see the map.
 
@@ -46,7 +49,7 @@ We use trusted service providers, only for these jobs:
 | Service | What it does for Maulya | Where |
 |---|---|---|
 | Hostinger | Our servers and database | India (Mumbai) |
-| Cloudflare | Storing documents and photos, and protecting the website | May be outside India |
+| Cloudflare | Storing documents and photos, keeping backup copies, and protecting the website | May be outside India |
 | WorkOS | Sign-in (including "Continue with Google") | Outside India |
 | Google | Google sign-in, the map, and notifications on the phone app | Outside India |
 | Resend | Sending Maulya's emails | Outside India |

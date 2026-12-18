@@ -91,9 +91,10 @@ GST is added to every price where it applies.
 - to run Maulya for your firm;
 - to keep it safe;
 - to fix faults;
+- to build Maulya's valuation maps and area statistics, from map data only (6.2);
 - as the law requires.
 
-6.2 **Nothing from one firm ever reaches another firm**, except what your firm's owner agrees to share in writing in Maulya. One example is the map of nearby valuations. A firm that turns it on shares only its location, kind of property, rate, guideline rate and month, and never a name, bank or file number.
+6.2 **Nothing from one firm ever reaches another firm**, except what your firm's owner agrees to share in writing in Maulya. One example is the map of nearby valuations. A firm that turns it on shares only each finished file's location, kind of property, rate, guideline rate, valuation amount and month (its **map data**), and never a name, bank, branch or file number. **Maulya may also use map data, without those details, to build larger valuation maps and area statistics, now and in the future.**
 
 6.3 Personal data is handled as our Privacy Notice says, under India's Digital Personal Data Protection Act, 2023. Your firm is responsible for having the right to give us the personal data of its clients, borrowers and people.
 

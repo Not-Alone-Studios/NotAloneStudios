@@ -390,6 +390,61 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
     await ctx.close();
   }
 
+  // =========================================================================================================
+  console.log("\n== F · ?src= on the shared links (MLP/ARK-1924, Shrinivas's section 3: the links carry ?src=wa and ?src=dm): each page shows and counts exactly as without it; only walk=1 opens the walk");
+  {
+    const statusEntries = () => stub.log.filter((e) => e.method === "GET" && e.path === C.STATUS_PATH);
+    // what a visitor sees and what the page counts: h1, the apply door's state, the form, the walk note, the counts (event and page), the status reads
+    const look = async (url, statusMode) => {
+      stub.reset(); stub.setMode("status", statusMode);
+      const ctx = await newCtx({ base: STUB }); const page = await ctx.newPage();
+      const errs = []; page.on("pageerror", (e) => errs.push(String(e)));
+      await page.goto(BASE + url, { waitUntil: "networkidle" });
+      if (await page.locator("#apply-door").count()) await page.waitForFunction(() => document.getElementById("apply-door").getAttribute("data-state") !== "checking", null, { timeout: 8000 });
+      await sleep(700);
+      const r = {
+        h1: (await page.locator("h1").first().textContent() || "").trim(),
+        door: await page.evaluate(() => { const d = document.getElementById("apply-door"); return d ? d.getAttribute("data-state") : null; }),
+        form: (await page.locator("#apply").count()) ? await page.locator("#apply").isVisible() : null,
+        walk: await page.locator("#walk-note").count(),
+        counts: stub.log.filter((e) => e.method === "POST" && e.path.endsWith("/events")).map((e) => e.body && (e.body.event + " " + e.body.page)),
+        status: statusEntries().length,
+        errs: errs.length,
+      };
+      await ctx.close();
+      return r;
+    };
+    const PAIRS = [["/", "/?src=wa"], ["/early-access/", "/early-access/?src=wa"], [APPLY, APPLY + "?src=dm"], [APPLY, APPLY + "?src=wa&x=1"], ["/survey/", "/survey/?src=wa"]];
+    for (const statusMode of ["404", "closed"]) {
+      for (const [plain, withSrc] of PAIRS) {
+        const a = await look(plain, statusMode), b = await look(withSrc, statusMode);
+        ok(`status ${statusMode}: "${withSrc}" shows and counts as "${plain}"`, JSON.stringify(a) === JSON.stringify(b) && a.walk === 0 && a.errs === 0, JSON.stringify(b));
+      }
+    }
+    // only walk=1 opens the walk, ?src= beside it too
+    for (const q of ["?src=wa&walk=1", "?walk=1&src=dm"]) {
+      const w = await look(APPLY + q, "closed");
+      ok(`status closed: "${APPLY}${q}" opens the walk (form, note, the status never asked)`, w.door === "open" && w.form === true && w.walk === 1 && w.status === 0 && w.errs === 0, JSON.stringify(w));
+    }
+    const c = await look(APPLY + "?src=wa", "closed");
+    ok(`status closed: "${APPLY}?src=wa" stays closed (no form, no walk note, the status asked once)`, c.door === "closed" && c.form === false && c.walk === 0 && c.status === 1, JSON.stringify(c));
+    // a whole application from ?src=dm sends the same body (the keys) as the plain address
+    const bodyFrom = async (url) => {
+      stub.reset(); stub.setMode("status", "404");
+      const ctx = await newCtx({ base: STUB }); const page = await ctx.newPage();
+      await page.goto(BASE + url, { waitUntil: "networkidle" });
+      await page.waitForFunction(() => document.getElementById("apply-door").getAttribute("data-state") !== "checking", null, { timeout: 8000 });
+      const data = JSON.parse(await page.evaluate(() => document.getElementById("apply-data").textContent));
+      await fill(page, data, 2);
+      await page.locator("#apply-btn").click();
+      await page.waitForSelector("#apply-done:not([hidden])", { timeout: 8000 }).catch(() => {});
+      const a = apps(stub); await ctx.close();
+      return a.length === 1 ? { problems: a[0].problems.length, top: Object.keys(a[0].body || {}).sort(), answers: Object.keys((a[0].body || {}).answers || {}).sort() } : { n: a.length };
+    };
+    const p0 = await bodyFrom(APPLY), p1 = await bodyFrom(APPLY + "?src=dm");
+    ok(`status 404: an application from "${APPLY}?src=dm" is accepted with the same keys as from the plain address`, p0.problems === 0 && JSON.stringify(p0) === JSON.stringify(p1), JSON.stringify(p1.top));
+  }
+
   await browser.close();
   await stub.close();
   console.log(bad ? `\n${bad} FAILED` : "\nall passed");
