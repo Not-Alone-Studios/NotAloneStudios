@@ -237,6 +237,55 @@ async function send(page) {
     await ctx.close();
   }
 
+  // ---- 7. MLP/ARK-1939: the tag from any first page (Home, the Tools pages, any other: site.js keeps it, visit.js reads it)
+  console.log("\n== 7 · any first page (ARK-1939)");
+  const kept = (page) => page.evaluate(() => ({ src: sessionStorage.getItem("maulya_visit_src"), visit: sessionStorage.getItem("maulya_visit"),
+    n: sessionStorage.length, ls: localStorage.length, cookie: document.cookie }));
+  for (const [first, then, want] of [
+    ["/?src=wa", ["/about/"], "wa"], ["/tools/?src=dm", [], "dm"], ["/tools/unit-converter/?src=mail", ["/pricing/"], "mail"],
+    ["/pricing/?src=tools", [], "tools"], ["/?src=WA", [], "other"], ["/blog/?src=somewhere", [], "other"],
+    ["/?src=wa", ["/early-access/?src=dm"], "wa"], ["/", [APPLY + "?src=wa"], "wa"], ["/?src=", [], ""]]) {
+    const { s, ctx, page, errs } = await visit("open");
+    await page.goto(BASE + first, { waitUntil: "networkidle" });
+    const k = await kept(page);
+    const onFirst = s.log.length;
+    if (!first.startsWith("/early-access")) {
+      ok(`${first}: nothing sent from this page; only the tag kept (${first.includes("src=") && want ? `"${want}"` : "nothing"}), no visit id, no cookie, no localStorage`,
+        onFirst === 0 && k.src === (first.includes("src=") && want ? want : null) && k.visit === null && k.n === (k.src === null ? 0 : 1) && k.ls === 0 && k.cookie === "",
+        JSON.stringify({ sent: onFirst, ...k }));
+    }
+    for (const p of then) await page.goto(BASE + p, { waitUntil: "networkidle" });
+    await page.goto(BASE + APPLY, { waitUntil: "networkidle" });
+    await fillTo(page, await dataOf(page), 1, 28);
+    const sent = await send(page); await sleep(400);
+    const ev = evs(s.log), a = apps(s.log);
+    ok(`${[first, ...then, APPLY].join(" → ")}: every count and the application carry ${want ? `"${want}"` : "no src"}`,
+      sent && ev.length >= 4 && a.length === 1 && [...ev, a[0]].every((b) => (want ? b.src === want : !("src" in b))),
+      JSON.stringify([...ev.map((b) => [b.event, b.src]), a.length ? a[0].src : "no application"]));
+    ok("the stand-in found nothing wrong; no page error", problems(s.log).length === 0 && errs.length === 0, problems(s.log).concat(errs).join(" | "));
+    await ctx.close();
+  }
+  {
+    // a visit already begun (its id kept): a later ?src= on any page is not taken
+    const { s, ctx, page } = await visit("open", () => { try { if (!sessionStorage.getItem("maulya_visit")) sessionStorage.setItem("maulya_visit", "0b4c6a2e-1f3d-4a5b-8c7d-9e0f1a2b3c4d"); } catch (e) {} });
+    await page.goto(BASE + "/?src=wa", { waitUntil: "networkidle" });
+    ok("a visit already begun (id kept): /?src=wa keeps no tag", (await kept(page)).src === null);
+    await page.goto(BASE + APPLY, { waitUntil: "networkidle" });
+    await page.locator('[data-qwrap="1"] .opt').first().click(); await sleep(300);
+    ok("… and its counts carry no src", evs(s.log).length >= 1 && evs(s.log).every((b) => !("src" in b)));
+    await ctx.close();
+  }
+  {
+    // the same page with and without ?src=: the same words on screen
+    const { ctx, page } = await visit("open");
+    for (const p of ["/", "/tools/", "/tools/unit-converter/", "/pricing/"]) {
+      await page.goto(BASE + p, { waitUntil: "networkidle" }); const plain = await page.locator("body").innerText();
+      await page.goto(BASE + p + "?src=wa", { waitUntil: "networkidle" }); const tagged = await page.locator("body").innerText();
+      ok(`${p}?src=wa shows the same words as ${p}`, plain === tagged);
+    }
+    await ctx.close();
+  }
+
   await browser.close();
   console.log(`\n${good} ok, ${bad} FAIL`);
   process.exit(bad ? 1 : 0);
