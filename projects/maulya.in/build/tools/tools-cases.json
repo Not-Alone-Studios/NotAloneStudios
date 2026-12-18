@@ -1,0 +1,1475 @@
+{
+ "about": "MLP/ARK-1929: the cases the Tools are checked on. The estimator's inputs are typed as the page carries them ({v: as typed, u: the unit it was typed in}); each case's engine answers are what Maulya's own calc engine says (tools-engine.py --write, read only). The converter's lists are in converterAreas and converterRates. #42's in-app Quick tools calculator takes this same file later, so the two never disagree.",
+ "thisYear": 2026,
+ "estimator": [
+  {
+   "id": "brief-his-case",
+   "note": "Brief section 5, his case: 1,200 sq ft of land at 2,500 and 1,000 sq ft built in 2014 at 1,800 (44,68,000)",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "1,200",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "2,500",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,000",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "1,800",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2014",
+   "amenities": [],
+   "engine": {
+    "land_value": 3000000,
+    "replacement_value": 1800000,
+    "depreciation_value": 332308,
+    "net_building_value": 1467692,
+    "amenities_total": 0,
+    "market_value_say_value": 4468000,
+    "market_value_words": "(RUPEES FORTY FOUR LAKH SIXTY EIGHT THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "brief-mockup-example",
+   "note": "Brief section 5, the mockup's example (2,24,67,500): 2,400 sq ft at 5,900; floors 1,800 and 1,600 at 2,200, 900 at 2,000; built 2016; three amenities",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "2,400",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "5,900",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,800",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,200",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "1,600",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,200",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "900",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,000",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2016",
+   "amenities": [
+    {
+     "name": "Amenity 1",
+     "value": "2,50,000"
+    },
+    {
+     "name": "Amenity 2",
+     "value": "1,20,000"
+    },
+    {
+     "name": "Amenity 3",
+     "value": "85,000"
+    }
+   ],
+   "engine": {
+    "land_value": 14160000,
+    "replacement_value": 9280000,
+    "depreciation_value": 1427692,
+    "net_building_value": 7852308,
+    "amenities_total": 455000,
+    "market_value_say_value": 22467500,
+    "market_value_words": "(RUPEES TWO CRORE TWENTY FOUR LAKH SIXTY SEVEN THOUSAND FIVE HUNDRED ONLY)"
+   }
+  },
+  {
+   "id": "land-sqm",
+   "note": "Land in Sq. M, building in Sq. M (the building follows the land's unit)",
+   "unit": "sqm",
+   "bUnit": "sqm",
+   "land": {
+    "v": "250",
+    "u": "sqm"
+   },
+   "rate": {
+    "v": "60,000",
+    "u": "sqm"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "200",
+      "u": "sqm"
+     },
+     "rate": {
+      "v": "25,000",
+      "u": "sqm"
+     }
+    },
+    {
+     "area": {
+      "v": "180",
+      "u": "sqm"
+     },
+     "rate": {
+      "v": "24,000",
+      "u": "sqm"
+     }
+    }
+   ],
+   "year": "2010",
+   "amenities": [
+    {
+     "name": "Amenity 1",
+     "value": "1,75,000"
+    }
+   ],
+   "engine": {
+    "land_value": 15000000,
+    "replacement_value": 9320000,
+    "depreciation_value": 2294154,
+    "net_building_value": 7025846,
+    "amenities_total": 175000,
+    "market_value_say_value": 22201000,
+    "market_value_words": "(RUPEES TWO CRORE TWENTY TWO LAKH ONE THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "land-acre-building-sqft",
+   "note": "Land in Acre, building in Sq. Ft (his ruling 23 for farm files)",
+   "unit": "acre",
+   "bUnit": "sqft",
+   "land": {
+    "v": "2.5",
+    "u": "acre"
+   },
+   "rate": {
+    "v": "1,50,00,000",
+    "u": "acre"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "2,000",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "1,900",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "1,000",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "1,900",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2000",
+   "amenities": [
+    {
+     "name": "Amenity 1",
+     "value": "3,00,000"
+    },
+    {
+     "name": "Amenity 2",
+     "value": "75,000"
+    }
+   ],
+   "engine": {
+    "land_value": 37500000,
+    "replacement_value": 5700000,
+    "depreciation_value": 2280000,
+    "net_building_value": 3420000,
+    "amenities_total": 375000,
+    "market_value_say_value": 41295000,
+    "market_value_words": "(RUPEES FOUR CRORE TWELVE LAKH NINETY FIVE THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "land-acre-building-sqm",
+   "note": "Land in Acre, building in Sq. M",
+   "unit": "acre",
+   "bUnit": "sqm",
+   "land": {
+    "v": "4.25",
+    "u": "acre"
+   },
+   "rate": {
+    "v": "90,00,000",
+    "u": "acre"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "300",
+      "u": "sqm"
+     },
+     "rate": {
+      "v": "20,000",
+      "u": "sqm"
+     }
+    }
+   ],
+   "year": "2008",
+   "amenities": [],
+   "engine": {
+    "land_value": 38250000,
+    "replacement_value": 6000000,
+    "depreciation_value": 1661538,
+    "net_building_value": 4338462,
+    "amenities_total": 0,
+    "market_value_say_value": 42588500,
+    "market_value_words": "(RUPEES FOUR CRORE TWENTY FIVE LAKH EIGHTY EIGHT THOUSAND FIVE HUNDRED ONLY)"
+   }
+  },
+  {
+   "id": "land-gunta",
+   "note": "Land in Gunta, one floor in Sq. Ft",
+   "unit": "gunta",
+   "bUnit": "sqft",
+   "land": {
+    "v": "20",
+    "u": "gunta"
+   },
+   "rate": {
+    "v": "8,00,000",
+    "u": "gunta"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,200",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,000",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2018",
+   "amenities": [
+    {
+     "name": "Amenity 1",
+     "value": "50,000"
+    }
+   ],
+   "engine": {
+    "land_value": 16000000,
+    "replacement_value": 2400000,
+    "depreciation_value": 295385,
+    "net_building_value": 2104615,
+    "amenities_total": 50000,
+    "market_value_say_value": 18155000,
+    "market_value_words": "(RUPEES ONE CRORE EIGHTY ONE LAKH FIFTY FIVE THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "land-hectare-no-floor",
+   "note": "Land in Hectare, no building",
+   "unit": "ha",
+   "bUnit": "sqft",
+   "land": {
+    "v": "1.2",
+    "u": "ha"
+   },
+   "rate": {
+    "v": "4,00,00,000",
+    "u": "ha"
+   },
+   "floors": [],
+   "year": "",
+   "amenities": [],
+   "engine": {
+    "land_value": 48000000,
+    "replacement_value": 0,
+    "depreciation_value": 0,
+    "net_building_value": 0,
+    "amenities_total": 0,
+    "market_value_say_value": 48000000,
+    "market_value_words": "(RUPEES FOUR CRORE EIGHTY LAKH ONLY)"
+   }
+  },
+  {
+   "id": "no-year",
+   "note": "No year of construction: no depreciation",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "1,500",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "4,000",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,200",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,100",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "",
+   "amenities": [],
+   "engine": {
+    "land_value": 6000000,
+    "replacement_value": 2520000,
+    "depreciation_value": 0,
+    "net_building_value": 2520000,
+    "amenities_total": 0,
+    "market_value_say_value": 8520000,
+    "market_value_words": "(RUPEES EIGHTY FIVE LAKH TWENTY THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "year-after-this-year",
+   "note": "A year after this year: age 0",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "1,500",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "4,000",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,200",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,100",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2030",
+   "amenities": [],
+   "engine": {
+    "land_value": 6000000,
+    "replacement_value": 2520000,
+    "depreciation_value": 0,
+    "net_building_value": 2520000,
+    "amenities_total": 0,
+    "market_value_say_value": 8520000,
+    "market_value_words": "(RUPEES EIGHTY FIVE LAKH TWENTY THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "year-this-year",
+   "note": "Built this year: age 0",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "1,500",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "4,000",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,200",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,100",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2026",
+   "amenities": [],
+   "engine": {
+    "land_value": 6000000,
+    "replacement_value": 2520000,
+    "depreciation_value": 0,
+    "net_building_value": 2520000,
+    "amenities_total": 0,
+    "market_value_say_value": 8520000,
+    "market_value_words": "(RUPEES EIGHTY FIVE LAKH TWENTY THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "year-last-year",
+   "note": "Built last year: age 1",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "1,500",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "4,000",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,200",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,100",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2025",
+   "amenities": [],
+   "engine": {
+    "land_value": 6000000,
+    "replacement_value": 2520000,
+    "depreciation_value": 38769,
+    "net_building_value": 2481231,
+    "amenities_total": 0,
+    "market_value_say_value": 8481500,
+    "market_value_words": "(RUPEES EIGHTY FOUR LAKH EIGHTY ONE THOUSAND FIVE HUNDRED ONLY)"
+   }
+  },
+  {
+   "id": "older-than-62-years",
+   "note": "A building older than 62 years: depreciation capped at 95%",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "2,000",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "6,000",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,500",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,300",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "1950",
+   "amenities": [
+    {
+     "name": "Amenity 1",
+     "value": "40,000"
+    }
+   ],
+   "engine": {
+    "land_value": 12000000,
+    "replacement_value": 3450000,
+    "depreciation_value": 3277500,
+    "net_building_value": 172500,
+    "amenities_total": 40000,
+    "market_value_say_value": 12212500,
+    "market_value_words": "(RUPEES ONE CRORE TWENTY TWO LAKH TWELVE THOUSAND FIVE HUNDRED ONLY)"
+   }
+  },
+  {
+   "id": "age-61",
+   "note": "Age 61: 61 / 65, just under the cap",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "2,000",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "6,000",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,500",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,300",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "1965",
+   "amenities": [],
+   "engine": {
+    "land_value": 12000000,
+    "replacement_value": 3450000,
+    "depreciation_value": 3237692,
+    "net_building_value": 212308,
+    "amenities_total": 0,
+    "market_value_say_value": 12212500,
+    "market_value_words": "(RUPEES ONE CRORE TWENTY TWO LAKH TWELVE THOUSAND FIVE HUNDRED ONLY)"
+   }
+  },
+  {
+   "id": "age-62",
+   "note": "Age 62: 62 / 65 is over 95%, so 95%",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "2,000",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "6,000",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,500",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,300",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "1964",
+   "amenities": [],
+   "engine": {
+    "land_value": 12000000,
+    "replacement_value": 3450000,
+    "depreciation_value": 3277500,
+    "net_building_value": 172500,
+    "amenities_total": 0,
+    "market_value_say_value": 12172500,
+    "market_value_words": "(RUPEES ONE CRORE TWENTY ONE LAKH SEVENTY TWO THOUSAND FIVE HUNDRED ONLY)"
+   }
+  },
+  {
+   "id": "no-floor",
+   "note": "No floor: land only",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "3,000",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "3,500",
+    "u": "sqft"
+   },
+   "floors": [],
+   "year": "2015",
+   "amenities": [
+    {
+     "name": "Amenity 1",
+     "value": "1,00,000"
+    }
+   ],
+   "engine": {
+    "land_value": 10500000,
+    "replacement_value": 0,
+    "depreciation_value": 0,
+    "net_building_value": 0,
+    "amenities_total": 100000,
+    "market_value_say_value": 10600000,
+    "market_value_words": "(RUPEES ONE CRORE SIX LAKH ONLY)"
+   }
+  },
+  {
+   "id": "amenities-only",
+   "note": "Amenities only: no land, no floor",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "",
+    "u": "sqft"
+   },
+   "floors": [],
+   "year": "",
+   "amenities": [
+    {
+     "name": "Amenity 1",
+     "value": "2,50,000"
+    },
+    {
+     "name": "Amenity 2",
+     "value": "1,20,000"
+    }
+   ],
+   "engine": {
+    "land_value": 0,
+    "replacement_value": 0,
+    "depreciation_value": 0,
+    "net_building_value": 0,
+    "amenities_total": 370000,
+    "market_value_say_value": 370000,
+    "market_value_words": "(RUPEES THREE LAKH SEVENTY THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "decimals-and-commas",
+   "note": "Rates and areas typed with commas and decimals",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "2,400.5",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "5,900.50",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,800.25",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,200.75",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "1,600",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2,200.5",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2016",
+   "amenities": [
+    {
+     "name": "Amenity 1",
+     "value": "2,50,000.50"
+    },
+    {
+     "name": "Amenity 2",
+     "value": "85,000"
+    }
+   ],
+   "engine": {
+    "land_value": 14164150,
+    "replacement_value": 7482700,
+    "depreciation_value": 1151185,
+    "net_building_value": 6331516,
+    "amenities_total": 335001,
+    "market_value_say_value": 20831000,
+    "market_value_words": "(RUPEES TWO CRORE EIGHT LAKH THIRTY ONE THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "rupee-sign-typed",
+   "note": "Amounts typed with the rupee sign",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "2,000",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "₹5,000",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,000",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "₹1,500",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2012",
+   "amenities": [
+    {
+     "name": "Amenity 1",
+     "value": "₹2,00,000"
+    }
+   ],
+   "engine": {
+    "land_value": 10000000,
+    "replacement_value": 1500000,
+    "depreciation_value": 323077,
+    "net_building_value": 1176923,
+    "amenities_total": 200000,
+    "market_value_say_value": 11377000,
+    "market_value_words": "(RUPEES ONE CRORE THIRTEEN LAKH SEVENTY SEVEN THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "below-a-lakh",
+   "note": "A value below a lakh (no 'About' line)",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "100",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "500",
+    "u": "sqft"
+   },
+   "floors": [],
+   "year": "",
+   "amenities": [],
+   "engine": {
+    "land_value": 50000,
+    "replacement_value": 0,
+    "depreciation_value": 0,
+    "net_building_value": 0,
+    "amenities_total": 0,
+    "market_value_say_value": 50000,
+    "market_value_words": "(RUPEES FIFTY THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "exact-multiple-of-500",
+   "note": "A total that is already a multiple of 500 stays",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "1,000",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "2,500",
+    "u": "sqft"
+   },
+   "floors": [],
+   "year": "",
+   "amenities": [],
+   "engine": {
+    "land_value": 2500000,
+    "replacement_value": 0,
+    "depreciation_value": 0,
+    "net_building_value": 0,
+    "amenities_total": 0,
+    "market_value_say_value": 2500000,
+    "market_value_words": "(RUPEES TWENTY FIVE LAKH ONLY)"
+   }
+  },
+  {
+   "id": "round-up-by-one-rupee",
+   "note": "A total one rupee over a multiple of 500 goes up to the next",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "1,000",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "2,500",
+    "u": "sqft"
+   },
+   "floors": [],
+   "year": "",
+   "amenities": [
+    {
+     "name": "Amenity 1",
+     "value": "1"
+    }
+   ],
+   "engine": {
+    "land_value": 2500000,
+    "replacement_value": 0,
+    "depreciation_value": 0,
+    "net_building_value": 0,
+    "amenities_total": 1,
+    "market_value_say_value": 2500500,
+    "market_value_words": "(RUPEES TWENTY FIVE LAKH FIVE HUNDRED ONLY)"
+   }
+  },
+  {
+   "id": "many-floors",
+   "note": "Twelve floors (names after the eleventh read Floor 12)",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "5,000",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "8,000",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "900",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2000",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "910",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2050",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "920",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2100",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "930",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2150",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "940",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2200",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "950",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2250",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "960",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2300",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "970",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2350",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "980",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2400",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "990",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2450",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "1000",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2500",
+      "u": "sqft"
+     }
+    },
+    {
+     "area": {
+      "v": "1010",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "2550",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2020",
+   "amenities": [],
+   "engine": {
+    "land_value": 40000000,
+    "replacement_value": 26143000,
+    "depreciation_value": 2413200,
+    "net_building_value": 23729800,
+    "amenities_total": 0,
+    "market_value_say_value": 63730000,
+    "market_value_words": "(RUPEES SIX CRORE THIRTY SEVEN LAKH THIRTY THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "over-100-crore",
+   "note": "A value over 100 crore",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "2,00,000",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "60,000",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "50,000",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "3,000",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2022",
+   "amenities": [],
+   "engine": {
+    "land_value": 12000000000,
+    "replacement_value": 150000000,
+    "depreciation_value": 9230769,
+    "net_building_value": 140769231,
+    "amenities_total": 0,
+    "market_value_say_value": 12140769500,
+    "market_value_words": "(RUPEES ONE THOUSAND TWO HUNDRED FOURTEEN CRORE SEVEN LAKH SIXTY NINE THOUSAND FIVE HUNDRED ONLY)"
+   }
+  },
+  {
+   "id": "acre-with-gunta-typed",
+   "note": "Land chip Acre, the area typed in the partner box in Gunta (acre and gunta convert exactly)",
+   "unit": "acre",
+   "bUnit": "sqft",
+   "land": {
+    "v": "100",
+    "u": "gunta"
+   },
+   "rate": {
+    "v": "1,20,00,000",
+    "u": "acre"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "900",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "1,800",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2005",
+   "amenities": [],
+   "engine": {
+    "land_value": 30000000,
+    "replacement_value": 1620000,
+    "depreciation_value": 523385,
+    "net_building_value": 1096615,
+    "amenities_total": 0,
+    "market_value_say_value": 31097000,
+    "market_value_words": "(RUPEES THREE CRORE TEN LAKH NINETY SEVEN THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "gunta-with-acre-typed",
+   "note": "Land chip Gunta, the area typed in the partner box in Acre",
+   "unit": "gunta",
+   "bUnit": "sqft",
+   "land": {
+    "v": "1.5",
+    "u": "acre"
+   },
+   "rate": {
+    "v": "6,00,000",
+    "u": "gunta"
+   },
+   "floors": [],
+   "year": "",
+   "amenities": [],
+   "engine": {
+    "land_value": 36000000,
+    "replacement_value": 0,
+    "depreciation_value": 0,
+    "net_building_value": 0,
+    "amenities_total": 0,
+    "market_value_say_value": 36000000,
+    "market_value_words": "(RUPEES THREE CRORE SIXTY LAKH ONLY)"
+   }
+  },
+  {
+   "id": "hectare-with-acre-typed",
+   "note": "Land chip Hectare, the area typed in the partner box in Acre",
+   "unit": "ha",
+   "bUnit": "sqm",
+   "land": {
+    "v": "3",
+    "u": "acre"
+   },
+   "rate": {
+    "v": "2,00,00,000",
+    "u": "ha"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "250",
+      "u": "sqm"
+     },
+     "rate": {
+      "v": "21,000",
+      "u": "sqm"
+     }
+    }
+   ],
+   "year": "2011",
+   "amenities": [],
+   "engine": {
+    "land_value": 24281139,
+    "replacement_value": 5250000,
+    "depreciation_value": 1211538,
+    "net_building_value": 4038462,
+    "amenities_total": 0,
+    "market_value_say_value": 28320000,
+    "market_value_words": "(RUPEES TWO CRORE EIGHTY THREE LAKH TWENTY THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "sqm-both-boxes-same-unit",
+   "note": "Land chip Sq. M, area typed in Sq. M, floors in Sq. M typed in the main box",
+   "unit": "sqm",
+   "bUnit": "sqm",
+   "land": {
+    "v": "1,000",
+    "u": "sqm"
+   },
+   "rate": {
+    "v": "45,000",
+    "u": "sqm"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "400",
+      "u": "sqm"
+     },
+     "rate": {
+      "v": "22,000",
+      "u": "sqm"
+     }
+    }
+   ],
+   "year": "1995",
+   "amenities": [],
+   "engine": {
+    "land_value": 45000000,
+    "replacement_value": 8800000,
+    "depreciation_value": 4196923,
+    "net_building_value": 4603077,
+    "amenities_total": 0,
+    "market_value_say_value": 49603500,
+    "market_value_words": "(RUPEES FOUR CRORE NINETY SIX LAKH THREE THOUSAND FIVE HUNDRED ONLY)"
+   }
+  },
+  {
+   "id": "cross-land-sqm-typed-chip-sqft",
+   "note": "Chip Sq. Ft; the land typed in the partner box in Sq. M (222.97), the rate per Sq. Ft",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "222.97",
+    "u": "sqm"
+   },
+   "rate": {
+    "v": "5,900",
+    "u": "sqft"
+   },
+   "floors": [],
+   "year": "",
+   "amenities": [],
+   "cross": true,
+   "engine": {
+    "land_value": 14160158,
+    "replacement_value": 0,
+    "depreciation_value": 0,
+    "net_building_value": 0,
+    "amenities_total": 0,
+    "market_value_say_value": 14160500,
+    "market_value_words": "(RUPEES ONE CRORE FORTY ONE LAKH SIXTY THOUSAND FIVE HUNDRED ONLY)"
+   }
+  },
+  {
+   "id": "cross-floor-sqm-typed-chip-sqft",
+   "note": "Chip Sq. Ft; one floor typed in the partner box in Sq. M, the rate per Sq. Ft",
+   "unit": "sqft",
+   "bUnit": "sqft",
+   "land": {
+    "v": "2,400",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "5,900",
+    "u": "sqft"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "150",
+      "u": "sqm"
+     },
+     "rate": {
+      "v": "2,200",
+      "u": "sqft"
+     }
+    }
+   ],
+   "year": "2016",
+   "amenities": [],
+   "cross": true,
+   "engine": {
+    "land_value": 14160000,
+    "replacement_value": 3552087,
+    "depreciation_value": 546475,
+    "net_building_value": 3005612,
+    "amenities_total": 0,
+    "market_value_say_value": 17166000,
+    "market_value_words": "(RUPEES ONE CRORE SEVENTY ONE LAKH SIXTY SIX THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "cross-rate-sqm-floor-sqft",
+   "note": "A floor in Sq. Ft with its rate typed per Sq. M (the building's unit was changed after the area was typed)",
+   "unit": "acre",
+   "bUnit": "sqft",
+   "land": {
+    "v": "1",
+    "u": "acre"
+   },
+   "rate": {
+    "v": "2,00,00,000",
+    "u": "acre"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "1,000",
+      "u": "sqft"
+     },
+     "rate": {
+      "v": "23,680",
+      "u": "sqm"
+     }
+    }
+   ],
+   "year": "2015",
+   "amenities": [],
+   "cross": true,
+   "engine": {
+    "land_value": 20000000,
+    "replacement_value": 2199946,
+    "depreciation_value": 372299,
+    "net_building_value": 1827648,
+    "amenities_total": 0,
+    "market_value_say_value": 21828000,
+    "market_value_words": "(RUPEES TWO CRORE EIGHTEEN LAKH TWENTY EIGHT THOUSAND ONLY)"
+   }
+  },
+  {
+   "id": "cross-land-sqft-rate-acre",
+   "note": "Chip changed after typing: land typed in Sq. Ft, the rate typed per Acre",
+   "unit": "acre",
+   "bUnit": "sqft",
+   "land": {
+    "v": "43,560",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "1,00,00,000",
+    "u": "acre"
+   },
+   "floors": [],
+   "year": "",
+   "amenities": [],
+   "cross": true,
+   "engine": {
+    "land_value": 10000010,
+    "replacement_value": 0,
+    "depreciation_value": 0,
+    "net_building_value": 0,
+    "amenities_total": 0,
+    "market_value_say_value": 10000500,
+    "market_value_words": "(RUPEES ONE CRORE FIVE HUNDRED ONLY)"
+   }
+  },
+  {
+   "id": "cross-chip-sqm-land-typed-sqft",
+   "note": "Chip Sq. M; the land typed in the partner box in Sq. Ft, the rate per Sq. M",
+   "unit": "sqm",
+   "bUnit": "sqm",
+   "land": {
+    "v": "2,400",
+    "u": "sqft"
+   },
+   "rate": {
+    "v": "62,000",
+    "u": "sqm"
+   },
+   "floors": [
+    {
+     "area": {
+      "v": "100",
+      "u": "sqm"
+     },
+     "rate": {
+      "v": "24,000",
+      "u": "sqm"
+     }
+    }
+   ],
+   "year": "2016",
+   "amenities": [],
+   "cross": true,
+   "engine": {
+    "land_value": 13823986,
+    "replacement_value": 2400000,
+    "depreciation_value": 369231,
+    "net_building_value": 2030769,
+    "amenities_total": 0,
+    "market_value_say_value": 15855000,
+    "market_value_words": "(RUPEES ONE CRORE FIFTY EIGHT LAKH FIFTY FIVE THOUSAND ONLY)"
+   }
+  }
+ ],
+ "converterAreas": [
+  [
+   "2,400",
+   "sqft",
+   "sqm"
+  ],
+  [
+   "2,400",
+   "sqft",
+   "acre"
+  ],
+  [
+   "2,400",
+   "sqft",
+   "gunta"
+  ],
+  [
+   "2,400",
+   "sqft",
+   "cent"
+  ],
+  [
+   "2,400",
+   "sqft",
+   "sqyd"
+  ],
+  [
+   "2,400",
+   "sqft",
+   "ha"
+  ],
+  [
+   "1",
+   "sqm",
+   "sqft"
+  ],
+  [
+   "1",
+   "sqyd",
+   "sqft"
+  ],
+  [
+   "1",
+   "acre",
+   "sqft"
+  ],
+  [
+   "1",
+   "acre",
+   "gunta"
+  ],
+  [
+   "1",
+   "acre",
+   "cent"
+  ],
+  [
+   "1",
+   "gunta",
+   "sqft"
+  ],
+  [
+   "1",
+   "cent",
+   "sqft"
+  ],
+  [
+   "1",
+   "ha",
+   "sqm"
+  ],
+  [
+   "1",
+   "ha",
+   "acre"
+  ],
+  [
+   "1,00,000",
+   "sqft",
+   "sqm"
+  ],
+  [
+   "0.5",
+   "acre",
+   "gunta"
+  ],
+  [
+   "",
+   "sqft",
+   "sqm"
+  ],
+  [
+   "abc",
+   "sqft",
+   "sqm"
+  ]
+ ],
+ "converterRates": [
+  [
+   "2,000",
+   "sqft",
+   "sqm"
+  ],
+  [
+   "2,000",
+   "sqft",
+   "acre"
+  ],
+  [
+   "2,000",
+   "sqft",
+   "gunta"
+  ],
+  [
+   "2,000",
+   "sqft",
+   "cent"
+  ],
+  [
+   "2,000",
+   "sqft",
+   "sqyd"
+  ],
+  [
+   "2,000",
+   "sqft",
+   "ha"
+  ],
+  [
+   "₹2,000",
+   "sqft",
+   "sqm"
+  ],
+  [
+   "",
+   "sqft",
+   "sqm"
+  ],
+  [
+   "8,71,20,000",
+   "acre",
+   "sqft"
+  ]
+ ],
+ "engineSource": {
+  "checkout": "e14366872",
+  "calc_engine_sha256": "23aef92e7d28e6edb01d052d8a43440a4a919858a17ed83feda76c9ea31bd58b",
+  "this_year": 2026
+ }
+}

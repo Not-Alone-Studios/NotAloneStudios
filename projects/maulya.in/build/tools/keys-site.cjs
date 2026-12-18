@@ -17,7 +17,7 @@ const NO_REAL_SERVER = (r) => r.fulfill({ status: 204, headers: { "access-contro
   await p.screenshot({ path: out + "/keys-scale.png" });
   // Apply for early access by keyboard: from the header
   await p.goto(BASE + "/", { waitUntil: "networkidle" });
-  for (let i = 0; i < 9; i++) await p.keyboard.press("Tab");
+  for (let i = 0; i < 10; i++) await p.keyboard.press("Tab"); // 10, not 9: the header has the Tools link since MLP/ARK-1929
   console.log("Focused:", await p.evaluate(() => document.activeElement.textContent.trim()));
   await p.keyboard.press("Enter"); await p.waitForURL(/early-access\/apply\/$/); await p.waitForLoadState("networkidle"); console.log("Now at:", p.url());
   const s = []; for (let i = 0; i < 22; i++) { await p.keyboard.press("Tab"); s.push(await p.evaluate(() => (document.activeElement.textContent || "").trim().slice(0, 25) + " -> " + (document.activeElement.getAttribute("href") || "").slice(0, 45))); }

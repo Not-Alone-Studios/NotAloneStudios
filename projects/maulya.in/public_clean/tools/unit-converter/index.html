@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <script>document.documentElement.classList.add("js")</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unit converter | Maulya</title>
+  <meta name="description" content="Areas and rates, between any two units. Free to use, and nothing you type leaves this page." />
+  <link rel="canonical" href="https://maulya.in/tools/unit-converter/" />
+  
+  <meta name="theme-color" content="#094030" />
+  <meta property="og:site_name" content="Maulya" />
+  <meta property="og:title" content="Unit converter" />
+  <meta property="og:description" content="Areas and rates, between any two units. Free to use, and nothing you type leaves this page." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maulya.in/tools/unit-converter/" />
+  <meta property="og:image" content="https://maulya.in/assets/media/app/og-maulya.png" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/maulya-icon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/brand/maulya-apple-touch-icon.png" />
+  <link rel="alternate" type="application/atom+xml" title="Maulya blog" href="/blog/feed.xml" />
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/site.css?v=mxt7ho94" />
+  <link rel="stylesheet" href="/assets/tools.css?v=mxt7ho94" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Maulya","url":"https://maulya.in/","logo":"https://maulya.in/assets/brand/maulya-icon-512.png","email":"support@maulya.in","parentOrganization":{"@type":"Organization","name":"Not Alone Studios"}}</script>
+</head>
+<body class="">
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="/" aria-label="Maulya, home"><img src="/assets/brand/maulya-lockup-no-tagline.svg" alt="Maulya" width="132" height="33" class="brand-img" /></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <div class="nav-panel" id="site-nav">
+        <nav class="nav" aria-label="Main"><a href="/product/">Product</a><a href="/for-whom/">Who it's for</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a><a href="/tools/" aria-current="page">Tools</a></nav>
+        <div class="nav-actions">
+          <a class="btn btn-quiet" href="https://app.maulya.in/auth/sign-in">Sign in</a>
+          <a class="btn btn-gold" href="/early-access/apply/?src=tools">Apply for early access</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="tl-head">
+      <div class="wrap">
+        <nav class="tl-tabs" aria-label="Tools"><a href="/tools/">Value estimator</a><a href="/tools/unit-converter/" aria-current="page">Unit converter</a></nav>
+        <h1>Unit converter</h1>
+        <p class="lead">Areas and rates, between any two units. Free to use, and nothing you type leaves this page.</p>
+      </div>
+    </section>
+    <section class="tl-main">
+      <div class="wrap tl-conv" data-converter>
+        <section class="tl-card tl-half" aria-labelledby="area-h" data-half="area">
+          <h2 id="area-h">Area</h2>
+          <p class="tl-sub">From one unit of area to another.</p>
+          <div class="tl-conv-row">
+            <div class="tl-field"><label for="area-v">Area</label><input id="area-v" data-f="area-v" inputmode="decimal" autocomplete="off" value="2,400" placeholder="e.g. 2,400" /></div>
+            <div class="tl-field">
+              <label for="area-f">From</label>
+              <select id="area-f" data-f="area-from"><option value="sqft" selected>Sq. Ft</option><option value="sqm">Sq. M</option><option value="sqyd">Sq. Yd (gaj)</option><option value="acre">Acre</option><option value="gunta">Gunta</option><option value="cent">Cent</option><option value="ha">Hectare</option></select>
+            </div>
+            <button type="button" class="tl-swap" data-swap="area" aria-label="Swap the two units"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"></path><path d="M3 8h14"></path><path d="m17 20 4-4-4-4"></path><path d="M21 16H7"></path></svg></button>
+            <div class="tl-field">
+              <label for="area-t">To</label>
+              <select id="area-t" data-f="area-to"><option value="sqft">Sq. Ft</option><option value="sqm" selected>Sq. M</option><option value="sqyd">Sq. Yd (gaj)</option><option value="acre">Acre</option><option value="gunta">Gunta</option><option value="cent">Cent</option><option value="ha">Hectare</option></select>
+            </div>
+          </div>
+          <div class="tl-result" aria-live="polite">
+            <div class="tl-result-k"><span data-from-text>2,400 Sq. Ft</span> is</div>
+            <div class="tl-result-v"><span data-result>222.97</span> <span class="tl-nowrap" data-result-unit>Sq. M</span></div>
+          </div>
+          <h3 class="tl-all-h"><span data-from-text>2,400 Sq. Ft</span> in every unit</h3>
+          <div class="tl-all" data-all><div class="tl-all-row"><span>Sq. M</span><b>222.97</b></div><div class="tl-all-row"><span>Sq. Yd (gaj)</span><b>266.67</b></div><div class="tl-all-row"><span>Acre</span><b>0.0551</b></div><div class="tl-all-row"><span>Gunta</span><b>2.2039</b></div><div class="tl-all-row"><span>Cent</span><b>5.5096</b></div><div class="tl-all-row"><span>Hectare</span><b>0.0223</b></div></div>
+        </section>
+        <section class="tl-card tl-half" aria-labelledby="rate-h" data-half="rate">
+          <h2 id="rate-h">Rate</h2>
+          <p class="tl-sub">A rate per one unit, as a rate per another. For example ₹2,000 per Sq. Ft, per Sq. M.</p>
+          <div class="tl-conv-row">
+            <div class="tl-field"><label for="rate-v">Rate (₹)</label><input id="rate-v" data-f="rate-v" inputmode="decimal" autocomplete="off" value="2,000" placeholder="e.g. 2,000" /></div>
+            <div class="tl-field">
+              <label for="rate-f">Per</label>
+              <select id="rate-f" data-f="rate-from"><option value="sqft" selected>Sq. Ft</option><option value="sqm">Sq. M</option><option value="sqyd">Sq. Yd (gaj)</option><option value="acre">Acre</option><option value="gunta">Gunta</option><option value="cent">Cent</option><option value="ha">Hectare</option></select>
+            </div>
+            <button type="button" class="tl-swap" data-swap="rate" aria-label="Swap the two units"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"></path><path d="M3 8h14"></path><path d="m17 20 4-4-4-4"></path><path d="M21 16H7"></path></svg></button>
+            <div class="tl-field">
+              <label for="rate-t">As per</label>
+              <select id="rate-t" data-f="rate-to"><option value="sqft">Sq. Ft</option><option value="sqm" selected>Sq. M</option><option value="sqyd">Sq. Yd (gaj)</option><option value="acre">Acre</option><option value="gunta">Gunta</option><option value="cent">Cent</option><option value="ha">Hectare</option></select>
+            </div>
+          </div>
+          <div class="tl-result" aria-live="polite">
+            <div class="tl-result-k"><span data-from-text>₹2,000 per Sq. Ft</span> is</div>
+            <div class="tl-result-v"><span data-result>₹21,527.82</span> <span class="tl-nowrap" data-result-unit>per Sq. M</span></div>
+          </div>
+          <h3 class="tl-all-h"><span data-from-text>₹2,000 per Sq. Ft</span> in every unit</h3>
+          <div class="tl-all" data-all><div class="tl-all-row"><span>Per Sq. M</span><b>₹21,527.82</b></div><div class="tl-all-row"><span>Per Sq. Yd (gaj)</span><b>₹18,000</b></div><div class="tl-all-row"><span>Per Acre</span><b>₹8,71,20,000</b></div><div class="tl-all-row"><span>Per Gunta</span><b>₹21,78,000</b></div><div class="tl-all-row"><span>Per Cent</span><b>₹8,71,200</b></div><div class="tl-all-row"><span>Per Hectare</span><b>₹21,52,78,208.33</b></div></div>
+        </section>
+      </div>
+      <div class="wrap tl-figs-wrap">
+        <section class="tl-figs" aria-labelledby="figs-h">
+          <h2 id="figs-h">The figures used</h2>
+          <ul class="tl-figs-list">
+            <li>1 Sq. M = 10.7639 Sq. Ft</li>
+            <li>1 Sq. Yd (gaj) = 9 Sq. Ft</li>
+            <li>1 Acre = 43,560 Sq. Ft</li>
+            <li>1 Acre = 40 Gunta = 100 Cent</li>
+            <li>1 Gunta = 1,089 Sq. Ft</li>
+            <li>1 Cent = 435.6 Sq. Ft</li>
+            <li>1 Hectare = 10,000 Sq. M</li>
+            <li>1 Hectare = 2.4711 Acre</li>
+          </ul>
+          <p class="tl-fine">The exact acre is used (4,046.8564224 Sq. M), the same as in Maulya's reports. Results are shown to 2 decimal places, or 4 for acres, guntas, cents and hectares.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="closing on-body tl-band">
+      <div class="wrap tl-band-row">
+        <div>
+          <h2>Every file, report and payment of your firm in one place.</h2>
+          <p class="lead">Free until 31 March 2027 for founding firms.</p>
+        </div>
+        <a class="btn btn-gold" href="/early-access/apply/?src=tools">Apply for early access</a>
+      </div>
+    </section>
+    <script src="/assets/tools-core.js?v=mxt7ho94" defer></script>
+    <script src="/assets/tools-converter.js?v=mxt7ho94" defer></script>
+
+  </main>
+  <footer class="foot">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <p class="foot-name"><img src="/assets/brand/maulya-lockup-reverse.svg" alt="Maulya" width="220" height="63" class="foot-logo" /></p>
+        <p>Office software for property valuers in India: files, site visits, photos, reports and fees in one place. The valuation stays the valuer's.</p>
+        <p>Built by Not Alone Studios, Karnataka.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Site">
+        <h2 class="foot-h">The site</h2>
+        <a href="/product/">Product</a><a href="/for-whom/">Who it's for</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a>
+      </nav>
+      <nav class="foot-nav" aria-label="Getting started">
+        <h2 class="foot-h">Getting started</h2>
+        <a class="" href="/early-access/apply/?src=tools">Apply for early access</a><a href="https://app.maulya.in/auth/sign-in">Sign in</a><a href="/survey/">The office survey</a><a href="mailto:support@maulya.in?subject=Maulya">support@maulya.in</a>
+      </nav>
+      <nav class="foot-nav" aria-label="Policies">
+        <h2 class="foot-h">Policies</h2>
+        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/blog/feed.xml">Blog feed</a>
+      </nav>
+    </div>
+    <div class="wrap foot-small"><p>© 2026 Not Alone Studios. Pictures of the app are from its review mode: every name, bank branch and place in them is made up.</p></div>
+  </footer>
+  <script src="/assets/site.js?v=mxt7ho94" defer></script>
+</body>
+</html>

@@ -3,7 +3,9 @@ import { esc } from "./md.mjs";
 
 // MLP/ARK-1905: the footer's Privacy and Terms go to maulya.in's own /privacy/ and /terms/, which carry the full Privacy Notice and
 // Terms of Use (production, Deploy 19, has no app /terms or /privacy this week; main chat #43). Before: the app's pages (MLP/ARK-1847).
-export function links(cfg) {
+// MLP/ARK-1929: `src` (optional) is the link tag the Tools pages put on every "Apply for early access" link ("tools": /early-access/apply/?src=tools,
+// so the form tracker counts applications that came from the tools). Without it every link is exactly as before.
+export function links(cfg, src = "") {
   const app = cfg.app.origin.replace(/\/$/, "");
   const signUp = app + cfg.app.signUpPath;
   return {
@@ -16,7 +18,7 @@ export function links(cfg) {
     apply: (cls = "btn btn-gold", label = "Apply for early access") => {
       const ea = cfg.earlyAccess;
       if (!ea.open) return `<span class="btn-closed">Applications are closed</span>`;
-      const form = String(ea.formUrl || "").trim() || "/early-access/apply/";
+      const form = (String(ea.formUrl || "").trim() || "/early-access/apply/") + (src ? "?src=" + encodeURIComponent(src) : "");
       const words = ea.phase === "waitlist" ? label.replace("Apply for early access", "Join the waiting list") : label;
       return `<a class="${cls}" href="${esc(form)}">${words}</a>`;
     },
@@ -34,6 +36,9 @@ const NAV = [
   ["/pricing/", "Pricing"],
   ["/blog/", "Blog"],
   ["/about/", "About"],
+  // MLP/ARK-1929: Shrinivas's Tools link (his brief of 18 Dec, section 1: "between 'How it works' and 'Early access'"). The live header has
+  // neither of those two names, so it stands last, just before the Sign in and Apply buttons (my call, LW; asked in LW_ACTIONS.md).
+  ["/tools/", "Tools"],
 ];
 
 /** MLP/SRK-109: the founder's new Maulya logo (the M with the two gold bars), his own vector files from the app, not redrawn.
@@ -45,9 +50,9 @@ const LOGO_FOOT = `<img src="/assets/brand/maulya-lockup-reverse.svg" alt="Mauly
 export function page(cfg, opts) {
   const {
     path, title, description, body, ogImage = "/assets/media/app/og-maulya.png", type = "website",
-    jsonLd = [], current = path, noindex = false, extraHead = "", bodyClass = "",
+    jsonLd = [], current = path, noindex = false, extraHead = "", bodyClass = "", applySrc = "",
   } = opts;
-  const L = links(cfg);
+  const L = links(cfg, applySrc);
   const url = cfg.site.origin + path;
   const fullTitle = path === "/" ? title : `${title} | Maulya`;
   const org = {
