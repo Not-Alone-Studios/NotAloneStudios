@@ -5,6 +5,20 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  // MLP/ARK-1939 (LW's ARK-1917 note 1): the shared link's tag from any first page. Home, the Tools pages and the other pages do not
+  // load visit.js, so a visitor who lands on one of them with ?src= would lose the tag by the time the form counts. When this page's
+  // address carries a non-empty ?src= and the visit has not begun (no visit id and no tag kept in this tab), the tag is kept in
+  // sessionStorage under visit.js's own key, mapped as visit.js's srcOf() maps it ("wa", "dm", "mail", "tools"; any other value,
+  // capitals included, "other"). Nothing else: no count, no request, never a cookie, never localStorage, nothing kept when the address
+  // has no ?src=. visit.js then reads the kept tag (its src()) and every later count and the application carry it.
+  try {
+    var tagM = /[?&]src=([^&#]*)/.exec(location.search), tagV = "";
+    if (tagM) { try { tagV = decodeURIComponent(tagM[1].replace(/\+/g, " ")); } catch (x) { tagV = tagM[1]; } }
+    if (tagV && sessionStorage.getItem("maulya_visit_src") === null && !sessionStorage.getItem("maulya_visit")) {
+      sessionStorage.setItem("maulya_visit_src", tagV === "wa" || tagV === "dm" || tagV === "mail" || tagV === "tools" ? tagV : "other");
+    }
+  } catch (e) { /* no sessionStorage: the tag is not kept; nothing shows */ }
+
   // The menu
   var btn = $(".menu-btn"), panel = $("#site-nav");
   if (btn && panel) {
