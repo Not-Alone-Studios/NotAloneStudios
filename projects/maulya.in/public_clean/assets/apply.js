@@ -41,6 +41,31 @@
   function count(ev) { try { if (EA) EA.count(ev); } catch (e) {} }
   function started() { if (!startedSent) { startedSent = true; count("apply_started"); } }
 
+  // MLP/ARK-1917 (Shrinivas's section 3, the form tracker; main chat #43's wire contract): apply_step_2 to apply_step_5, each sent once per
+  // visit at the visitor's first answer in that part of the form ("Part 2 of 5" and on; Part 1's is apply_started, above). A question's
+  // part is the <section class="apply-part" aria-labelledby="part-N"> it sits in. The parts already counted are kept with the visit id in
+  // the tab's sessionStorage (never a cookie, never localStorage), so a reload does not count them again. A count never stops anyone.
+  var STEPS = "maulya_apply_steps", stepsMem = {};
+  function partOf(node) {
+    var s = node && node.closest ? node.closest(".apply-part") : null;
+    var m = s ? /^part-(\d+)$/.exec(s.getAttribute("aria-labelledby") || "") : null;
+    return m ? +m[1] : 0;
+  }
+  function answeredIn(node) {
+    try {
+      var n = partOf(node);
+      if (!EA || n < 2 || n > 5) return;
+      var v = EA.visit(), done = null;
+      try { done = JSON.parse(sessionStorage.getItem(STEPS) || "null"); } catch (e) { done = null; }
+      if (!done || done.visit !== v) done = { visit: v };
+      if (stepsMem.visit !== v) stepsMem = { visit: v };
+      if (done["p" + n] || stepsMem["p" + n]) return;
+      done["p" + n] = 1; stepsMem["p" + n] = 1;
+      try { sessionStorage.setItem(STEPS, JSON.stringify(done)); } catch (e) {}
+      count("apply_step_" + n);
+    } catch (e) { /* never stops anyone */ }
+  }
+
   function showReply(q) {
     var d = D[q.n], a = answers[q.n], box = $(".reply", q.wrap);
     while (box.firstChild) box.removeChild(box.firstChild);
@@ -71,6 +96,7 @@
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
         started();
+        answeredIn(q.wrap); // MLP/ARK-1917
         if (b.hasAttribute("data-other")) {
           a.other = !a.other;
           b.setAttribute("aria-pressed", String(a.other));
@@ -199,6 +225,7 @@
   }
 
   form.addEventListener("input", function () { started(); changed(); });
+  form.addEventListener("input", function (e) { answeredIn(e.target); }); // MLP/ARK-1917: after apply_started, as on a click
   consent.addEventListener("change", changed);
   // Enter inside a text box must not send the form half-written
   form.addEventListener("keydown", function (e) {
@@ -236,6 +263,7 @@
   // the contract's body. bad: the questions the page itself still finds missing before sending.
   function serverBody() {
     var b = { visit: EA.visit(), answers: {}, consent: true, website: trap ? trap.value : "" };
+    var bSrc = EA.src ? EA.src() : ""; if (bSrc) b.src = bSrc; // MLP/ARK-1917: top level only, never inside answers; left out with no source
     var bad = [];
     qs.forEach(function (q) {
       if (q.choice) {

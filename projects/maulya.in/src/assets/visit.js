@@ -39,6 +39,33 @@
   function isDown() { try { return sessionStorage.getItem(DOWN) === "1"; } catch (e) { return memDown; } }
   function setDown() { memDown = true; try { sessionStorage.setItem(DOWN, "1"); } catch (e) {} }
 
+  // MLP/ARK-1917 (Shrinivas's section 3, the form tracker; main chat #43's wire contract): which shared link the visit came from. It is
+  // read once, from ?src= on the visit's first page (the first page in this tab that loads this script), and kept beside the visit id in
+  // sessionStorage (never a cookie, never localStorage): "wa", "dm", "mail" and "tools" as they are (the Tools pages' Apply links carry
+  // ?src=tools: main chat #43, Fri 20:3x, on Shrinivas's Tools job approved 20:19), any other non-empty value as "other", and
+  // nothing when that first page had no ?src=. Each count then carries it as "src"; apply.js puts it at the application's top level,
+  // never inside "answers". A visit that began before this script knew of ?src= (its id already kept, no source) keeps no source.
+  var SRC = "maulya_visit_src", memSrc = null;
+  function srcOf(search) {
+    var v = null, s = String(search || "");
+    try { v = new URLSearchParams(s).get("src"); } catch (e) {
+      var m = /[?&]src=([^&#]*)/.exec(s);
+      if (m) { try { v = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (x) { v = m[1]; } }
+    }
+    if (!v) return "";
+    return v === "wa" || v === "dm" || v === "mail" || v === "tools" ? v : "other";
+  }
+  function src() {
+    try {
+      var s = sessionStorage.getItem(SRC);
+      if (s !== null) return s === "wa" || s === "dm" || s === "mail" || s === "tools" || s === "other" ? s : "";
+      s = sessionStorage.getItem(KEY) ? "" : srcOf(location.search);
+      sessionStorage.setItem(SRC, s);
+      return s;
+    } catch (e) { if (memSrc === null) memSrc = srcOf(location.search); return memSrc; }
+  }
+  try { src(); } catch (e) {} // fixed here, on this page, before its first count makes the visit id
+
   // https only (MLP/SRK-122): this is where every address to the server is built (events, applications, the Survey). If apiBase is
   // not an https:// address nothing is sent: the promise is rejected, so a page treats it like a network error (apply.js shows its
   // "Not sent..." line with the answers kept; a count fails quietly).
@@ -75,11 +102,13 @@
       if (!event || seen[event] || !isHttps(apiBase()) || !window.fetch || isDown()) return;
       seen[event] = true;
       queue.push({ visit: visit(), event: event, page: location.pathname });
+      var tagSrc = src(); if (tagSrc) queue[queue.length - 1].src = tagSrc; // MLP/ARK-1917: left out when the visit has no source
       pump();
     } catch (e) { /* a count never shows anything and never stops anyone */ }
   }
 
   window.MaulyaEA = { visit: visit, apiBase: apiBase, sendTo: sendTo, count: count, post: post, get: get };
+  window.MaulyaEA.src = src; // MLP/ARK-1917: "wa", "dm", "mail", "tools", "other" or "" (no source)
   var first = tag.getAttribute("data-event");
   // The Survey counts only when it sends to the server (addendum 2); the early-access pages count whichever sendTo is set.
   if (first && (first.indexOf("site_survey") !== 0 || sendTo() === "server")) count(first);
