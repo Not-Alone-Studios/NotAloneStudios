@@ -442,7 +442,19 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
       return a.length === 1 ? { problems: a[0].problems.length, top: Object.keys(a[0].body || {}).sort(), answers: Object.keys((a[0].body || {}).answers || {}).sort() } : { n: a.length };
     };
     const p0 = await bodyFrom(APPLY), p1 = await bodyFrom(APPLY + "?src=dm");
-    ok(`status 404: an application from "${APPLY}?src=dm" is accepted with the same keys as from the plain address`, p0.problems === 0 && JSON.stringify(p0) === JSON.stringify(p1), JSON.stringify(p1.top));
+    // MLP/ARK-1917, this check brought up to date (three answers):
+    //  1. What it protects: a shared link (?src=dm) changes nothing in the application the visitor sends: the same answers, consent,
+    //     visit and trap field as from the plain address, and the server takes it.
+    //  2. Where the code still protects it: apply.js serverBody() builds the body as before and adds only a top-level "src", never inside
+    //     "answers" (the line marked MLP/ARK-1917); build/tools/tracker-site.cjs checks every key of every body against a stand-in that
+    //     answers as the server after the combined deploy.
+    //  3. Why it no longer asks for the very same keys: main chat #43's wire contract for Shrinivas's section 3, the form tracker (his
+    //     answers doc of Fri 18 Dec 2026, 19:16 IST: "which link they came from"), has the page send the visit's link as a top-level "src".
+    //     So the keys are the plain address's plus "src" ("dm"). This stub's contract.cjs (his, unchanged) predates that key and names
+    //     it as its one problem; the new server keeps it (L2's MLP/ARK-1915 clean_source).
+    ok(`status 404: an application from "${APPLY}?src=dm" sends the plain address's keys plus a top-level src (the stub's older contract names only src)`,
+      p0.problems === 0 && p1.problems === 1 && JSON.stringify(p1.answers) === JSON.stringify(p0.answers)
+      && JSON.stringify(p1.top) === JSON.stringify([...p0.top, "src"].sort()), JSON.stringify(p1));
   }
 
   await browser.close();
