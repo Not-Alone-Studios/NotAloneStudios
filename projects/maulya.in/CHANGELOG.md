@@ -1,5 +1,15 @@
 # Changelog - maulya.in
 
+## [2026-12-19] - The launch patch, stage 1 (MLP/ARK-1941, Lane LW)
+- Branch `maulya-site/2026-12-19-launch`, from the Tools build `1d22ed5`. Shrinivas's brief of Sat 19 Dec 2026 12:38 (`MAULYA_SITE_LAUNCH_PATCH_FOR_LW_2026-12-19.md`); the words of its parts 1 and 2 OK'd by him (main chat #43, 12:5x).
+- `/early-access/`: the top band says what Maulya is and what founding firms get (label, heading, lead, the offer box, "Apply for early access" and "See how it works" to `/product/`), then "What your office gets" with four ticks, before "What happens after you apply"; the trial line where it was; the reports note gains the Terms 6.2 exception. All word for word from the brief.
+- `/about/`: "Er. Shrinivas Kagadal", "Dr. Sriram Kagadal"; "MBBS, NMC 2018" removed.
+- `/product/`: "How a file moves" is also a slideshow (`site.js`, new lines; `parts.mjs` the controls): one place every 7 seconds, once, from New to Handed over, only while on screen; pauses for the mouse, a finger and focus; a click, a swipe, an arrow key or Pause stops it for good; Previous, Next, swipe; nothing moves by itself with reduce motion; the line read to screen readers is "4 of 7, Reporting". Without script the page is as before.
+- Home: "Free tools for valuers" after the hero, two cards (the line is the first sentence of each tool page's lead; the buttons "Use the estimator" and "Use the converter" are LW's words, asked).
+- `/survey/`: its developer words in plain words (the brief's four examples word for word; the rest LW's, asked). The questions, choices, codes and `SURVEY_VERSION` are byte for byte as before.
+- No link carries `?src=` (the Tools pages' Apply links are the plain `/early-access/apply/`). `visit.js` and `apply.js` are byte for byte the live `_2027` zip's: the site sends exactly what Deploy 19 accepts.
+- New check `build/tools/launch-site.cjs`; `tools-site.cjs`'s Apply-link check brought to part 6 (three answers in the file).
+
 ## [2026-12-18] - The Tools: a property value estimator and a unit converter (MLP/ARK-1929, Lane LW)
 - Branch `maulya-site/2026-12-21-tools`, from `9e55c0a` (Saturday's rebuild), NOT on the form tracker's branch: the tools may go up before the combined deploy. Shrinivas's approved brief and two approved mockups (Fri 18 Dec 2026, 20:19, "the tools look perfect. proceed"): their words, order, fields and sums.
 - New pages `/tools/` (the value estimator) and `/tools/unit-converter/` (the converter), each with the tab bar "Value estimator · Unit converter", the site's green band and footer; a **Tools** link in the header of every page (and the phone's menu). Every "Apply for early access" link on the two pages, header and footer included, goes to `/early-access/apply/?src=tools` (`links(cfg, "tools")` and the page option `applySrc` in `build/layout.mjs`; without them every link is as before).

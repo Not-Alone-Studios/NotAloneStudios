@@ -1,14 +1,16 @@
 // MLP/ARK-1929: what the two Tools pages share: the tab bar, the head, the green band, the files they load.
 // Words: only Shrinivas's approved brief (Fri 18 Dec 2026, 20:19) and his two approved mockups (MAULYA_TOOLS_MOCKUP_ESTIMATOR /
-// _CONVERTER_2026-12-18). Every "Apply for early access" link on these pages carries ?src=tools (links(cfg, "tools") in build/layout.mjs).
+// _CONVERTER_2026-12-18). MLP/ARK-1941 (the launch patch part 6, Sat 19 Dec 2026): no link a visitor can see or copy carries ?src=, so every
+// "Apply for early access" link here is the plain /early-access/apply/ (the tags come only with the tracker build, after the combined deploy).
+// Before: links(cfg, "tools"), /early-access/apply/?src=tools (MLP/ARK-1929).
 import { links } from "../../build/layout.mjs";
 
 export const ESTIMATOR_LEAD = "Land and building, worked out the way a bank valuation report does it. Free to use, and nothing you type leaves this page.";
 export const CONVERTER_LEAD = "Areas and rates, between any two units. Free to use, and nothing you type leaves this page.";
 
-/** The links for a Tools page: the site's own, every Apply one tagged ?src=tools. */
+/** The links for a Tools page: the site's own (MLP/ARK-1941: no ?src= tag). */
 export function toolsLinks(cfg) {
-  return links(cfg, "tools");
+  return links(cfg);
 }
 
 /** The tab bar, the title and the lead. `on` is "estimator" or "converter". */

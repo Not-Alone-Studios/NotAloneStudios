@@ -44,7 +44,6 @@ export default ({ cfg }) => {
     current: "/tools/",
     title: "Unit converter",
     description: CONVERTER_LEAD,
-    applySrc: "tools",
     extraHead: toolsHeadLink(cfg),
     body: `${toolsHead("converter", "Unit converter", CONVERTER_LEAD)}
     <section class="tl-main">

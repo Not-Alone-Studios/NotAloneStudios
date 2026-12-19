@@ -8,6 +8,10 @@
 // MLP/ARK-693: "what happens after applying, in three plain steps" (the same steps, the button above them), a real h2
 // (the heading order went h1 to h3), and Ruling 20 in its own words (25 Sep; quoted in MAULYA_LAUNCH_V2_PLAN.md and A38_REFERENCE_DATA_CONSENT_DRAFT), with the privacy notice.
 
+// MLP/ARK-1941 (Sat 19 Dec 2026, the launch patch, Shrinivas's brief MAULYA_SITE_LAUNCH_PATCH_FOR_LW_2026-12-19.md parts 1 and 5; "The words
+// in its parts 1 and 2 are OK'd by me", Shrinivas, Sat 19 Dec 12:5x): the top band says what Maulya is and what founding firms get, word for
+// word from the brief; "What your office gets" (its four ticks) comes before "What happens after you apply"; the trial line stays where it was;
+// the reports note carries the Terms 6.2 exception (the brief's own words). Nothing else on the page changed.
 import { FREE_LEAD, FOUNDING_FREE, TRIAL, IN_RETURN } from "./words.mjs";
 
 export default ({ L, cfg }) => {
@@ -21,10 +25,25 @@ export default ({ L, cfg }) => {
     body: `
     <section class="page-head on-body">
       <div class="wrap">
-        <span class="kicker">Early access</span>
-        <h1>Apply for early access to Maulya.</h1>
-        <p class="lead">${FREE_LEAD}</p>
-        <div class="actions">${button}</div>
+        <span class="kicker">Early access · for valuation firms</span>
+        <h1 class="ea-h1">Maulya: office software for valuers, built by a practising valuer.</h1>
+        <p class="lead">One place for every bank valuation file: the site visit on your engineer's phone, the report in the bank's own format, your approval, the invoice and the payment.</p>
+        <div class="ea-offer">
+          <p><strong>Founding firms: free until 31 March 2027, then 30% off for 3 years.</strong></p>
+          <p>No card and no payment to apply. Your firm's files stay your firm's.</p>
+        </div>
+        <div class="actions">${button}<a class="btn btn-line" href="/product/">See how it works</a></div>
+      </div>
+    </section>
+    <section class="section ea-gets">
+      <div class="wrap">
+        <h2>What your office gets</h2>
+        <ul class="ea-ticks">
+          <li>Site visits filled on the engineer's phone, with photos and location</li>
+          <li>Report figures worked out, and the bank's format filled in for you</li>
+          <li>You check and approve, even on your phone</li>
+          <li>Every file, fee and pending payment in one list</li>
+        </ul>
       </div>
     </section>
     <section class="section">
@@ -51,7 +70,7 @@ export default ({ L, cfg }) => {
         <aside>
           <div class="note green">
             <h2 style="font-size:1.25rem">Your firm's reports stay your firm's</h2>
-            <p>Nothing from one firm's reports ever reaches another firm. That includes market and guideline rates, values, comparables and suggestions.</p>
+            <p>Nothing from one firm's reports ever reaches another firm. That includes market and guideline rates, values, comparables and suggestions, unless your firm's owner chooses to share something, such as the map of nearby valuations.</p>
             <p class="small">How this website handles what you send it: <a href="/privacy/">the privacy notice</a>.</p>
           </div>
           <div class="note green" style="margin-top:20px">
