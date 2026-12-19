@@ -1,5 +1,13 @@
 # Changelog - maulya.in
 
+## [2026-12-19] - The launch patch, Stage 1 as revised at 13:2x (MLP/ARK-1943, Lane LW)
+- Branch `maulya-site/2026-12-19-launch-s1`, from the Tools build `1d22ed5`, with only the Stage 1 parts of `e626f26` (MLP/ARK-1941; `git cherry-pick -x -n`, then the slideshow and the survey's words taken out: they are Stage 2). Shrinivas's patch as revised at 13:2x (`MAULYA_SITE_LAUNCH_PATCH_FOR_LW_2026-12-19_REV1325.md`); its Stage 1 words OK'd by him.
+- `/early-access/`: the top band says what Maulya is and what founding firms get (label, heading, lead, the offer in its own gold-edged box, "Apply for early access" (gold) and "See how it works" to `/product/`, the trial line small under the buttons), with the panel "What your office gets" (four ticks) on the right on a computer and below on a phone. Below the band only the reports note changed (the Terms 6.2 exception); step 3 keeps its trial line. All word for word from the patch.
+- `/about/`: "Er. Shrinivas Kagadal", "Dr. Sriram Kagadal"; "MBBS, NMC 2018" removed.
+- Home: "Free tools for valuers" after the hero, two cards (the line is the first sentence of each tool page's lead; the buttons "Use the value estimator" and "Use the converter", Shrinivas's words of 13:31).
+- No link carries `?src=` (the Tools pages' Apply links are the plain `/early-access/apply/`). `visit.js` and `apply.js` are byte for byte the live `_2027` zip's: the site sends exactly what Deploy 19 accepts.
+- New check `build/tools/launch-site.cjs` (Stage 1 only); `tools-site.cjs`'s Apply-link check brought to part 6 (three answers in the file).
+
 ## [2026-12-18] - The Tools: a property value estimator and a unit converter (MLP/ARK-1929, Lane LW)
 - Branch `maulya-site/2026-12-21-tools`, from `9e55c0a` (Saturday's rebuild), NOT on the form tracker's branch: the tools may go up before the combined deploy. Shrinivas's approved brief and two approved mockups (Fri 18 Dec 2026, 20:19, "the tools look perfect. proceed"): their words, order, fields and sums.
 - New pages `/tools/` (the value estimator) and `/tools/unit-converter/` (the converter), each with the tab bar "Value estimator · Unit converter", the site's green band and footer; a **Tools** link in the header of every page (and the phone's menu). Every "Apply for early access" link on the two pages, header and footer included, goes to `/early-access/apply/?src=tools` (`links(cfg, "tools")` and the page option `applySrc` in `build/layout.mjs`; without them every link is as before).

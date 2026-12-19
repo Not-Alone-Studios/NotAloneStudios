@@ -4,6 +4,11 @@
 // who built it (as About has it), and what happens after applying (the early-access page's own steps).
 import { fileJourney } from "./journey.mjs";
 import { FREE_LEAD } from "./words.mjs";
+// MLP/ARK-1941 (Sat 19 Dec 2026, the launch patch part 4): a band after the hero, "Free tools for valuers", one card for each Tools page.
+// Each card's line is the first sentence of that page's own approved lead (tools-parts.mjs), so the two can't drift. The buttons' words are
+// Shrinivas's (Sat 19 Dec 13:31, via main chat #43: "Use the value estimator" and "Use the converter"). Nothing is sent from the tools: the sums run in the visitor's browser, as built (MLP/ARK-1929).
+import { ESTIMATOR_LEAD, CONVERTER_LEAD } from "./tools-parts.mjs";
+const firstSentence = (s) => s.slice(0, s.indexOf(".") + 1);
 
 // "Who built it" (the maker block below: "Built by a practising registered valuer." and the two-founders paragraph):
 // Approved by the founder, Tue 10 Nov 2026 15:06. The visible text does not change.
@@ -45,6 +50,24 @@ export default ({ L, shot, latest, card, cfg }) => ({
         </div>
       </div>
       <div class="hero-tail"></div>
+    </section>
+
+    <section class="section home-tools" aria-labelledby="home-tools-h">
+      <div class="wrap">
+        <h2 id="home-tools-h">Free tools for valuers</h2>
+        <div class="home-tools-grid">
+          <div class="home-tool">
+            <h3>Property value estimator</h3>
+            <p>${firstSentence(ESTIMATOR_LEAD)}</p>
+            <a class="btn btn-line" href="/tools/">Use the value estimator</a>
+          </div>
+          <div class="home-tool">
+            <h3>Unit converter</h3>
+            <p>${firstSentence(CONVERTER_LEAD)}</p>
+            <a class="btn btn-line" href="/tools/unit-converter/">Use the converter</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="section">

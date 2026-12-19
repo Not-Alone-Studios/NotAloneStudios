@@ -223,13 +223,20 @@ const server = http.createServer((req, res) => {
       await page.goto(base + p, { waitUntil: "load" });
       const links = await page.locator("a").evaluateAll((as) => as.filter((a) => /Apply for early access|Join the waiting list/.test(a.textContent)).map((a) => a.getAttribute("href")));
       check(p + ": at least 3 Apply links", links.length >= 3, links.length);
-      check(p + ": every Apply link goes to /early-access/apply/?src=tools", links.every((h) => h === "/early-access/apply/?src=tools"), JSON.stringify(links));
+      // MLP/ARK-1941 (Sat 19 Dec 2026), the three answers for this changed check (it was "?src=tools", MLP/ARK-1929):
+      //  1. What it protects: every Apply link on the Tools pages goes to the application page, and to nothing else.
+      //  2. Where the code still protects it: src/pages/tools-parts.mjs toolsLinks() -> links(cfg) (build/layout.mjs apply(), no tag); this
+      //     check still asks every link to be exactly that address.
+      //  3. Why "?src=tools" is no longer what the product means: the launch patch part 6, Shrinivas's brief of Sat 19 Dec 2026 12:38
+      //     (MAULYA_SITE_LAUNCH_PATCH_FOR_LW_2026-12-19.md, "Nothing on the site adds ?src=... to a link that a visitor can see or copy. (The
+      //     tracker's tags come only with the tracker build, after the deploy.)"), OK'd by him in main chat #43 at 12:5x.
+      check(p + ": every Apply link goes to /early-access/apply/ (no ?src=)", links.every((h) => h === "/early-access/apply/"), JSON.stringify(links));
       eq(p + ": the closing band's words", await page.locator(".tl-band").innerText().then((t) => t.replace(/\s+/g, " ").replace(/ Apply for early access$/, "")), "Every file, report and payment of your firm in one place. Free until 31 March 2027 for founding firms.");
       eq(p + ": the site's footer is there", await page.locator("footer.foot").count(), 1);
     }
-    // the Apply link opens the form, with ?src=tools
+    // the Apply link opens the form (MLP/ARK-1941: with no ?src=; the three answers are above)
     await page.goto(base + "/tools/"); await page.locator(".tl-band a.btn-gold").click(); await page.waitForLoadState("load");
-    eq("the Apply link opens the application page with ?src=tools", new URL(page.url()).pathname + new URL(page.url()).search, "/early-access/apply/?src=tools");
+    eq("the Apply link opens the application page, with no ?src=", new URL(page.url()).pathname + new URL(page.url()).search, "/early-access/apply/");
     await ctx.close();
     // a phone's menu carries the Tools link
     const m = await open(390, "/about/");

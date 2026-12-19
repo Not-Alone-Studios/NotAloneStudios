@@ -34,7 +34,6 @@ export default ({ cfg }) => {
     path: "/tools/",
     title: "Property value estimator",
     description: ESTIMATOR_LEAD,
-    applySrc: "tools",
     extraHead: toolsHeadLink(cfg),
     body: `${toolsHead("estimator", "Property value estimator", ESTIMATOR_LEAD)}
     <section class="tl-main">

@@ -533,3 +533,25 @@ textarea.field { min-height: 132px; resize: vertical; line-height: 1.5; }
 .js .apply-door[data-state="checking"] > form, .js .apply-door[data-state="checking"] > .apply-done { display: none; }
 .apply-door[data-state="closed"] > form, .apply-door[data-state="closed"] > .apply-done { display: none; }
 body.door-closed .page-head .lead, body.door-closed .page-head .apply-intro { display: none; }
+
+/* MLP/ARK-1941 (Sat 19 Dec 2026, the launch patch): the early-access band's offer box and "What your office gets" (its four ticks, drawn
+   like the feature lists' ticks), and Home's "Free tools for valuers" band.
+   MLP/ARK-1943 (Stage 1 as revised 13:2x): the four ticks in a panel beside the band's words (below on a phone), the trial line under the
+   buttons; the slideshow's controls left for Stage 2. */
+.ea-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 48px; align-items: start; }
+.page-head .ea-h1 { max-width: 24ch; }
+.ea-offer { margin: 24px 0 0; padding: 16px 20px; border: 1px solid var(--gold); border-left-width: 4px; max-width: 60ch; }
+.ea-offer p { margin: 0; color: var(--on-body); }
+.ea-offer p + p { margin-top: 6px; color: var(--on-body-quiet); }
+.page-head .ea-offer + .actions { margin-top: 24px; }
+.ea-trial { margin: 16px 0 0; color: var(--on-body-quiet); max-width: 60ch; }
+.ea-gets { background: var(--face); color: var(--text); border: 1px solid var(--line); padding: 24px; margin-top: 8px; }
+.ea-gets h2 { font-size: 1.25rem; margin: 0; color: var(--text); }
+.ea-ticks { list-style: none; padding: 0; margin: 12px 0 0; }
+.ea-ticks li { padding: 12px 0 12px 32px; border-top: 1px solid var(--line); position: relative; color: var(--text); }
+.ea-ticks li::before { content: ""; position: absolute; left: 4px; top: 19px; width: 14px; height: 8px; border-left: 2px solid var(--done); border-bottom: 2px solid var(--done); transform: rotate(-45deg); }
+@media (max-width: 860px) { .ea-top { grid-template-columns: minmax(0, 1fr); gap: 28px; } .ea-gets { margin-top: 0; padding: 20px; } }
+.home-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; margin-top: 8px; }
+.home-tool { background: var(--face); border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; align-items: flex-start; }
+.home-tool h3 { margin-bottom: 8px; }
+.home-tool p { color: var(--muted); flex: 1; }

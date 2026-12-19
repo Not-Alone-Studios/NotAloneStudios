@@ -1,4 +1,6 @@
 // About. The founders' names, credentials and photos are kept exactly as the page has had them (allowed by the brief).
+// MLP/ARK-1941 (Sat 19 Dec 2026, the launch patch part 2, words OK'd by Shrinivas 12:5x): the two names in full, "Er. Shrinivas Kagadal" and
+// "Dr. Sriram Kagadal"; "MBBS, NMC 2018" removed. Everything else as it was (the photos' alt text kept, the brief names only the headings).
 
 export default ({ L }) => ({
   path: "/about/",
@@ -20,7 +22,7 @@ export default ({ L }) => ({
             <img src="/assets/media/maulya/founders/shrinivas-blue-blazer.jpeg" alt="Shrinivas in a blue blazer." width="140" height="170" loading="lazy" decoding="async" />
             <div>
               <p class="small muted" style="margin:0 0 4px">Domain and valuation</p>
-              <h2 style="font-size:1.5rem;margin-bottom:6px">Shrinivas</h2>
+              <h2 style="font-size:1.5rem;margin-bottom:6px">Er. Shrinivas Kagadal</h2>
               <p class="creds">B.E. (Civil), M.Tech (CTM), A.M.I.E., C.Engg (I)<br />Registered Valuer, ICMAI RVO/L&amp;B/00075</p>
               <p>A practising property valuer. He knows where assignments slow down, where evidence goes missing, and why approvals turn into friction. That shaped Maulya's files, documents, site visits and report process. He writes <a href="/blog/">the blog</a>.</p>
             </div>
@@ -29,8 +31,8 @@ export default ({ L }) => ({
             <img src="/assets/media/maulya/founders/sriram-purple-suit.jpeg" alt="Sriram in a purple suit." width="140" height="170" loading="lazy" decoding="async" />
             <div>
               <p class="small muted" style="margin:0 0 4px">Product and engineering</p>
-              <h2 style="font-size:1.5rem;margin-bottom:6px">Sriram</h2>
-              <p class="creds">MBBS, NMC 2018<br />Founder and Lead Engineer, Not Alone Studios</p>
+              <h2 style="font-size:1.5rem;margin-bottom:6px">Dr. Sriram Kagadal</h2>
+              <p class="creds">Founder and Lead Engineer, Not Alone Studios</p>
               <p>Builds the product: turning the office's daily pressure into software that explains itself, holds up under real work, and stays calm on a busy day.</p>
             </div>
           </article>
