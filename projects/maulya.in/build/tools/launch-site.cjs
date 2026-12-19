@@ -3,7 +3,8 @@
 // It serves the built site itself on 127.0.0.1 and answers https://app.maulya.in/** itself (the counts), so nothing reaches the real server;
 // any other request outside is listed and fails the run. What it checks: the early-access band (word for word), the offer box, the trial line
 // under the buttons, "What your office gets" on the right at 1280 px and below the buttons at 390 px, the reports note, About's names, Home's
-// Tools band, no ?src= on any link, nothing sideways at 320/390/768/1280/1440. With a shots folder it writes the six pictures for Shrinivas.
+// Tools band, no ?src= on any link, nothing sideways at 320/390/768/1280/1440. With a shots folder it writes the eight pictures for Shrinivas
+// (13:36: his IBBI number on About and Home's hero phone with a thin bezel added).
 // The slideshow and the survey's words are Stage 2 (branch maulya-site/2026-12-19-launch), so they are not checked here.
 const http = require("http"), fs = require("fs"), path = require("path");
 const { chromium } = require(process.env.PW || (process.env.HOME || "") + "/V3-lanes/laneI-inspect/node_modules/playwright");
@@ -82,7 +83,7 @@ const norm = (t) => String(t).replace(/\s+/g, " ").trim();
     const t = await page.locator("main").innerText();
     ok("no \"MBBS\" and no \"NMC 2018\"", !/MBBS|NMC 2018/.test(t));
     eq("his second line", norm(await page.locator(".founder .creds").nth(1).innerText()), "Founder and Lead Engineer, Not Alone Studios");
-    eq("Shrinivas's lines stay", norm(await page.locator(".founder .creds").nth(0).innerText()), "B.E. (Civil), M.Tech (CTM), A.M.I.E., C.Engg (I) Registered Valuer, ICMAI RVO/L&B/00075");
+    eq("Shrinivas's lines stay, his IBBI number after them (13:36)", norm(await page.locator(".founder .creds").nth(0).innerText()), "B.E. (Civil), M.Tech (CTM), A.M.I.E., C.Engg (I) Registered Valuer, ICMAI RVO/L&B/00075 IBBI/RV/05/2026/16081");
     await ctx.close();
   }
 
@@ -96,6 +97,13 @@ const norm = (t) => String(t).replace(/\s+/g, " ").trim();
     eq("the two cards", JSON.stringify(cards), JSON.stringify([
       ["Property value estimator", "Land and building, worked out the way a bank valuation report does it.", "Use the value estimator", "/tools/"],
       ["Unit converter", "Areas and rates, between any two units.", "Use the converter", "/tools/unit-converter/"]]));
+    for (const w of [1280, 390]) {
+      await page.setViewportSize({ width: w, height: w < 600 ? 844 : 900 });
+      const f = await page.locator(".hero-stage .frame-phone").evaluate((e) => { const c = getComputedStyle(e), i = e.querySelector("img"); return { pad: parseFloat(c.paddingTop), rad: parseFloat(c.borderTopLeftRadius), w: e.getBoundingClientRect().width, src: i.currentSrc.split("/").pop() }; });
+      ok(w + " px: the hero phone's bezel is thin (padding at most 5 px, under 3% of its width)", f.pad <= 5 && f.pad / f.w < 0.03, f);
+      ok(w + " px: its corners are rounded in step with its size (radius 12% to 18% of its width)", f.rad / f.w >= 0.12 && f.rad / f.w <= 0.18, f);
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
     await page.click(".home-tool a[href='/tools/']"); await page.waitForLoadState("load");
     eq("the estimator's button opens /tools/", new URL(page.url()).pathname, "/tools/");
     await ctx.close();
@@ -130,7 +138,7 @@ const norm = (t) => String(t).replace(/\s+/g, " ").trim();
   if (SHOTS) {
     console.log("\n== 7 · The pictures for Shrinivas (" + SHOTS + ")");
     fs.mkdirSync(SHOTS, { recursive: true });
-    const sets = [["early-access", "/early-access/", ".page-head"], ["about-names", "/about/", ".founders, main"], ["home-tools", "/", ".home-tools"]];
+    const sets = [["early-access", "/early-access/", ".page-head"], ["about-names", "/about/", ".founders, main"], ["home-tools", "/", ".home-tools"], ["home-hero", "/", ".hero"]];
     for (const [name, url, sel] of sets) for (const [w, kind] of [[1280, "computer"], [390, "phone"]]) {
       const { ctx, page } = await open(w, url, { touch: w < 600 });
       await page.evaluate(async () => { document.querySelectorAll("img[loading=lazy]").forEach((i) => { i.loading = "eager"; }); await Promise.all(Array.from(document.images).map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })))); if (document.fonts) await document.fonts.ready; });
@@ -146,7 +154,7 @@ const norm = (t) => String(t).replace(/\s+/g, " ").trim();
       } else {
         // the band with the site header above it, as a visitor first sees it
         const r = await el.evaluate((e) => { const b = e.getBoundingClientRect(); return { y: b.top + scrollY, h: b.height }; });
-        const top = name === "early-access" ? 0 : r.y;
+        const top = name === "early-access" || name === "home-hero" ? 0 : r.y;
         await page.setViewportSize({ width: w, height: Math.ceil(r.y + r.h + 40) });
         await page.screenshot({ path: path.join(SHOTS, name + "-" + kind + ".png"), clip: { x: 0, y: top, width: w, height: Math.ceil(r.y + r.h - top) } });
       }

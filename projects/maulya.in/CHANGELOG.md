@@ -3,7 +3,8 @@
 ## [2026-12-19] - The launch patch, Stage 1 as revised at 13:2x (MLP/ARK-1943, Lane LW)
 - Branch `maulya-site/2026-12-19-launch-s1`, from the Tools build `1d22ed5`, with only the Stage 1 parts of `e626f26` (MLP/ARK-1941; `git cherry-pick -x -n`, then the slideshow and the survey's words taken out: they are Stage 2). Shrinivas's patch as revised at 13:2x (`MAULYA_SITE_LAUNCH_PATCH_FOR_LW_2026-12-19_REV1325.md`); its Stage 1 words OK'd by him.
 - `/early-access/`: the top band says what Maulya is and what founding firms get (label, heading, lead, the offer in its own gold-edged box, "Apply for early access" (gold) and "See how it works" to `/product/`, the trial line small under the buttons), with the panel "What your office gets" (four ticks) on the right on a computer and below on a phone. Below the band only the reports note changed (the Terms 6.2 exception); step 3 keeps its trial line. All word for word from the patch.
-- `/about/`: "Er. Shrinivas Kagadal", "Dr. Sriram Kagadal"; "MBBS, NMC 2018" removed.
+- `/about/`: "Er. Shrinivas Kagadal", "Dr. Sriram Kagadal"; "MBBS, NMC 2018" removed; his IBBI number `IBBI/RV/05/2026/16081` after his qualifications (his words, 13:36).
+- Home's hero phone: a thin dark bezel and rounded corners in step with its size (his words, 13:36); the screen picture unchanged; only the hero's phone.
 - Home: "Free tools for valuers" after the hero, two cards (the line is the first sentence of each tool page's lead; the buttons "Use the value estimator" and "Use the converter", Shrinivas's words of 13:31).
 - No link carries `?src=` (the Tools pages' Apply links are the plain `/early-access/apply/`). `visit.js` and `apply.js` are byte for byte the live `_2027` zip's: the site sends exactly what Deploy 19 accepts.
 - New check `build/tools/launch-site.cjs` (Stage 1 only); `tools-site.cjs`'s Apply-link check brought to part 6 (three answers in the file).
