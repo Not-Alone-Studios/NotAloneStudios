@@ -53,6 +53,7 @@
       if (m) { try { v = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (x) { v = m[1]; } }
     }
     if (!v) return "";
+    v = v.toLowerCase(); // MLP/ARK-1952, Shrinivas's answer 28 (b) (Sat 19 Dec 2026, 14:2x): a tag in capitals is the same tag (?src=WA is wa)
     return v === "wa" || v === "dm" || v === "mail" || v === "tools" ? v : "other";
   }
   function src() {

@@ -8,7 +8,11 @@
 // launch status (STATUS below): GET /api/v3/public/early-access/status -> {"open": bool, "opened_at": str | null}, nothing else (main chat #42).
 const UUID4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
-const EVENTS = ["ea_view", "apply_view", "apply_started", "survey_done", "site_survey_view", "site_survey_started", "site_survey_done"];
+const EVENTS = ["ea_view", "apply_view", "apply_started", "survey_done", "site_survey_view", "site_survey_started", "site_survey_done",
+  "apply_step_2", "apply_step_3", "apply_step_4", "apply_step_5"];
+// MLP/ARK-1952 (Lane LW, Sat 19 Dec 2026), with Shrinivas's answer 28 (a) (SRK ANSWER MC43 28, 14:2x): the form tracker's step names above,
+// and the link tag: "src" (one of SOURCES), optional, on a count and at an application's top level. Nothing else here changed.
+const SOURCES = ["wa", "dm", "mail", "tools", "other"];
 
 // key -> { one: [values] } | { many: [values] } | { text: max, optional?: true } | { email: true } | { digits: 10 }
 const APPLICATION = {
@@ -79,7 +83,8 @@ function validateEvent(b) {
   if (!UUID4.test(b.visit || "")) p.push("event: visit is not a uuid v4");
   if (!EVENTS.includes(b.event)) p.push(`event: "${b.event}" is not a known event`);
   if (typeof b.page !== "string" || !b.page.startsWith("/")) p.push("event: page is not a path");
-  const extra = Object.keys(b).filter((k) => !["visit", "event", "page"].includes(k));
+  if ("src" in b && !SOURCES.includes(b.src)) p.push(`event: src "${b.src}" is not a known link tag`);
+  const extra = Object.keys(b).filter((k) => !["visit", "event", "page", "src"].includes(k));
   if (extra.length) p.push("event: unexpected keys " + extra.join(","));
   return p;
 }
@@ -91,7 +96,8 @@ function validateApplication(b, rawLength) {
   if (!UUID4.test(b.visit || "")) p.push("application: visit is not a uuid v4");
   if (b.consent !== true) p.push("application: consent is not true");
   if (typeof b.website !== "string") p.push("application: website (the trap field) is missing");
-  const extra = Object.keys(b).filter((k) => !["visit", "answers", "consent", "website"].includes(k));
+  if ("src" in b && !SOURCES.includes(b.src)) p.push(`application: src "${b.src}" is not a known link tag`);
+  const extra = Object.keys(b).filter((k) => !["visit", "answers", "consent", "website", "src"].includes(k));
   if (extra.length) p.push("application: unexpected keys " + extra.join(","));
   checkAnswers(APPLICATION, b.answers, p, "application");
   return p;
@@ -143,4 +149,4 @@ function validateSurvey(b, rawLength) {
   return p;
 }
 
-module.exports = { UUID4, EVENTS, APPLICATION, SURVEY, SURVEY_VERSION, STATUS_PATH, validateEvent, validateApplication, validateSurvey, validateStatus };
+module.exports = { UUID4, EVENTS, SOURCES, APPLICATION, SURVEY, SURVEY_VERSION, STATUS_PATH, validateEvent, validateApplication, validateSurvey, validateStatus };
