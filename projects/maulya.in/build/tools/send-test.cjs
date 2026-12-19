@@ -175,7 +175,7 @@ const json = (status, obj) => new Response(JSON.stringify(obj), { status, header
     const p = open({ onApplication: () => json(201, { ok: true }) });
     fill(p); await tick(100);
     const evs = p.calls.filter((c) => c.url === EVENTS).map((c) => c.body.event);
-    ok("apply_view, apply_started and survey_done were counted, once each, to https://app.maulya.in", evs.join() === "apply_view,apply_started,survey_done", evs.join());
+    ok("apply_view, apply_started, survey_done and apply_step_2 to apply_step_5 were counted, once each, to https://app.maulya.in", evs.join() === "apply_view,apply_started,survey_done,apply_step_2,apply_step_3,apply_step_4,apply_step_5", evs.join());
   }
 
   console.log("\n== 9 · the launch switch (MLP/ARK-1847): the page asks Maulya's server whether early access is open");

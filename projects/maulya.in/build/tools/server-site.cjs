@@ -450,10 +450,10 @@ const evs = (stub) => stub.log.filter((e) => e.method === "POST" && e.path.endsW
     //     answers as the server after the combined deploy.
     //  3. Why it no longer asks for the very same keys: main chat #43's wire contract for Shrinivas's section 3, the form tracker (his
     //     answers doc of Fri 18 Dec 2026, 19:16 IST: "which link they came from"), has the page send the visit's link as a top-level "src".
-    //     So the keys are the plain address's plus "src" ("dm"). This stub's contract.cjs (his, unchanged) predates that key and names
-    //     it as its one problem; the new server keeps it (L2's MLP/ARK-1915 clean_source).
-    ok(`status 404: an application from "${APPLY}?src=dm" sends the plain address's keys plus a top-level src (the stub's older contract names only src)`,
-      p0.problems === 0 && p1.problems === 1 && JSON.stringify(p1.answers) === JSON.stringify(p0.answers)
+    //     So the keys are the plain address's plus "src" ("dm"); the new server keeps it (L2's MLP/ARK-1915 clean_source).
+    //     MLP/ARK-1952: with Shrinivas's answer 28 (a) (Sat 19 Dec 2026, 14:2x) his contract.cjs knows "src", so the stub names no problem.
+    ok(`status 404: an application from "${APPLY}?src=dm" sends the plain address's keys plus a top-level src, and the stub takes both`,
+      p0.problems === 0 && p1.problems === 0 && JSON.stringify(p1.answers) === JSON.stringify(p0.answers)
       && JSON.stringify(p1.top) === JSON.stringify([...p0.top, "src"].sort()), JSON.stringify(p1));
   }
 

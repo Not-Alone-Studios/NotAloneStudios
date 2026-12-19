@@ -3,7 +3,10 @@
 //   - events: {"visit","event","page"} plus an optional top-level "src" (wa, dm, mail, tools, other); the new names apply_step_2 to apply_step_5
 //   - applications: {"visit","answers","consent","website"} plus the optional top-level "src", never inside "answers"
 //   - the Survey's answers door: unchanged
-// Every other rule is Shrinivas's own contract (contract.cjs, unchanged): this stand-in takes "src" off and checks the rest with it (a step
+// MLP/ARK-1952: ?src=WA now expects "wa", not "other" (three answers: 1. it protects that a shared link's tag is read as the server
+// keeps it; 2. visit.js srcOf() and site.js map it, lines marked MLP/ARK-1952; 3. Shrinivas's answer 28 (b), SRK ANSWER MC43 28, Sat 19 Dec
+// 2026 14:2x: "a tag in capitals is the same tag"). His contract.cjs now knows "src" and the step names (answer 28 (a)).
+// Every other rule is Shrinivas's own contract (contract.cjs): this stand-in takes "src" off and checks the rest with it (a step
 // name is checked as "apply_started", the same shape). Nothing reaches the real server: every https://app.maulya.in/** request is answered
 // here, inside the browser's route.
 // Usage: serve the build (python3 -m http.server 8768 --bind 127.0.0.1 in Maulya_hostinger_ready), then
@@ -98,7 +101,7 @@ async function send(page) {
   const dataOf = async (page) => JSON.parse(await page.evaluate(() => document.getElementById("apply-data").textContent));
 
   // ---- 1. a whole application from each shared link, and from no link: every step's body and the application's top-level keys
-  for (const [q, want] of [["?src=wa", "wa"], ["?src=dm", "dm"], ["?src=mail", "mail"], ["?src=tools", "tools"], ["?src=somewhere", "other"], ["?src=WA", "other"], ["?src=", ""], ["", ""]]) {
+  for (const [q, want] of [["?src=wa", "wa"], ["?src=dm", "dm"], ["?src=mail", "mail"], ["?src=tools", "tools"], ["?src=somewhere", "other"], ["?src=WA", "wa"], ["?src=", ""], ["", ""]]) {
     console.log(`\n== 1 · ${APPLY}${q || " (no ?src=)"}: expect ${want ? `src "${want}"` : "no src key"}`);
     const { s, ctx, page, errs } = await visit("open");
     await page.goto(BASE + APPLY + q, { waitUntil: "networkidle" });
@@ -243,7 +246,7 @@ async function send(page) {
     n: sessionStorage.length, ls: localStorage.length, cookie: document.cookie }));
   for (const [first, then, want] of [
     ["/?src=wa", ["/about/"], "wa"], ["/tools/?src=dm", [], "dm"], ["/tools/unit-converter/?src=mail", ["/pricing/"], "mail"],
-    ["/pricing/?src=tools", [], "tools"], ["/?src=WA", [], "other"], ["/blog/?src=somewhere", [], "other"],
+    ["/pricing/?src=tools", [], "tools"], ["/?src=WA", [], "wa"], ["/blog/?src=somewhere", [], "other"],
     ["/?src=wa", ["/early-access/?src=dm"], "wa"], ["/", [APPLY + "?src=wa"], "wa"], ["/?src=", [], ""]]) {
     const { s, ctx, page, errs } = await visit("open");
     await page.goto(BASE + first, { waitUntil: "networkidle" });

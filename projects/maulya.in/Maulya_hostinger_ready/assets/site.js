@@ -14,6 +14,7 @@
   try {
     var tagM = /[?&]src=([^&#]*)/.exec(location.search), tagV = "";
     if (tagM) { try { tagV = decodeURIComponent(tagM[1].replace(/\+/g, " ")); } catch (x) { tagV = tagM[1]; } }
+    tagV = tagV.toLowerCase(); // MLP/ARK-1952, answer 28 (b): as visit.js srcOf(), ?src=WA is wa
     if (tagV && sessionStorage.getItem("maulya_visit_src") === null && !sessionStorage.getItem("maulya_visit")) {
       sessionStorage.setItem("maulya_visit_src", tagV === "wa" || tagV === "dm" || tagV === "mail" || tagV === "tools" ? tagV : "other");
     }
