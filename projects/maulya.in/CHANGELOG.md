@@ -1,5 +1,10 @@
 # Changelog - maulya.in
 
+## [2026-12-22] - The Blog link off while no article is published (MLP/ARK-2040, Lane LW; for the founders' yes, not uploaded)
+- Branch `maulya-site/2026-12-22-blog-link`, from the live build `4aa9185`. The Blog page is empty because none of the 32 posts has `status: "Published"`. While that is so, the header, the footer ("Blog" and "Blog feed"), the feed's head link, the 404 page and About's "the blog" carry no link; About keeps its words. `/blog/` still opens, is `noindex` and is left out of the sitemap. At the first build with a published post everything is back, with no code change.
+- Left as it was: the Survey's "Read the blog" button (Shrinivas's line in `build/build.mjs`).
+- `build/tools/tools-site.cjs` (header order) and `keys-site.cjs` (Tab count) follow the link's state.
+
 ## [2026-12-19] - The launch patch, Stage 1 as revised at 13:2x (MLP/ARK-1943, Lane LW)
 - Branch `maulya-site/2026-12-19-launch-s1`, from the Tools build `1d22ed5`, with only the Stage 1 parts of `e626f26` (MLP/ARK-1941; `git cherry-pick -x -n`, then the slideshow and the survey's words taken out: they are Stage 2). Shrinivas's patch as revised at 13:2x (`MAULYA_SITE_LAUNCH_PATCH_FOR_LW_2026-12-19_REV1325.md`); its Stage 1 words OK'd by him.
 - `/early-access/`: the top band says what Maulya is and what founding firms get (label, heading, lead, the offer in its own gold-edged box, "Apply for early access" (gold) and "See how it works" to `/product/`, the trial line small under the buttons), with the panel "What your office gets" (four ticks) on the right on a computer and below on a phone. Below the band only the reports note changed (the Terms 6.2 exception); step 3 keeps its trial line. All word for word from the patch.

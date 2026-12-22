@@ -62,6 +62,9 @@ function buildSite(dir, { preview }) {
   const isLive = (p) => cfg.blog.publishStatuses.includes(String(p.status || "").trim());
   const posts = preview ? all : all.filter(isLive);
   const sitemap = [];
+  // MLP/ARK-2040: with no article to show, the pages carry no Blog link (layout.mjs) and /blog/ is left out of search.
+  // It comes back by itself at the next build once one post is "Published".
+  cfg.__blogEmpty = posts.length === 0;
 
   // assets (pages, fonts, pictures, brand)
   // MLP/SRK-109: the old scales logo files stay in src/assets/brand (nothing is deleted by hand) but nothing points at them any more, so they are not built.
@@ -75,6 +78,7 @@ function buildSite(dir, { preview }) {
   for (const make of STATIC_PAGES) {
     const pg = make(ctx);
     pg.body = unlinkDrafts(pg.body);
+    if (!posts.length) pg.body = pg.body.replace('<a href="/blog/">the blog</a>', "the blog"); // MLP/ARK-2040: About's sentence keeps its words
     write(outFile(dir, pg.path), page(cfg, pg));
     if (!pg.noindex) sitemap.push(pg.path);
   }
@@ -84,9 +88,9 @@ function buildSite(dir, { preview }) {
     path: "/blog/", title: "Blog: practical notes for valuation offices",
     description: "Articles for property valuers and their offices in India: assignment intake, site visits and photos, evidence, report review, records and running a small valuation office.",
     body: indexBody(posts, { preview, isLive }),
-    noindex: preview,
+    noindex: preview || !posts.length,
   }));
-  sitemap.push("/blog/");
+  if (posts.length) sitemap.push("/blog/");
   for (const p of posts) {
     write(path.join(dir, "blog", p.slug, "index.html"), page(cfg, {
       path: `/blog/${p.slug}/`, current: "/blog/", type: "article",

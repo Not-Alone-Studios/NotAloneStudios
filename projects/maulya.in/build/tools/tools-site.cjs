@@ -46,7 +46,11 @@ const server = http.createServer((req, res) => {
     eq("estimator: title", await page.title(), "Property value estimator | Maulya");
     eq("estimator: the tab bar, current", await txt(page, '.tl-tabs a[aria-current="page"]'), "Value estimator");
     eq("estimator: the header's Tools link is current", await txt(page, '.nav a[aria-current="page"]'), "Tools");
-    eq("estimator: the header order", (await page.locator(".nav a").allInnerTexts()).join("|"), "Product|Who it's for|Pricing|Blog|About|Tools");
+    // MLP/ARK-2040. It protects: the header's links and their order, Tools last. Still protected: this same line, and "Blog" in its old
+    // place whenever an article is live (the built sitemap has /blog/). Why it changed: ARK's ask of Tue 22 Dec 2026 ("check up whats with
+    // the empty blogs page"), the branch taking the Blog link off while no article is live, for the founders' yes.
+    const blog = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8").includes("/blog/</loc>") ? "Blog|" : "";
+    eq("estimator: the header order", (await page.locator(".nav a").allInnerTexts()).join("|"), "Product|Who it's for|Pricing|" + blog + "About|Tools");
     eq("estimator: lead", await txt(page, ".tl-head .lead"), "Land and building, worked out the way a bank valuation report does it. Free to use, and nothing you type leaves this page.");
     eq("estimator: starts empty (land)", await val(page, "#land-a"), ""); eq("estimator: starts empty (rate)", await val(page, "#land-r"), ""); eq("estimator: starts empty (year)", await val(page, "#yr"), "");
     eq("estimator: hint text on the land", await page.locator("#land-a").getAttribute("placeholder"), "e.g. 2,400");

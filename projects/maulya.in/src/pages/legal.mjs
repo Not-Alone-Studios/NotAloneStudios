@@ -69,7 +69,7 @@ export const terms = ({ L }) => ({
     </div></section>`,
 });
 
-export const notFound = ({ L }) => ({
+export const notFound = ({ L, cfg }) => ({
   path: "/404.html",
   title: "Page not found",
   description: "This page is not on maulya.in.",
@@ -82,7 +82,7 @@ export const notFound = ({ L }) => ({
         <ul class="facts" style="max-width:520px">
           <li><a href="/product/">The product</a><span></span></li>
           <li><a href="/pricing/">Pricing</a><span></span></li>
-          <li><a href="/blog/">The blog</a><span></span></li>
+          ${cfg.__blogEmpty ? "" : `<li><a href="/blog/">The blog</a><span></span></li>`}
           <li><a href="/early-access/">Early access</a><span></span></li>
           <li><a href="${L.signIn}">Sign in to Maulya</a><span></span></li>
         </ul>

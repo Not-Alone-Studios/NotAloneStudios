@@ -65,7 +65,9 @@ export function page(cfg, opts) {
     parentOrganization: { "@type": "Organization", name: "Not Alone Studios" },
   };
   const ld = [org, ...jsonLd].map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`).join("\n  ");
-  const navLinks = NAV.map(([href, label]) => {
+  // MLP/ARK-2040: while no article is live, no link to the blog (the page and the feed are still built: old addresses work).
+  const blog = !cfg.__blogEmpty;
+  const navLinks = NAV.filter(([href]) => blog || href !== "/blog/").map(([href, label]) => {
     const on = current === href || (href !== "/" && current.startsWith(href));
     return `<a href="${href}"${on ? ' aria-current="page"' : ""}>${label}</a>`;
   }).join("");
@@ -92,7 +94,7 @@ export function page(cfg, opts) {
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/maulya-icon-32.png" />
   <link rel="apple-touch-icon" href="/assets/brand/maulya-apple-touch-icon.png" />
-  <link rel="alternate" type="application/atom+xml" title="Maulya blog" href="/blog/feed.xml" />
+  ${blog ? '<link rel="alternate" type="application/atom+xml" title="Maulya blog" href="/blog/feed.xml" />' : ""}
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/site.css?v=${cfg.__buildId}" />
@@ -126,7 +128,7 @@ ${body}
       </div>
       <nav class="foot-nav" aria-label="Site">
         <h2 class="foot-h">The site</h2>
-        <a href="/product/">Product</a><a href="/for-whom/">Who it's for</a><a href="/pricing/">Pricing</a><a href="/blog/">Blog</a><a href="/about/">About</a>
+        <a href="/product/">Product</a><a href="/for-whom/">Who it's for</a><a href="/pricing/">Pricing</a>${blog ? '<a href="/blog/">Blog</a>' : ""}<a href="/about/">About</a>
       </nav>
       <nav class="foot-nav" aria-label="Getting started">
         <h2 class="foot-h">Getting started</h2>
@@ -134,7 +136,7 @@ ${body}
       </nav>
       <nav class="foot-nav" aria-label="Policies">
         <h2 class="foot-h">Policies</h2>
-        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/blog/feed.xml">Blog feed</a>
+        <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>${blog ? '<a href="/blog/feed.xml">Blog feed</a>' : ""}
       </nav>
     </div>
     <div class="wrap foot-small"><p>© ${new Date().getFullYear()} Not Alone Studios. Pictures of the app are from its review mode: every name, bank branch and place in them is made up.</p></div>
