@@ -5,7 +5,7 @@
 // under the buttons, "What your office gets" on the right at 1280 px and below the buttons at 390 px, the reports note, About's names, Home's
 // Tools band, no ?src= on any link, nothing sideways at 320/390/768/1280/1440. With a shots folder it writes the eight pictures for Shrinivas
 // (13:36: his IBBI number on About and Home's hero phone with a thin bezel added).
-// The slideshow and the survey's words are Stage 2 (branch maulya-site/2026-12-19-launch), so they are not checked here.
+// Sections S1 to S6 (MLP/ARK-2107): Stage 2, the survey's words and the Product page's slideshow, as e626f26 checked them.
 const http = require("http"), fs = require("fs"), path = require("path");
 const { chromium } = require(process.env.PW || (process.env.HOME || "") + "/V3-lanes/laneI-inspect/node_modules/playwright");
 const OUT = process.argv[2] || "/tmp/launch-site", ROOT = path.resolve(process.argv[3] || path.join(__dirname, "..", "..", "dist", "live"));
@@ -42,6 +42,13 @@ const norm = (t) => String(t).replace(/\s+/g, " ").trim();
     await page.goto(base + url, { waitUntil: "load" });
     return { ctx, page };
   }
+
+  const at = (page) => page.evaluate(() => Array.from(document.querySelectorAll("[data-scale] [role=tab]")).findIndex((t) => t.getAttribute("aria-selected") === "true"));
+  const shown = (page) => page.evaluate(() => Array.from(document.querySelectorAll("[data-scale] [role=tabpanel]")).filter((p) => !p.hidden).map((p) => p.id).join());
+  const pauseShown = (page) => page.evaluate(() => { const b = document.querySelector("[data-scale-pause]"); return !!b && !b.hidden && b.offsetParent !== null; });
+  const say = (page) => page.evaluate(() => { const s = document.querySelector("[data-scale-say]"); return s ? [s.textContent, s.getAttribute("aria-live")] : null; });
+  const toScale = async (page) => { await page.evaluate(() => document.querySelector("[data-scale]").scrollIntoView({ block: "start" })); await page.mouse.move(2, 2); await page.waitForTimeout(150); };
+  const ff = (page, ms) => page.clock.runFor(ms);
 
   console.log("\n== 1 · The early-access page (the brief's part 1 and part 5a, word for word)");
   {
@@ -131,6 +138,129 @@ const norm = (t) => String(t).replace(/\s+/g, " ").trim();
     }
     ok(w + " px: no page wider than the screen", wide.length === 0, wide);
     if (w === 390 || w === 1280) for (const p of ["/", "/early-access/", "/about/"]) { await page.goto(base + p, { waitUntil: "load" }); await page.screenshot({ path: path.join(OUT, (p.replace(/\//g, "_") || "_") + w + ".png"), fullPage: true }); }
+    await ctx.close();
+  }
+
+  // MLP/ARK-2107 (Fri 25 Dec 2026): Stage 2's own checks, brought from e626f26 (MLP/ARK-1941) unchanged but for their numbers.
+  console.log("\n== S1 · The survey's words (part 5b); its questions untouched");
+  {
+    const { ctx, page } = await open(390, "/survey/", { touch: true });
+    eq("tab title", await page.title(), "Maulya survey for valuers");
+    eq("title", norm(await page.locator(".sv-intro__title").innerText()), "Maulya survey for valuers");
+    eq("line under it", norm(await page.locator(".sv-intro__sub").innerText()), "Tell us how your office works today, so we build what helps.");
+    const pills = await page.locator(".sv-pill").evaluateAll((ps) => ps.map((p) => p.textContent.trim()));
+    eq("the pills", JSON.stringify(pills), JSON.stringify(["Main survey", "Mostly taps", "Shapes what we build", "No client data", "Your answers are saved on this phone as you go"]));
+    const text = await page.locator("body").innerText();
+    ok("no developer word left on the first screen", !/workflow|roadmap|locally|tune |posture|rollout/i.test(text), text.slice(0, 300));
+    await ctx.close();
+  }
+
+  console.log("\n== S2 · The slideshow plays once, by itself, only on screen");
+  {
+    const { ctx, page } = await open(1280, "/product/", { clock: true });
+    ok("the controls are shown, with Pause", await pauseShown(page) && await page.locator("[data-scale-prev]").isVisible() && await page.locator("[data-scale-next]").isVisible());
+    eq("names of the controls", JSON.stringify(await page.locator("[data-scale-ctrl] button").evaluateAll((bs) => bs.map((b) => b.textContent.trim()))), JSON.stringify(["Previous", "Next", "Pause"]));
+    await ff(page, 30000);
+    eq("off the screen it waits (30 s at the top of the page)", await at(page), 0);
+    await toScale(page);
+    // (page.clock.install() also lets time flow as it really passes, so the margins are half a second, not a hundredth)
+    await ff(page, 6400); eq("on screen: still New at 6.5 s", await at(page), 0);
+    await ff(page, 700); eq("Site visit at 7 s", await at(page), 1);
+    eq("only its panel is shown", await shown(page), "sp-1");
+    eq("while it plays the spoken line is quiet", JSON.stringify(await say(page)), JSON.stringify(["", "off"]));
+    for (let k = 2; k <= 6; k++) { await ff(page, 7000); eq("then " + (k + 1) + " of 7", await at(page), k); }
+    await ff(page, 60000);
+    eq("it stops at Handed over (one round)", await at(page), 6);
+    ok("Pause is gone when it stops", !(await pauseShown(page)));
+    eq("the panel still says it the same way", norm(await page.locator("#sp-3 p").first().innerText()), "4 of 7, Reporting");
+    await ctx.close();
+  }
+
+  console.log("\n== S3 · It pauses for the mouse, focus and a finger, and goes on after");
+  {
+    const { ctx, page } = await open(1280, "/product/", { clock: true });
+    await toScale(page);
+    const box = await page.locator("[data-scale]").boundingBox();
+    await page.mouse.move(box.x + 40, box.y + 200);
+    await ff(page, 21000); eq("mouse over it: no move in 21 s", await at(page), 0);
+    await page.mouse.move(2, 2);
+    await ff(page, 7100); eq("mouse gone: it goes on", await at(page), 1);
+    await page.focus("#st-1");
+    await ff(page, 21000); eq("a name has focus: no move", await at(page), 1);
+    await page.focus("[data-scale-next]");
+    await ff(page, 21000); eq("Next has focus: no move", await at(page), 1);
+    await page.evaluate(() => document.activeElement.blur());
+    await ff(page, 7100); eq("focus gone: it goes on", await at(page), 2);
+    await page.evaluate(() => { const p = document.querySelector(".scale-panels"), t = new Touch({ identifier: 1, target: p, clientX: 100, clientY: 300 }); p.dispatchEvent(new TouchEvent("touchstart", { touches: [t], changedTouches: [t], bubbles: true })); });
+    await ff(page, 21000); eq("a finger on it: no move", await at(page), 2);
+    await page.evaluate(() => { const p = document.querySelector(".scale-panels"), t = new Touch({ identifier: 1, target: p, clientX: 104, clientY: 302 }); p.dispatchEvent(new TouchEvent("touchend", { touches: [], changedTouches: [t], bubbles: true })); });
+    await ff(page, 7100); eq("finger lifted (no swipe): it goes on", await at(page), 3);
+    ok("still playing: Pause shown", await pauseShown(page));
+    await ctx.close();
+  }
+
+  console.log("\n== S4 · Next, Previous, Pause, a name, a swipe and the keys stop it for good");
+  for (const how of ["next", "prev", "pause", "name", "swipeL", "swipeR", "key"]) {
+    const touch = how.startsWith("swipe");
+    const { ctx, page } = await open(touch ? 390 : 1280, "/product/", { clock: true, touch });
+    await toScale(page);
+    await ff(page, 7100);
+    eq(how + ": at Site visit first", await at(page), 1);
+    let want = 1;
+    if (how === "next") { await page.click("[data-scale-next]"); want = 2; }
+    if (how === "prev") { await page.click("[data-scale-prev]"); want = 0; }
+    if (how === "pause") { await page.click("[data-scale-pause]"); want = 1; }
+    if (how === "name") { await page.click("#st-4"); want = 4; }
+    if (how === "key") { await page.focus("#st-1"); await page.keyboard.press("ArrowRight"); want = 2; }
+    if (touch) {
+      const dx = how === "swipeL" ? -160 : 160; want = how === "swipeL" ? 2 : 0;
+      await page.evaluate((dx) => { const p = document.querySelector(".scale-panels"), r = p.getBoundingClientRect(), y = r.top + 40, x = r.left + r.width / 2;
+        const a = new Touch({ identifier: 2, target: p, clientX: x, clientY: y }), b = new Touch({ identifier: 2, target: p, clientX: x + dx, clientY: y + 6 });
+        p.dispatchEvent(new TouchEvent("touchstart", { touches: [a], changedTouches: [a], bubbles: true }));
+        p.dispatchEvent(new TouchEvent("touchend", { touches: [], changedTouches: [b], bubbles: true })); }, dx);
+    }
+    eq(how + ": where it went", await at(page), want);
+    if (how === "pause") eq("pause: focus moves to Next", await page.evaluate(() => document.activeElement && document.activeElement.textContent.trim()), "Next");
+    await page.mouse.move(2, 2); await page.evaluate(() => document.activeElement && document.activeElement.blur && document.activeElement.blur());
+    await ff(page, 60000);
+    eq(how + ": stopped for good (60 s later, same place)", await at(page), want);
+    ok(how + ": Pause is gone", !(await pauseShown(page)));
+    if (["next", "prev", "swipeL", "swipeR"].includes(how)) {
+      const names = ["New", "Site visit", "Visit to check", "Reporting", "Approval", "Approved", "Handed over"];
+      eq(how + ": the spoken line", JSON.stringify(await say(page)), JSON.stringify([(want + 1) + " of 7, " + names[want], "polite"]));
+    }
+    await ctx.close();
+  }
+  {
+    const { ctx, page } = await open(1280, "/product/", { clock: true });
+    await toScale(page);
+    await page.click("[data-scale-prev]"); eq("Previous on New goes to Handed over", await at(page), 6);
+    await page.click("[data-scale-next]"); eq("Next on Handed over goes to New", await at(page), 0);
+    for (let k = 0; k < 3; k++) await page.click("[data-scale-next]");
+    eq("three Nexts: Reporting", JSON.stringify(await say(page)), JSON.stringify(["4 of 7, Reporting", "polite"]));
+    await page.focus("[data-scale-next]"); await page.keyboard.press("Enter"); eq("Next by keyboard (Enter)", await at(page), 4);
+    await page.keyboard.press("Space"); eq("Next by keyboard (Space)", await at(page), 5);
+    await page.keyboard.press("Shift+Tab"); await page.keyboard.press("Enter"); eq("Shift+Tab to Previous, Enter", await at(page), 4);
+    await ctx.close();
+  }
+
+  console.log("\n== S5 · Reduced motion: no movement by itself; the buttons and swipe work");
+  {
+    const { ctx, page } = await open(390, "/product/", { clock: true, reduce: true, touch: true });
+    await toScale(page);
+    ok("no Pause", !(await pauseShown(page)));
+    await ff(page, 60000); eq("60 s on screen: still New", await at(page), 0);
+    await page.click("[data-scale-next]"); eq("Next works", await at(page), 1);
+    eq("the spoken line", JSON.stringify(await say(page)), JSON.stringify(["2 of 7, Site visit", "polite"]));
+    await page.click("[data-scale-prev]"); eq("Previous works", await at(page), 0);
+    await ctx.close();
+  }
+
+  console.log("\n== S6 · No script: the page as before (every place shown, no controls)");
+  {
+    const { ctx, page } = await open(1280, "/product/", { js: false });
+    eq("the controls stay hidden", await page.locator("[data-scale-ctrl]").isVisible(), false);
+    eq("all seven panels are on the page", await page.locator("[role=tabpanel]:visible").count(), 7);
     await ctx.close();
   }
 
