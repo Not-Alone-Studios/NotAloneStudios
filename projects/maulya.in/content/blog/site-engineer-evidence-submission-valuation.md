@@ -12,7 +12,7 @@ secondary_keywords:
   - "site visit evidence for valuers"
   - "field evidence handover"
 category: "Site Visit, Evidence Handover & Office Report Preparation"
-status: "Ready to Publish"
+status: "Published"
 number: 10
 date: "2026-11-07"
 ---

@@ -12,7 +12,7 @@ secondary_keywords:
   - "valuation report tracking"
   - "assignment status for valuers"
 category: "Valuation Workflow"
-status: "Content Bank Ready"
+status: "Published"
 number: 3
 date: "2026-11-07"
 ---

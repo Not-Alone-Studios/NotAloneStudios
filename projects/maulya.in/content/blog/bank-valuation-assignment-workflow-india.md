@@ -13,7 +13,7 @@ secondary_keywords:
   - "valuation assignment tracking"
   - "site visit checklist for valuers"
 category: "Valuation Office Workflow"
-status: "Content Bank Ready"
+status: "Published"
 number: 2
 date: "2026-11-07"
 ---

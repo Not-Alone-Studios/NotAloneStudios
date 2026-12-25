@@ -12,7 +12,7 @@ secondary_keywords:
   - "valuation assignment management"
   - "valuation office operations"
 category: "Valuation Workflow"
-status: "Content Bank Ready"
+status: "Published"
 number: 5
 date: "2026-11-07"
 ---

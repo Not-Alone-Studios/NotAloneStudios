@@ -12,7 +12,7 @@ secondary_keywords:
   - "site visit tracking for valuers"
   - "valuation firm operations India"
 category: "Valuation Office Workflow"
-status: "Content Bank Ready"
+status: "Published"
 number: 1
 date: "2026-11-07"
 ---

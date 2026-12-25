@@ -12,7 +12,7 @@ secondary_keywords:
   - "borrower details for valuation"
   - "property valuation workflow India"
 category: "Valuation Workflow"
-status: "Content Bank Ready"
+status: "Published"
 number: 4
 date: "2026-11-07"
 ---

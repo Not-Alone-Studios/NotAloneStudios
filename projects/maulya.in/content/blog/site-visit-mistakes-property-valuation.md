@@ -12,7 +12,7 @@ secondary_keywords:
   - "valuation report delay"
   - "property valuation evidence mistakes"
 category: "Site Visit, Evidence Handover & Office Report Preparation"
-status: "Ready to Publish"
+status: "Published"
 number: 9
 date: "2026-11-07"
 ---
