@@ -51,7 +51,7 @@ const STAGES = [
   {
     name: "Approved",
     title: "Printed, signed and handed over",
-    text: "The people chosen at approval print the report, get it signed by the firm's owner and hand it over, marking each step on the file. The file shows what is left, such as signing the printed report. At hand-over the payment is recorded on the file.",
+    text: "The people chosen at approval print the report, get it signed and hand it over, marking each step on the file. The file shows what is left, such as signing the printed report. At hand-over the payment is recorded on the file.",
     who: ["Owner", "Associate valuer", "Office staff"],
     said: ["Approved", "Sign the printed report"],
     pics: [["desk-home-associate", "Home for an associate valuer: the files longest waiting first, with an Approved file that is printed and waiting to be signed."], ["desk-file-finances", "A file's Finance tab: the fee, what has been received in two payments, what is still owed, and a Record a payment button."]],
