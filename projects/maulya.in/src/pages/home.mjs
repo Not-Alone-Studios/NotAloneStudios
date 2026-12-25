@@ -38,7 +38,7 @@ export default ({ L, shot, latest, card, cfg }) => ({
           <div class="hero-side">
             <p class="lead">Maulya keeps a bank valuation file in one place, from the day it comes in to the day the report goes out. Everyone working on it sees who has it and what is next.</p>
             <div class="actions">
-              ${L.apply("btn btn-gold")}
+              ${L.apply("btn btn-gold")}${L.demo()}
               <a class="btn btn-line" href="#how-a-file-moves">See how a file moves</a>
             </div>
             <p class="hero-note">Already invited by your firm? <a href="${L.signIn}">Sign in</a>.</p>
@@ -215,7 +215,7 @@ export default ({ L, shot, latest, card, cfg }) => ({
           <li><b>Free to start</b><span>on your firm's real work. Tell us what helps and what doesn't.</span></li>
         </ol>
         <div class="actions">
-          ${L.apply("btn btn-gold")}
+          ${L.apply("btn btn-gold")}${L.demo()}
           <a class="btn btn-line" href="/early-access/">How early access works</a>
         </div>
       </div>

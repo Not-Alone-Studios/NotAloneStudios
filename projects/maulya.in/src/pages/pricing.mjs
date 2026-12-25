@@ -86,7 +86,7 @@ export default ({ L }) => ({
     <section class="closing on-body">
       <div class="wrap">
         <h2>${FOUNDING_FREE}</h2>
-        <div class="actions">${L.apply("btn btn-gold")}<a class="btn btn-line" href="${L.mail("Maulya plan")}">Write to us</a></div>
+        <div class="actions">${L.apply("btn btn-gold")}${L.demo()}<a class="btn btn-line" href="${L.mail("Maulya plan")}">Write to us</a></div>
       </div>
     </section>
 `,
