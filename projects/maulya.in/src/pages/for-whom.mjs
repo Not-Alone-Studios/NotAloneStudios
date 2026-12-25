@@ -27,7 +27,7 @@ const JOBS = [
   {
     id: "office", name: "Office staff",
     line: "Makes files, gives site visits, prepares the report and hands it over. Sees the files they make and the files given to them.",
-    does: ["Enters a new file once, as it comes in.", "Gives out the site visit.", "Fills the report form and makes the report; the prevailing rate and the adopted rate stay with the valuer.", "Prints, signs and hands over the report when the valuer chooses them, and records the payment at hand-over.", "Never approves or finalises: that stays with the valuer."],
+    does: ["Enters a new file once, as it comes in.", "Gives out the site visit.", "Fills the report form and makes the report; the prevailing rate and the adopted rate stay with the valuer.", "Prints the report, gets it signed and hands it over when the valuer chooses them, and records the payment at hand-over.", "Never approves or finalises: that stays with the valuer."],
     pic: ["desk-home-office-staff", "Home for office staff, with readouts for Approval, Visit to check, Visits today and Approved, and the files longest waiting first."],
   },
   {
@@ -39,7 +39,7 @@ const JOBS = [
   {
     id: "admin", name: "Admin",
     line: "Looks after the firm's settings. Sees no files and no money.",
-    does: ["Looks after the firm's settings.", "Brings people into the firm and gives them their job."],
+    does: ["Looks after the firm's settings.", "Keeps the firm's profile and letterhead, and its lists of banks, clients and checklists, up to date."],
     pic: null,
   },
 ];

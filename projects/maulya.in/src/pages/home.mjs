@@ -36,7 +36,7 @@ export default ({ L, shot, latest, card, cfg }) => ({
           <span class="kicker">For property valuers and their offices</span>
           <h1>Know where every valuation file stands.</h1>
           <div class="hero-side">
-            <p class="lead">Maulya keeps a bank valuation file in one place, from the day it comes in to the day the report goes out. Everyone in the office sees who has it and what is next.</p>
+            <p class="lead">Maulya keeps a bank valuation file in one place, from the day it comes in to the day the report goes out. Everyone working on it sees who has it and what is next.</p>
             <div class="actions">
               ${L.apply("btn btn-gold")}
               <a class="btn btn-line" href="#how-a-file-moves">See how a file moves</a>
@@ -124,7 +124,7 @@ export default ({ L, shot, latest, card, cfg }) => ({
           <div>
             <span class="kicker">On the phone</span>
             <h2>The site engineer's visit, step by step.</h2>
-            <p>The visit opens with when and where, who to meet, buttons for directions and to call, and a check of the site in steps, with the six steps listed before you start.</p>
+            <p>The visit opens with when and where, who to meet, buttons for directions and to call, and a check of the site in steps, with the steps listed before you start.</p>
             <ul>
               <li>Each photo is kept on the phone first, then goes to the office by itself.</li>
               <li>The office sees what came, while the engineer can still be reached.</li>
