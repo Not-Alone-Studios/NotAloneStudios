@@ -25,7 +25,7 @@ export default ({ L, shot }) => ({
         <div class="feature">
           <div>
             <h2>Home: what needs you, first.</h2>
-            <p>Each person's Home opens on "Needs your attention", with readouts for their own work and the files longest waiting first. Each row says where the file is, for how long, and the one thing to do: approve the report, give the file to someone, start the valuation.</p>
+            <p>For the valuers and the office staff, Home opens on "Needs your attention", with readouts for their own work and the files longest waiting first. Each row says where the file is, for how long, and the one thing to do: approve the report, give the file to someone, start the valuation.</p>
             <ul>
               <li>Approval, Visit to check, Visits today and Approved.</li>
               <li>Payments late, for those who see the money.</li>
@@ -79,7 +79,7 @@ export default ({ L, shot }) => ({
           <div>
             <span class="kicker">The phone</span>
             <h2>Built for the site, and for poor signal.</h2>
-            <p>Maulya runs in the phone's browser, for every job: Home, Files, Finance and the site visit. The site engineer's day starts with the visits waiting for a yes, each with Accept and Decline.</p>
+            <p>Maulya runs in the phone's browser, for everyone who works on files: Home, Files and the site visit, and Finance for the valuers who see the money. The site engineer's day starts with the visits waiting for a yes, each with Accept and Decline.</p>
             <ul>
               <li>Each photo is kept on the phone first, then goes to the office by itself.</li>
               <li>"As it was at 7:52 am. Pull down to get the newest." The phone says how fresh its page is.</li>

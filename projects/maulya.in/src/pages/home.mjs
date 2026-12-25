@@ -130,7 +130,7 @@ export default ({ L, shot, latest, card, cfg }) => ({
               <li>The office sees what came, while the engineer can still be reached.</li>
               <li>"Done at the site" when the visit is finished.</li>
             </ul>
-            <p class="small muted" style="margin-top:16px">Maulya works in the phone's browser, for every job.</p>
+            <p class="small muted" style="margin-top:16px">Maulya works in the phone's browser, for everyone who works on files.</p>
           </div>
           <div class="phones">
             <figure class="frame-phone">${shot("phone-visit", "A site visit on the phone: today at 9:30 am, the address and survey number, who to meet, buttons for Directions, Call to meet and Call office, a button to start the site visit, and the six steps ahead.", { phone: true })}</figure>

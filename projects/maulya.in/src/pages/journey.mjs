@@ -15,8 +15,10 @@
 // MLP/ARK-1847 (Thu 17 Dec 2026): the seven places carry the names the app shows today (Shrinivas's, SRK-98, 10 Nov): New, Site visit,
 // Visit to check, Reporting, Approval, Approved, Handed over (apps/web/src/pages/assignments/queue/copy.ts:27-37 at production's e14366872).
 // Every quoted "On the screen" line was found in the app's code at e14366872 (Lane LW checked each, 17 Dec).
-// MLP/ARK-2107 (Fri 25 Dec 2026): every sentence read again against Deploy 23's block, 80cc8d833. Changed: who may skip the check (SRK-46, SRK-309:
-// services/site_work_same_person.py, site_checker.py), the three questions at approval and who signs (SRK-291: pages/assignments/v3/report/reportCopy.ts:129-138).
+// MLP/ARK-2107 (Fri 25 Dec 2026): every sentence read again against Deploy 23's block, 80cc8d833. Changed: who checks a visit (never a site
+// engineer: services/site_checker.py, SRK-85a, SRK-309), the three questions at approval (SRK-291: pages/assignments/v3/report/reportCopy.ts:133-138).
+// Two things not to write here: that no visit skips the check (a report made in Maulya may be approved while the visit still waits to be checked:
+// services/maulya_report_ready.py APPROVABLE_STEPS), and that only the owner signs (a valuer the owner lets sign may too: domain/valuer_signer.py, SRK-360).
 // Nothing here is a feature the app doesn't have. The app never says "seal", so neither does this.
 // The moving card is decoration (aria-hidden): the list carries every word, with or without the script or motion.
 
@@ -40,7 +42,7 @@ export const JOURNEY = [
   {
     place: "Visit to check",
     title: "The visit is checked",
-    text: "The visit goes to the person the engineer chose: the owner or an assistant valuer. They see what came in from the site, then accept the visit, or send it back to the site engineer to be corrected. A site engineer's visit never skips the check.",
+    text: "The visit goes to the person the engineer chose: the owner or an assistant valuer. They see what came in from the site, then accept the visit, or send it back to the site engineer to be corrected. A site engineer never checks their own visit.",
     said: ["Check the site visit", "Accept the visit"],
     who: ["Owner", "Assistant valuer"],
     card: ["Site work sent in", "Check the site visit"],
@@ -56,7 +58,7 @@ export const JOURNEY = [
   {
     place: "Approval",
     title: "Approve the report, in one press",
-    text: "The valuer reads the report: the preview, the Word file or the PDF. One press approves it, and asks who prints it, who signs it and who hands it over. Only the firm's owner signs. Or the valuer sends it back with a note. Nobody approves their own report.",
+    text: "The valuer reads the report: the preview, the Word file or the PDF. One press approves it, and asks who prints it, who signs it and who hands it over. Or the valuer sends it back with a note. Nobody approves their own report.",
     said: ["Approve the report", "Who prints it?", "Who signs it?", "Who hands it over and collects the fee?"],
     who: ["Owner", "Associate valuer", "Assistant valuer"],
     card: ["Sent to the valuer to approve", "Approve the report"],
@@ -65,7 +67,7 @@ export const JOURNEY = [
   {
     place: "Approved",
     title: "Print, sign and hand over",
-    text: "The people chosen at approval print the report, get it signed by the firm's owner and hand it over, marking each step on the file. At hand-over the file shows the bill, what has been received and what is still owed, and the payment is recorded there: who paid, how, and how much.",
+    text: "The people chosen at approval print the report, get it signed and hand it over, marking each step on the file. At hand-over the file shows the bill, what has been received and what is still owed, and the payment is recorded there: who paid, how, and how much.",
     said: ["Mark it printed", "Mark it signed", "Mark it handed over", "Record a payment"],
     who: ["Office staff", "Owner", "Assistant valuer"],
     card: ["The report is approved.", "Mark it printed"],
