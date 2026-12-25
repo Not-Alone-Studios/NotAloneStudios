@@ -166,7 +166,7 @@ As soon as practical, ideally the same day while details are fresh. Evidence ass
 
 ## Where Maulya Fits
 
-Maulya is being built so a site engineer can attach photos, document images, notes, and pending items to the correct assignment — instead of scattering them across WhatsApp chats. The aim is a handover the valuer and office staff can use directly, with gaps flagged rather than discovered later.
+With Maulya, a site engineer attaches photos, document images, and notes to the correct assignment — instead of scattering them across WhatsApp chats. The aim is a handover the valuer and office staff can use directly, with gaps flagged rather than discovered later.
 
 <!-- ============================================================= -->
 <!-- INTERNAL — DO NOT PUBLISH ANYTHING BELOW THIS LINE TO CMS      -->

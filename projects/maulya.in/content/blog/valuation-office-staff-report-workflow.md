@@ -167,7 +167,7 @@ Because the same property, borrower, or branch often comes up again. A final rep
 
 ## Where Maulya Fits
 
-Maulya is being built to bring assignment details, site evidence, pending items, valuation inputs, and approval status into one workflow — so report preparation depends less on scattered messages and repeated calls, and the preparer can work from what's actually ready rather than chasing it.
+Maulya brings assignment details, site evidence, pending items, valuation inputs, and approval status into one workflow — so report preparation depends less on scattered messages and repeated calls, and the preparer can work from what's actually ready rather than chasing it.
 
 <!-- ============================================================= -->
 <!-- INTERNAL — DO NOT PUBLISH ANYTHING BELOW THIS LINE TO CMS      -->

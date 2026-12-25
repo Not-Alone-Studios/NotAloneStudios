@@ -109,9 +109,9 @@ If you answered all four quickly, your current setup is working — keep it. If 
 
 ## Where Maulya fits
 
-Maulya is being designed as a workflow platform for Indian valuation offices to follow an assignment from intake to site visit to report to final review, with a clear view of what is pending and who is responsible at each step.
+Maulya is a workflow platform for Indian valuation offices. It follows an assignment from intake to site visit to report to final review, with a clear view of what is pending and who is responsible at each step.
 
-Maulya is still under development, so this isn't a pitch for a finished product. It's simply the reason the product exists.
+This isn't a pitch. It's simply the reason the product exists.
 
 ## The point isn't more tools
 

@@ -125,6 +125,8 @@ function buildSite(dir, { preview }) {
 
   // the old addresses
   let htaccess = "# maulya.in (MLP/ARK-668): old addresses, and the 404 page\nErrorDocument 404 /404.html\n";
+  // MLP/ARK-2107 (WL-114): www.maulya.in opened as a second copy of the site (200, not redirected), and search showed the old March site there.
+  htaccess += "# www.maulya.in leads to maulya.in (MLP/ARK-2107)\nRewriteEngine On\nRewriteCond %{HTTP_HOST} ^www\\.maulya\\.in$ [NC]\nRewriteRule ^ https://maulya.in%{REQUEST_URI} [R=301,L]\n";
   for (const [from, to] of Object.entries(MOVED)) {
     htaccess += `Redirect 301 ${from} ${cfg.site.origin}${to}\n`;
     write(outFile(dir, from), `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${cfg.site.origin}${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p>This page has moved to <a href="${to}">${cfg.site.origin}${to}</a>.</p></body></html>\n`);

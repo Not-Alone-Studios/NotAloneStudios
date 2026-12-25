@@ -120,7 +120,7 @@ This is also where the cost of running purely on memory and chat shows up. When 
 
 ## Where Maulya fits
 
-Maulya is being built to make exactly this kind of status visibility easier for Indian valuation offices — one current stage, one owner, one next action per assignment, instead of a single vague "pending." But the discipline does not have to wait for software. It can start this week with a shared tracker and one rule: every file shows where it is, whose move it is, and what happens next.
+Maulya makes exactly this kind of status visibility easier for Indian valuation offices — one current stage, one owner, one next action per assignment, instead of a single vague "pending." But the discipline does not have to wait for software. It can start this week with a shared tracker and one rule: every file shows where it is, whose move it is, and what happens next.
 
 ## A practical pending-tracking checklist
 

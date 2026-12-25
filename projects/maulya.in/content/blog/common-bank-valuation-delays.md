@@ -74,7 +74,7 @@ The strain shows up when assignments arrive faster than anyone can hold them. A 
 
 ## Where Maulya fits
 
-Maulya is being built to help valuation offices see where a file is stuck and who needs to act next — so a delay can be diagnosed and routed before it surfaces as a branch call. The aim is not to push files faster blindly, and certainly not to make valuation judgments. It is to make the actual blockage visible — borrower, branch, site, evidence, inputs, draft, review, or storage — so the right person can act on the right file at the right time. That habit can begin before any software, with nothing more than a simple symptom, cause, owner, and record table.
+Maulya helps valuation offices see where a file is stuck and who needs to act next — so a delay can be diagnosed and routed before it surfaces as a branch call. The aim is not to push files faster blindly, and certainly not to make valuation judgments. It is to make the actual blockage visible — the step the file is in, how long it has been there, who has it, and what is still empty — so the right person can act on the right file at the right time. That habit can begin before any software, with nothing more than a simple symptom, cause, owner, and record table.
 
 ## FAQs
 
