@@ -38,7 +38,7 @@ export default ({ L, shot }) => ({
         <div class="feature flip">
           <div>
             <h2>The Queue: every file, by where it is.</h2>
-            <p>Tabs across the top count the files in each place: Given to you, Approval, Visit to check, Reporting, Site visit, New, Approved and Handed over. Each row has the file's reference, the borrower, the bank branch and the kind of property, how long it has been there, its next step and its fee.</p>
+            <p>Tabs across the top count the files in each place: Given to you, Approval, Visit to check, Reporting, Site visit, New, Approved and Handed over. Each row has the file's reference, the borrower, the bank branch and the kind of property, how long it has been there, its next step and, for those who see the money, its fee.</p>
           </div>
           <figure class="frame-desk">${shot("desk-queue-owner", "The Queue: 33 open files, with tabs and counts for each place a file can be, and the files that are yours to work on, grouped by what to do next.")}</figure>
         </div>
@@ -118,7 +118,7 @@ export default ({ L, shot }) => ({
         <div class="boundary">
           <div><h3>A report is counted once</h3><p>"A report is counted the first time it is made. Making it again in a new version costs nothing."</p></div>
           <div><h3>Borrower and bank stay fixed</h3><p>After the first report, the borrower's name and the bank can't be changed on that file, so a version can't drift.</p></div>
-          <div><h3>Finance, for those allowed</h3><p>Invoices, payments and what is late, on the file and in Finance. A person without the Finance switch sees no fee, no invoice and no money anywhere.</p></div>
+          <div><h3>Finance, for those allowed</h3><p>Invoices, payments and what is late, on the file and in Finance. A person without the Finance switch sees only the fee and payments of a file they are working on: no Finance pages and no firm totals.</p></div>
           <div><h3>The office's own records</h3><p>Who did what and when, kept in each file's activity and the firm's audit history.</p></div>
         </div>
       </div>
