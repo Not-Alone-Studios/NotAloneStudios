@@ -7,8 +7,12 @@ They use Playwright from the app repo's checkout, `~/V3/node_modules/playwright`
   2. Run `node build/tools/shoot-app.cjs src/assets/media/app build/tools/app-shots.json` (from `projects/maulya.in`, with `cd` into `~/V3-lanes/site-shots/apps/web` first if Node can't find Playwright).
   3. Stop the server.
 
+  **First make the sample data obviously made up** (MLP/ARK-2107): the app's review data still holds a real locality and PIN, a real road, bank names and our own office's file letters. Work in a copy of `apps/web/src`, never in the app's repository: `madeup.py`, `tidy.py` and `parse.mjs` are in `~/Downloads/Maulya/5_PLANS_AND_REFERENCE/SITE_A12_2026-12-25/how_to_retake/`, with a README.
+
   The script:
-  - closes the "report is ready to check" prompt;
+  - closes the arrival prompt ("Later", "Later for all");
+  - can crop (`clip`), set the browser's clock (`now`) and put a heading at the top (`scrollTo`, `at`): the pictures of stages 3 to 7 on the Product page are crops, kept at 16:10;
+  - hides the rail's Studio link, which only Maulya's own team has;
   - replaces any phone number with "+91 90000 00000";
   - writes each page's text beside the pictures (`*.txt`: move them out). Read them for real-looking names before using a picture.
 
