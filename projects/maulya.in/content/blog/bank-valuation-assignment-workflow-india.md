@@ -160,9 +160,9 @@ A single shared sheet can hold it together if it has fixed columns for what matt
 
 ## Where Maulya fits
 
-Maulya is being built around this kind of practical workflow — helping Indian valuation offices follow an assignment from intake to site visit, evidence, valuation inputs, report preparation, and approval, with a clear view of where each one stands.
+Maulya is built around this kind of practical workflow — helping Indian valuation offices follow an assignment from intake to site visit, evidence, valuation inputs, report preparation, and approval, with a clear view of where each one stands.
 
-It is meant to support the workflow around the valuation, not to replace the valuer's professional judgment, which stays where it belongs. Maulya is still under development, so this is simply the direction it is being built in.
+It is meant to support the workflow around the valuation, not to replace the valuer's professional judgment, which stays where it belongs.
 
 ## The point of a clean workflow
 

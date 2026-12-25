@@ -189,7 +189,7 @@ Yes, as plain observations of what was visible. They should not draw conclusions
 
 ## Where Maulya Fits
 
-Maulya is being built to make site visit gaps visible earlier — by tying photos, notes, pending items, and handover details to the right assignment. The idea is that the office sees what's missing while the field person is still reachable, instead of discovering it two days later during drafting.
+Maulya makes site visit gaps visible earlier — by tying photos, notes, pending items, and handover details to the right assignment. The site engineer sees what is still needed before pressing "Done at the site", and the office sees what is still empty when the visit comes in, instead of discovering it two days later during drafting.
 
 <!-- ============================================================= -->
 <!-- INTERNAL — DO NOT PUBLISH ANYTHING BELOW THIS LINE TO CMS      -->

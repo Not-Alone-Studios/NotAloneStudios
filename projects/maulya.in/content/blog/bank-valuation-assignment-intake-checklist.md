@@ -111,7 +111,7 @@ A reference number is the smallest piece of intake and one of the most useful. I
 
 ## Where Maulya fits
 
-Maulya's intake flow is being designed around structured assignment capture — a defined place for the reference, the contact details, the location, the documents, and the timeline — so that the important details do not stay buried in chats or memory. But the principle works with or without software: capture intake once, capture it in a fixed place, and capture what is still missing.
+Maulya's New file form is built around structured assignment capture — a defined place for the contact details, the location, the documents the bank will need, and the due date, with a file number for every file — so that the important details do not stay buried in chats or memory. But the principle works with or without software: capture intake once, capture it in a fixed place, and capture what is still missing.
 
 ## A practical intake checklist
 
