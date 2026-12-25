@@ -11,7 +11,7 @@ They use Playwright from the app repo's checkout, `~/V3/node_modules/playwright`
 
   The script:
   - closes the arrival prompt ("Later", "Later for all");
-  - can crop (`clip`), set the browser's clock (`now`) and put a heading at the top (`scrollTo`, `at`): the pictures of stages 3 to 7 on the Product page are crops, kept at 16:10;
+  - can crop (`clip`; with `fullPage`, out of the whole page), set the browser's clock (`now`) and put a heading at the top (`scrollTo`, `at`): the pictures of stages 3 to 7 on the Product page are crops, kept at 16:10;
   - hides the rail's Studio link, which only Maulya's own team has;
   - replaces any phone number with "+91 90000 00000";
   - writes each page's text beside the pictures (`*.txt`: move them out). Read them for real-looking names before using a picture.

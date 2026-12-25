@@ -21,6 +21,7 @@ It writes `public_clean/`, `public_hostinger/`, `Maulya_hostinger_ready/` and `M
 - Only from the app's review mode: invented names, branches and places. The sample data itself is made up again in a scratch copy first (MLP/ARK-2107: `build/tools/README.md`).
 - The Product page's stages 3 to 7 each have one picture of their own, cropped so it can be read (Shrinivas's Stage 2 brief of 19 Dec). The stage's words and its picture change together (`src/pages/parts.mjs`).
 - Phone numbers were replaced with "+91 90000 00000" before each picture was taken.
+- The picture a shared link shows (`src/assets/media/app/og-maulya.png`, 1200 x 630): the logo, the words and the green are Shrinivas's (MLP/SRK-109) and stay as they are; only the app's screen inside the frame (x 601 to 1199, y 97 to 571) is taken again, with the owner's Home (MLP/ARK-2107). It names the seven steps, so it changes whenever their names do.
 - Screens showing real-looking borrower names (My Office, Reports, the phone's notifications) were left out.
 - To retake them: `build/tools/README.md`, `shoot-app.cjs`.
 

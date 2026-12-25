@@ -53,7 +53,7 @@ export default ({ L, shot }) => ({
               <li>The site visit: who to meet, the photos that have come.</li>
             </ul>
           </div>
-          <figure class="frame-desk">${shot("desk-file-overview", "A file's overview: the seven-step scale from New to Handed over, the documents with 2 that have come and 2 still to come, the site visit, and where the file is now.")}</figure>
+          <figure class="frame-desk">${shot("desk-file-overview", "A file's overview: the seven-step scale from New to Handed over, the documents with 3 that have come and 2 still to come, the site visit, and where the file is now.")}</figure>
         </div>
 
         <div class="feature flip">
@@ -87,9 +87,9 @@ export default ({ L, shot }) => ({
             </ul>
           </div>
           <div class="phones">
-            <figure class="frame-phone">${shot("phone-home-site-engineer", "The site engineer's Home on a phone: two visits waiting for a yes, each with the time, the place, Accept, Decline and Open the file.", { phone: true })}</figure>
+            <figure class="frame-phone">${shot("phone-home-site-engineer", "The site engineer's Home on a phone: two visits waiting for a yes, one for today and one with no day yet, each with the place, who to meet, Accept, Decline and Open the file.", { phone: true })}</figure>
             <figure class="frame-phone">${shot("phone-files-owner", "Files on a phone: 5 files given to you, with choices for still open or closed, in groups or one list, and the first group, Reports to make, with each file's bank branch, next step and how long it has been in this step.", { phone: true })}</figure>
-            <figure class="frame-phone">${shot("phone-file-owner", "A file on a phone: Anand Sample, where the work stands, Reporting, with the next step and who has the file, then the overview with the file number, the bank and branch, the kind of property and the address.", { phone: true })}</figure>
+            <figure class="frame-phone">${shot("phone-file-owner", "A file on a phone: Anand Sample, where the work stands, Reporting, with the next step and who has the file, then the overview: the total fee, what was received and what is still owed, the file number, the bank and branch and the kind of property.", { phone: true })}</figure>
           </div>
         </div>
 
