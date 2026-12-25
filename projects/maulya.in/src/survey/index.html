@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
-  <title>Maulya · Workflow Fit Survey</title>
-  <meta name="description" content="Help us shape Maulya for valuation operations through the main workflow survey." />
-  <meta property="og:title" content="Maulya · Workflow Fit Survey" />
-  <meta property="og:description" content="The main workflow survey for shaping Maulya around real valuation operations." />
+  <!-- MLP/ARK-1941 (Sat 19 Dec 2026, the launch patch part 5): the developer words in plain words (the brief's four examples word for word;
+       the other phrases LW's, listed in LW_ACTIONS.md for the founders' word). The questions, their choices, their codes and SURVEY_VERSION are unchanged. -->
+  <title>Maulya survey for valuers</title>
+  <meta name="description" content="Tell us how your office works today, so we build what helps." />
+  <meta property="og:title" content="Maulya survey for valuers" />
+  <meta property="og:description" content="Tell us how your office works today, so we build what helps." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://maulya.in/survey/" />
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
@@ -468,11 +470,11 @@
        DATA
        ============================================================ */
     const SECTIONS = [
-      { id:'a', label:'Respondent Profile',     icon:'◎' },
-      { id:'b', label:'Workflow & Timelines',   icon:'◷' },
-      { id:'c', label:'Pain Points',            icon:'◈' },
+      { id:'a', label:'About your practice',    icon:'◎' },
+      { id:'b', label:'Site visits and report times', icon:'◷' },
+      { id:'c', label:'What slows you down',    icon:'◈' },
       { id:'d', label:'Methods & Trust',        icon:'⚖' },
-      { id:'e', label:'Operations & Tracking',  icon:'◉' },
+      { id:'e', label:'Keeping track of files', icon:'◉' },
       { id:'f', label:'Interest in Maulya',     icon:'◆' }
     ];
 
@@ -687,21 +689,21 @@
       const a  = st.answers;
       const tags = [];
       const a2 = a.a2 || '';
-      if (a2.includes('More than 20') || a2.includes('11–20')) tags.push('High throughput');
-      else if (a2.includes('6–10')) tags.push('Growing volume');
-      else tags.push('Focused practice');
+      if (a2.includes('More than 20') || a2.includes('11–20')) tags.push('Many files a week');
+      else if (a2.includes('6–10')) tags.push('A growing number of files');
+      else tags.push('A focused practice');
 
       const e1 = a.e1 || '';
-      if (e1.includes('Memory') || e1.includes('WhatsApp')) tags.push('Tracking gaps');
-      else if (e1.includes('Notebook')) tags.push('Manual ops');
-      else if (e1.includes('Excel')) tags.push('Spreadsheet-managed');
-      else if (e1.includes('Dedicated')) tags.push('Ops-ready');
+      if (e1.includes('Memory') || e1.includes('WhatsApp')) tags.push('Files tracked from memory or messages');
+      else if (e1.includes('Notebook')) tags.push('Files tracked on paper');
+      else if (e1.includes('Excel')) tags.push('Files tracked in Excel');
+      else if (e1.includes('Dedicated')) tags.push('Files tracked in software');
 
       const c1 = a.c1 || '';
-      if (c1.includes('Manual calc')) tags.push('Evidence risk');
-      else if (c1.includes('Managing multiple')) tags.push('Ops overload');
-      else if (c1.includes('market rates')) tags.push('Data sourcing gaps');
-      else if (c1.includes('Time taken')) tags.push('Throughput friction');
+      if (c1.includes('Manual calc')) tags.push('Figures checked by hand');
+      else if (c1.includes('Managing multiple')) tags.push('Many files at once');
+      else if (c1.includes('market rates')) tags.push('Finding market rates');
+      else if (c1.includes('Time taken')) tags.push('Reports take time');
 
       return tags.slice(0, 3).join(' · ');
     }
@@ -908,14 +910,14 @@
       return `
         <div class="sv-intro" role="region" aria-label="Survey introduction">
           <img src="/assets/brand/maulya-lockup-no-tagline.svg" alt="Maulya" width="143" height="36" class="sv-intro__logo" loading="eager" />
-          <h1 class="sv-intro__title">Help us shape Maulya for valuation workflow.</h1>
-          <p class="sv-intro__sub">This workflow survey helps us tune assignments, evidence flow, approvals, reporting, and billing visibility for Indian valuation teams.</p>
+          <h1 class="sv-intro__title">Maulya survey for valuers</h1>
+          <p class="sv-intro__sub">Tell us how your office works today, so we build what helps.</p>
           <div class="sv-intro__pills">
             <span class="sv-pill"><span class="sv-pill__dot"></span>Main survey</span>
             <span class="sv-pill"><span class="sv-pill__dot"></span>Mostly taps</span>
-            <span class="sv-pill"><span class="sv-pill__dot"></span>Shapes roadmap</span>
+            <span class="sv-pill"><span class="sv-pill__dot"></span>Shapes what we build</span>
             <span class="sv-pill"><span class="sv-pill__dot"></span>No client data</span>
-            <span class="sv-pill"><span class="sv-pill__dot"></span>Progress saves locally</span>
+            <span class="sv-pill"><span class="sv-pill__dot"></span>Your answers are saved on this phone as you go</span>
           </div>
           <button class="sv-btn sv-btn--primary" id="sv-start">Start survey →</button>
           ${hasProgress ? `<button class="sv-btn sv-btn--ghost" id="sv-resume-btn" style="margin-top:6px">Resume where I left off</button>` : ''}
@@ -1002,8 +1004,8 @@
         <div class="sv-done" role="region" aria-label="Survey complete">
           <span class="sv-done__icon" aria-hidden="true">✓</span>
           <h2 class="sv-done__title">${toServer() ? 'Sending your answers…' : 'Thanks — responses received.'}</h2>
-          <p class="sv-done__sub">Your answers help us tune workflow fit, approvals, reporting posture, and rollout priorities.</p>
-          ${profile ? `<div class="sv-done__profile" aria-label="Your workflow profile">${profile}</div>` : ''}
+          <p class="sv-done__sub">Thank you. Your answers will shape what we build next.</p>
+          ${profile ? `<div class="sv-done__profile" aria-label="Your office in short">${profile}</div>` : ''}
           <div id="sv-submit-status" class="sv-submit-status sv-submit-status--pending" role="status" aria-live="polite">
             <span class="sv-submit-spinner" aria-hidden="true"></span>Submitting…
           </div>

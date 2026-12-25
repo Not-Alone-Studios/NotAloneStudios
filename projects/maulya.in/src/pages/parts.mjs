@@ -66,6 +66,9 @@ const STAGES = [
   },
 ];
 
+// MLP/ARK-1941 (Sat 19 Dec 2026, the launch patch part 3): the scale is also a slideshow (src/assets/site.js): Previous, Next and Pause
+// (the brief's own names), shown only when the script runs (hidden in the markup, so without it the page is as before). The line read to
+// screen readers says "4 of 7, Reporting", the same words as each panel's first line.
 export function fileScale(shot) {
   const tabs = STAGES.map((s, i) => `<li role="presentation"><button class="scale-btn" role="tab" id="st-${i}" aria-controls="sp-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><span class="scale-dot" aria-hidden="true"></span><span class="scale-name">${s.name}</span></button></li>`).join("");
   const panels = STAGES.map((s, i) => `
@@ -86,6 +89,12 @@ export function fileScale(shot) {
             ${tabs}
           </ol>
           <div class="scale-panels">${panels}
+          </div>
+          <div class="scale-ctrl" data-scale-ctrl hidden>
+            <button class="btn btn-line" type="button" data-scale-prev>Previous</button>
+            <button class="btn btn-line" type="button" data-scale-next>Next</button>
+            <button class="btn btn-quiet" type="button" data-scale-pause hidden>Pause</button>
+            <p class="sr-only" data-scale-say aria-live="polite"></p>
           </div>
         </div>`;
 }
