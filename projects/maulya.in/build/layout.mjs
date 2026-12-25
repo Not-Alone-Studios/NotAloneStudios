@@ -22,6 +22,13 @@ export function links(cfg, src = "") {
       const words = ea.phase === "waitlist" ? label.replace("Apply for early access", "Join the waiting list") : label;
       return `<a class="${cls}" href="${esc(form)}">${words}</a>`;
     },
+    // MLP/ARK-2107 (WV-129): "Book a demo" opens the founder's own Google booking page. While demo.bookingUrl is empty nothing is drawn.
+    demo: (cls = "btn btn-line", label = "Book a demo") => {
+      const url = String((cfg.demo || {}).bookingUrl || "").trim();
+      if (!url) return "";
+      if (!/^https:\/\/(calendar\.app\.google|calendar\.google\.com)\/\S+$/.test(url)) throw new Error(`site.config.mjs demo.bookingUrl is not a Google booking page: ${url}`);
+      return `<a class="${cls}" href="${esc(url)}">${label}</a>`;
+    },
     // MLP/SRK-99 addendum 1: the one shared visit-id and counting script (src/assets/visit.js). `event` is the page's own event
     // (ea_view, apply_view, site_survey_view) or empty for none. The settings are read by the script from these attributes.
     visit: (event = "") => `<script src="/assets/visit.js?v=${cfg.__buildId}" id="ea-visit" defer data-api-base="${esc(String(cfg.earlyAccess.apiBase || "").replace(/[/]$/, ""))}" data-send-to="${esc(cfg.earlyAccess.sendTo === "server" ? "server" : "sheet")}"${event ? ` data-event="${esc(event)}"` : ""}></script>`,
