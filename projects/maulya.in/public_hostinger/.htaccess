@@ -1,5 +1,9 @@
 # maulya.in (MLP/ARK-668): old addresses, and the 404 page
 ErrorDocument 404 /404.html
+# www.maulya.in leads to maulya.in (MLP/ARK-2107)
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.maulya\.in$ [NC]
+RewriteRule ^ https://maulya.in%{REQUEST_URI} [R=301,L]
 Redirect 301 /solutions/ https://maulya.in/for-whom/
 Redirect 301 /associates/ https://maulya.in/for-whom/
 Redirect 301 /pilot/ https://maulya.in/early-access/

@@ -62,7 +62,84 @@
       });
     });
     pick(0, false);
+    slideshow(scale, tabs, pick);
   });
+
+  // MLP/ARK-1941 (Sat 19 Dec 2026, the launch patch part 3): the scale moves on by itself, one place every 7 seconds, from New to Handed
+  // over, once (it stops at Handed over). It waits until it is on the screen, and pauses while it is off it, while the mouse is over it,
+  // while a finger is on it, and while anything inside it has focus. A click or a swipe inside it, or an arrow key on its names, stops it
+  // for good; so does Pause, shown only while it plays. With "reduce motion" on it never moves by itself; Previous, Next, swipe and the
+  // names always work. While it plays the spoken line is quiet; once stopped, each move says "4 of 7, Reporting".
+  function slideshow(scale, tabs, pick) {
+    var ctrl = $("[data-scale-ctrl]", scale), say = $("[data-scale-say]", scale);
+    var prev = $("[data-scale-prev]", scale), next = $("[data-scale-next]", scale), pause = $("[data-scale-pause]", scale);
+    if (!ctrl || !prev || !next) return;
+    var n = tabs.length, STEP = 7000, timer = null, done = false, seen = false, inView = false, held = {};
+    var still = !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function at() { for (var k = 0; k < n; k++) if (tabs[k].getAttribute("aria-selected") === "true") return k; return 0; }
+    function name(k) { var s = $(".scale-name", tabs[k]); return (k + 1) + " of " + n + ", " + (s ? s.textContent : ""); }
+    function go(k, speak) { pick((k + n) % n, false); if (say && speak) say.textContent = name((k + n) % n); }
+    function playing() { return !done && !still; }
+    function wait() { clearTimeout(timer); timer = null; }
+    function tick() {
+      var free = playing() && seen && inView && !document.hidden;
+      for (var h in held) if (held[h]) free = false;
+      if (!free) { wait(); return; }
+      if (timer) return;
+      timer = setTimeout(function () {
+        timer = null;
+        var k = at() + 1;
+        go(k, false);
+        if (k >= n - 1) stop(); else tick();
+      }, STEP);
+    }
+    function stop() {
+      if (done) return;
+      done = true; wait();
+      if (pause) pause.hidden = true;
+      if (say) say.setAttribute("aria-live", "polite");
+    }
+    function hold(why, on) { held[why] = on; if (on) wait(); else tick(); }
+    ctrl.hidden = false;
+    if (playing() && pause) { pause.hidden = false; if (say) say.setAttribute("aria-live", "off"); }
+    else stop();
+    prev.addEventListener("click", function () { stop(); go(at() - 1, true); });
+    next.addEventListener("click", function () { stop(); go(at() + 1, true); });
+    if (pause) pause.addEventListener("click", function () { stop(); next.focus(); });
+    scale.addEventListener("click", stop);
+    tabs.forEach(function (t) { t.addEventListener("keydown", function (e) { if (/^(Arrow|Home$|End$)/.test(e.key)) stop(); }); });
+    scale.addEventListener("mouseenter", function () { hold("mouse", true); });
+    scale.addEventListener("mouseleave", function () { hold("mouse", false); });
+    scale.addEventListener("focusin", function () { hold("focus", true); });
+    scale.addEventListener("focusout", function (e) { if (!e.relatedTarget || !scale.contains(e.relatedTarget)) hold("focus", false); });
+    var x0 = null, y0 = null, panels = $(".scale-panels", scale);
+    scale.addEventListener("touchstart", function (e) {
+      hold("touch", true);
+      var t = e.touches[0];
+      if (panels && panels.contains(e.target)) { x0 = t.clientX; y0 = t.clientY; } else x0 = null;
+    }, { passive: true });
+    scale.addEventListener("touchend", function (e) {
+      var t = e.changedTouches[0];
+      if (x0 !== null && t) {
+        var dx = t.clientX - x0, dy = t.clientY - y0;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { stop(); go(at() + (dx < 0 ? 1 : -1), true); }
+      }
+      x0 = null;
+      hold("touch", false);
+    }, { passive: true });
+    scale.addEventListener("touchcancel", function () { x0 = null; hold("touch", false); }, { passive: true });
+    document.addEventListener("visibilitychange", function () { tick(); });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var onMq = function () { if (mq.matches) { still = true; stop(); } };
+      if (mq.addEventListener) mq.addEventListener("change", onMq); else if (mq.addListener) mq.addListener(onMq);
+    }
+    if (!playing()) return;
+    if (!("IntersectionObserver" in window)) { seen = inView = true; tick(); return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { inView = e.isIntersecting && e.intersectionRatio >= 0.25; if (inView) seen = true; tick(); });
+    }, { threshold: [0, 0.25, 0.5] }).observe(scale);
+  }
 
   // MLP/ARK-693: how a file moves. The step being read (the one crossing the middle of the screen) moves the file card:
   // its place, its last line and its next step, and the line fills to that step's dot. Each step comes in once when it

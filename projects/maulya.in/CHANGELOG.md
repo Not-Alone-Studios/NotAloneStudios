@@ -1,5 +1,14 @@
 # Changelog - maulya.in
 
+## [2026-12-25] - True sentences, the eight posts, stage pictures and "Book a demo" (MLP/ARK-2107, wave A package A12, Lane LW; not uploaded)
+- Branch `maulya-site/2026-12-25-a12`, from `1bf2094` (the Blog link off), with the form tracker (`fbb08f8`, `f6cc08e`, `d027a5d`, `17109fb`; `git cherry-pick -x`) and the slideshow and the survey page's plain words of `e626f26`. This zip replaces the tracker's own zip of 19 Dec.
+- **Sixteen sentences** on Home, Product and Who it's for that the app no longer matches, read against Deploy 23's block `80cc8d833` and compared with production `bad7de5c5`. The new words are provisional, for the founders. "Nobody approves their own report" is unchanged (question 48).
+- **The eight posts** say what Maulya does today; "still under development" is out of them. They stay unpublished (question 7).
+- `www.maulya.in` leads to `maulya.in` (one rule in the built `.htaccess`).
+- **Pictures:** retaken with made-up names, towns and banks; stages 3 to 7 of "How a file moves" each have one of their own, and their words name today's steps. The picture shown when a link is shared (`og-maulya.png`) has today's app in its frame; its logo, words and green are untouched.
+- **"Book a demo"** beside "Apply for early access" on Home (top and bottom) and Pricing: drawn only when `site.config.mjs` `demo.bookingUrl` holds a Google booking page. Empty today (question 63).
+- No price or limit changed. Nothing in sign-up, onboarding or the application form changed by this package.
+
 ## [2026-12-22] - The Blog link off while no article is published (MLP/ARK-2040, Lane LW; for the founders' yes, not uploaded)
 - Branch `maulya-site/2026-12-22-blog-link`, from the live build `4aa9185`. The Blog page is empty because none of the 32 posts has `status: "Published"`. While that is so, the header, the footer ("Blog" and "Blog feed"), the feed's head link, the 404 page and About's "the blog" carry no link; About keeps its words. `/blog/` still opens, is `noindex` and is left out of the sitemap. At the first build with a published post everything is back, with no code change.
 - Left as it was: the Survey's "Read the blog" button (Shrinivas's line in `build/build.mjs`).
