@@ -22,7 +22,7 @@ export function links(cfg, src = "") {
       const words = ea.phase === "waitlist" ? label.replace("Apply for early access", "Join the waiting list") : label;
       return `<a class="${cls}" href="${esc(form)}">${words}</a>`;
     },
-    // MLP/ARK-2107 (WV-129): "Book a demo" opens the founder's own Google booking page. While demo.bookingUrl is empty nothing is drawn.
+    // MLP/ARK-2107 (WL-113): "Book a demo" opens the founder's own Google booking page. While demo.bookingUrl is empty nothing is drawn.
     demo: (cls = "btn btn-line", label = "Book a demo") => {
       const url = String((cfg.demo || {}).bookingUrl || "").trim();
       if (!url) return "";

@@ -43,7 +43,7 @@ export default {
   },
 
   demo: {
-    // MLP/ARK-2107 (WV-129): "Book a demo", beside "Apply for early access" on Home (top and bottom) and Pricing.
+    // MLP/ARK-2107 (WL-113): "Book a demo", beside "Apply for early access" on Home (top and bottom) and Pricing.
     //   bookingUrl:     the founder's Google booking page (30-minute places), https://calendar.app.google/... or https://calendar.google.com/...
     //                   Empty (today): no button is drawn anywhere. It waits for Shrinivas's answer to question 63 (whose page). Not to be
     //                   filled with the app's own booking page (early_access/words.py): that one is for 15-minute welcome calls of chosen firms.
