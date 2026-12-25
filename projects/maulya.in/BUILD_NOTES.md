@@ -13,15 +13,19 @@ It writes `public_clean/`, `public_hostinger/`, `Maulya_hostinger_ready/` and `M
 - Product lines trace to the app's review-mode screens (`~/V3` `main` 9a94cade8) or to Shrinivas's posts.
 - Prices (from 17 Dec 2026, MLP/ARK-1847): Tier 1 ₹3,999, Tier 2 ₹5,999, Tier 3 ₹7,999 a month plus GST; the founding price is 30% less (the shared lines are in `src/pages/words.mjs`, each with its source: ARK's brief of 17 Dec and the Terms v2 §4.5). The old ₹2,000 / ₹3,500 / ₹6,000 list is gone. Extra place ₹500, 7 places, 100 GB as before; the founding extra-place price is NOT printed (STILL UNKNOWN).
 - Free period (founders' words, 17 Dec 2026, ARK 11:14 and 11:29; Shrinivas D42): founding firms use Maulya free until 31 March 2027; any other firm gets a 15-day free trial, plus 15 more days when it sends the survey. The shared lines `FOUNDING_FREE`, `TRIAL`, `FREE_LEAD` in `src/pages/words.mjs` carry them: change them there only. Still kept off the site until the founders say so: the 50-firm cap and the address lock (not in code).
-- The file's seven places are named as the app names them (New, Site visit, Visit to check, Reporting, Approval, Approved, Handed over; `apps/web/src/pages/assignments/queue/copy.ts`). The "in beta" line for the phone is gone (17 Dec): the phone works in the browser, for every job.
+- The file's seven places are named as the app names them (New, Site visit, Visit to check, Reporting, Approval, Approved, Handed over; `apps/web/src/pages/assignments/queue/copy.ts`). The "in beta" line for the phone is gone (17 Dec): the phone works in the browser, for everyone who works on files (not the Admin, and no Finance for office staff: `apps/web/src/phone/ability_matrix.json`).
 - Terms and Privacy (MLP/ARK-1905, 18 Dec 2026): `/terms/` and `/privacy/` are this site's own pages: the site's own part, then the **full** Terms of Use and Privacy Notice, drawn from `src/legal/termsOfUse.md` and `src/legal/privacyNotice.md` (byte for byte from the app's block `7b8b865a9`, Shrinivas's 6 Dec texts) by `src/pages/legal-text.mjs`; only "[the date it goes live]" is drawn as "19 December 2026" (`LEGAL_DATE`). Every link on the site (footer, Pricing) goes to them, none to `app.maulya.in/terms` or `/privacy` (production, Deploy 19, has neither). If either text changes in the app, copy the file again, byte for byte.
 - The line from the blogs stands everywhere: Maulya organises the work around the valuer's judgment; it does not decide a property's value.
 
 ## Pictures
-- Only from the app's review mode: invented names, branches and places.
+- Only from the app's review mode: invented names, branches and places. The sample data itself is made up again in a scratch copy first (MLP/ARK-2107: `build/tools/README.md`).
+- The Product page's stages 3 to 7 each have one picture of their own, cropped so it can be read (Shrinivas's Stage 2 brief of 19 Dec). The stage's words and its picture change together (`src/pages/parts.mjs`).
 - Phone numbers were replaced with "+91 90000 00000" before each picture was taken.
 - Screens showing real-looking borrower names (My Office, Reports, the phone's notifications) were left out.
-- To retake them, see the shooter notes in `~/Downloads/Maulya/7_STATUS/LW.md`.
+- To retake them: `build/tools/README.md`, `shoot-app.cjs`.
+
+## "Book a demo" (MLP/ARK-2107)
+- One setting, `site.config.mjs` `demo.bookingUrl`: a Google booking page. Empty: no page draws the button. Filled: it stands beside "Apply for early access" on Home (top and bottom) and Pricing. Anything else than a Google booking address stops the build.
 
 ## Old addresses
 `/solutions/` and `/associates/` go to `/for-whom/`, `/pilot/` and `/start/` to `/early-access/`, `/demo/` to `/product/`, and `/updates/` to `/blog/`. Each is a 301 in `.htaccess`, plus a small page for hosts that ignore it.
