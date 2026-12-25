@@ -1,7 +1,7 @@
 // Usage: node shoot.cjs <outdir> <listfile.json>
 // list: [{name, path, w, h, mobile, fullPage, waitMs, scale, webp, click, scrollY}] and, since MLP/ARK-2107:
 //   click may be a list, each a selector or {role, name, nth}; scrollTo + at: this selector's top at `at` px, also inside a scrolling panel;
-//   clip [x, y, w, h]: only that part of the screen (keep it 16:10: layout.mjs's shot() draws every desk picture at 1440 x 900);
+//   clip [x, y, w, h]: only that part of the screen, or of the whole page with fullPage (keep it 16:10: layout.mjs's shot() draws every desk picture at 1440 x 900);
 //   now: the browser's clock ("2026-11-02T10:40:00+05:30"), so "In this step for 5 days" fits the sample's own dates.
 // The Studio link (Maulya's own team only: v3/shell/copy.ts) is hidden: no firm ever sees it.
 // Playwright from the app repo's checkout (PW=<path> to use another one; ~/V3-lanes/site-shots is gone, 8 Nov)
@@ -48,7 +48,7 @@ const BASE = process.env.BASE || "http://127.0.0.1:5189";
         const re = /\+91[\s-]?(?!90000)\d{5}[\s-]?\d{5}/g; let t; while ((t = w.nextNode())) { if (re.test(t.nodeValue)) { t.nodeValue = t.nodeValue.replace(re, "+91 90000 00000"); n++; } re.lastIndex = 0; } return n; });
       const text = await page.evaluate(() => document.body.innerText);
       fs.writeFileSync(`${out}/${s.name}.txt`, text);
-      const buf = await page.screenshot(s.clip ? { clip: { x: s.clip[0], y: s.clip[1], width: s.clip[2], height: s.clip[3] } } : { fullPage: !!s.fullPage });
+      const buf = await page.screenshot({ fullPage: !!s.fullPage, ...(s.clip ? { clip: { x: s.clip[0], y: s.clip[1], width: s.clip[2], height: s.clip[3] } } : {}) });
       if (s.webp) {
         const enc = await browser.newPage();
         for (const wdt of s.webp) {
