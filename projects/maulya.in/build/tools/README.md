@@ -20,6 +20,8 @@ They use Playwright from the app repo's checkout, `~/V3/node_modules/playwright`
 
 - **`check-site.cjs <base> <outdir> <widths>`:** every page at each width. It reports one `h1`, console errors, failed requests and sideways scroll, and takes full-page screenshots. Serve a build first: `python3 -m http.server 8768 --bind 127.0.0.1` inside `dist/preview/Maulya_preview_all_posts`.
 
+- **`notes-check.mjs`** (MLP/ARK-2145): Node alone, light. `build/strip-notes.mjs` takes the comments out of every script, style, page and SVG the build writes (our notes stay in `src/`; `/*! … */` is kept), and stops the build if a task number is left. This checks the cases that could go wrong: strings, templates, regular expressions, addresses, JSON blocks.
+
 - **`keys-site.cjs <outdir>`:** the keyboard walk. Home's tab order, the file scale's arrow keys, "Apply for early access" → `/early-access/apply/` and the first 22 Tab stops of the application page, and the phone menu with Enter and Escape.
 
 - **`audit-site.cjs <base> <outdir> <widths> [reduced 0|1] [paths]`** (MLP/ARK-693): full-page pictures of every page, plus what a picture can't show: sideways scroll, tap targets under 44 px (links inside running text are not counted), lines wider than about 80 characters, text contrast under AA, heading order, images without a size or alt, layout shift, and page weight. Writes `audit.txt` (or `audit-reduced.txt`).

@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import cfg from "../site.config.mjs";
 import { page, links, shot } from "./layout.mjs";
 import { loadPosts, postBody, indexBody, atomFeed, card } from "./blog.mjs";
+import { stripNotes } from "./strip-notes.mjs"; // MLP/ARK-2145
 import home from "../src/pages/home.mjs";
 import product from "../src/pages/product.mjs";
 import forWhom from "../src/pages/for-whom.mjs";
@@ -137,6 +138,7 @@ function buildSite(dir, { preview }) {
 
   write(path.join(dir, "robots.txt"), `User-agent: *\n${preview ? "Disallow: /\n" : "Allow: /\n"}\nSitemap: ${cfg.site.origin}/sitemap.xml\n`);
   write(path.join(dir, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((u) => `  <url><loc>${cfg.site.origin}${u}</loc></url>`).join("\n")}\n</urlset>\n`);
+  stripNotes(dir); // MLP/ARK-2145: our notes stay in src/, never in what the site serves
   return { posts: posts.length, live: all.filter(isLive).length, all: all.length, pages: sitemap.length };
 }
 
