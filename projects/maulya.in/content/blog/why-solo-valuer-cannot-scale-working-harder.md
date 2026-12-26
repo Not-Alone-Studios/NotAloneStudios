@@ -111,7 +111,7 @@ A solo valuer who scales well doesn't do less judgment. They do *only* judgment,
 
 ## A note on where Maulya fits
 
-Maulya is being built for valuation offices that want exactly this: keep the valuer's professional judgment at the centre, while making assignment intake, site evidence, report preparation, review, and final storage easier to see and track. It is still under development, so this is less a pitch and more the problem it is being shaped around — letting the work become visible without pulling the valuer's decisions away from the valuer.
+Maulya is built for valuation offices that want exactly this: keep the valuer's professional judgment at the centre, while making assignment intake, site evidence, report preparation, review, and final storage easier to see and track. This is less a pitch and more the problem it is shaped around — letting the work become visible without pulling the valuer's decisions away from the valuer.
 
 The goal is not to remove the valuer from the workflow. It is to stop making the valuer personally carry every small operational detail.
 

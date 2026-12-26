@@ -75,7 +75,7 @@ Quality control is not about doubting your people. It is about making the *state
 
 ## A note on where Maulya fits
 
-Maulya is being built to support exactly this separation: staff can move files, collect and organise evidence, prepare drafts, and track corrections, while the valuer keeps professional judgment, final review, and approval. The intent is to make each checkpoint visible — what's complete, what's pending, what still needs the valuer — rather than relying on memory and chasing. It's still under development, but this division of responsibility is the principle it's being built around.
+Maulya supports exactly this separation: staff can move files, collect and organise evidence, prepare drafts, and track corrections, while the valuer keeps professional judgment, final review, and approval. The intent is to make each checkpoint visible — what's complete, what's pending, what still needs the valuer — rather than relying on memory and chasing. This division of responsibility is the principle it's built around.
 
 A growing valuation firm does not need the valuer to do every task. It needs every task to have a clear owner, a clear checkpoint, and a clear final approval. Delegation handled that way is how a growing office can protect quality.
 

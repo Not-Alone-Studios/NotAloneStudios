@@ -122,6 +122,6 @@ Usually not. Most report errors are workflow gaps, not personal mistakes — the
 
 ## Fix the gap, not the sentence
 
-Most of these gaps can be reduced today, without any new software, by tightening the points where information enters the file. The structural difficulty is that intake details, site evidence, valuation inputs, drafts, corrections, and approval status usually live in different places — so a gap in one rarely gets noticed until the report is done. Maulya is being built to reduce exactly this kind of gap by keeping those pieces connected to one assignment, so a gap is easier to spot before drafting rather than after submission. The MVP is still under development, so this is the intent of the tool, not a finished feature claim.
+Most of these gaps can be reduced today, without any new software, by tightening the points where information enters the file. The structural difficulty is that intake details, site evidence, valuation inputs, drafts, corrections, and approval status usually live in different places — so a gap in one rarely gets noticed until the report is done. Maulya is built to reduce exactly this kind of gap by keeping those pieces connected to one assignment, so a gap is easier to spot before drafting rather than after submission.
 
 A report error is often the last visible symptom of an earlier data gap. It is usually cheaper to fix the gap than to keep fixing the sentence.

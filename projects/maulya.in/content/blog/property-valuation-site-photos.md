@@ -161,4 +161,4 @@ Grouped by assignment, categorised where possible, with a short note on anything
 
 ## Soft Maulya mention
 
-This is the part Maulya is being built to make easier. The idea is that site photos can be uploaded and connected to the correct assignment with document and photo categories — frontage, boundaries, interiors, documents, and so on — so office staff and valuers can find the right evidence later instead of scrolling through a shared gallery. Maulya's MVP is still under development, but this is the specific problem it is being designed around: photos that belong to a file, not to a phone.
+This is the part Maulya makes easier. Site photos are uploaded to the correct assignment and named by what they show — the front, the road, each side, the inside — with the documents kept in their own group, so office staff and valuers can find the right evidence later instead of scrolling through a shared gallery. This is the specific problem it is designed around: photos that belong to a file, not to a phone.

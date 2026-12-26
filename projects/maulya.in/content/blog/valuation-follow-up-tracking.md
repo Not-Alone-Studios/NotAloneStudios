@@ -93,7 +93,7 @@ One row per follow-up. Columns for the assignment reference, who was contacted, 
 
 ## Where Maulya fits
 
-Maulya is being built to keep assignment status, pending items, and follow-up notes connected to the same file — so branch and borrower communication doesn't disappear into scattered chats and memory. Maulya is still under development, and it doesn't replace the office's judgment about how to handle a borrower or a branch; the aim is simply to make sure that what was asked, what was promised, and what's pending stay attached to the right assignment.
+Maulya keeps assignment status, pending items, and follow-up notes connected to the same file — so branch and borrower communication doesn't disappear into scattered chats and memory. It doesn't replace the office's judgment about how to handle a borrower or a branch; the aim is simply to make sure that what was asked, what was promised, and what's pending stay attached to the right assignment.
 
 A follow-up record should tell the office four things: what was asked, what was promised, who owns the next action, and when it should be checked again. If your current process can't answer those four for a given file, that file is one phone call away from confusion.
 

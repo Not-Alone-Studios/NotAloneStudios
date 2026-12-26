@@ -104,7 +104,7 @@ Do that, and the SOP stops being a document you wrote for the shelf. It becomes 
 
 ## A note on where Maulya fits
 
-Maulya is being built around this exact assignment-flow logic — intake, site visit, evidence, valuation inputs, draft, review, approval, and storage — so that the SOP doesn't only live on a printed page. The aim is for the steps, owners, and pending statuses to be visible in daily work. It's still under development, but the assignment lifecycle above is the backbone it's being shaped around.
+Maulya is built around this exact assignment-flow logic — intake, site visit, evidence, valuation inputs, draft, review, approval, and storage — so that the SOP doesn't only live on a printed page. The aim is for the steps, owners, and pending statuses to be visible in daily work. The assignment lifecycle above is the backbone it's shaped around.
 
 A useful SOP is not the one that looks professional. It is the one staff actually follow on a busy day.
 

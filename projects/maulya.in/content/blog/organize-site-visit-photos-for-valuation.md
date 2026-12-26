@@ -123,4 +123,4 @@ Because branch queries and clarifications often arrive weeks or months later and
 
 ## Soft Maulya mention
 
-This is precisely what Maulya is being built to support. The aim is to keep site photos, document images, and other evidence connected to the right assignment, with categories that make report preparation and later retrieval easier — so an old file can be opened and its photos found without a search across galleries and chats. Maulya's MVP is still under development, but the principle it is being designed around is the same one this article ends on: every photo should belong to one assignment, one category, and one retrievable file.
+This is precisely what Maulya is built to support. It keeps site photos, document images, and other evidence connected to the right assignment, with categories that make report preparation and later retrieval easier — so an old file can be opened and its photos found without a search across galleries and chats. The principle it is designed around is the same one this article ends on: every photo should belong to one assignment, one category, and one retrievable file.

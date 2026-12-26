@@ -128,6 +128,6 @@ Before submission — not after the branch sends the report back. A problem caug
 
 ## One question before submission
 
-A review step works best when it is built into how the office runs, not bolted on at the end as a verbal "send it." That means a report carries a clear status — prepared, corrected, approved — and a final file that is stored, not lost. Maulya is being built around this kind of internal workflow visibility, covering report preparation, correction, final approval, and storage, so a report does not move out before the valuer has reviewed and approved it. The MVP is still under development, so this describes the direction of the tool rather than a finished capability.
+A review step works best when it is built into how the office runs, not bolted on at the end as a verbal "send it." That means a report carries a clear status — prepared, corrected, approved — and a final file that is stored, not lost. Maulya is built around this kind of internal workflow visibility, covering report preparation, correction, final approval, and storage, so a report does not move out before the valuer has reviewed and approved it.
 
 The final review should answer one question clearly: is this report ready to carry the valuer's name and be submitted?

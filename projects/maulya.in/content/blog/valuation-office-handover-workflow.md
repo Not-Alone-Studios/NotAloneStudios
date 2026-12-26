@@ -106,7 +106,7 @@ As volume grows, this is exactly the kind of discipline that becomes hard to mai
 
 ## Where Maulya fits
 
-Maulya is being built around exactly this handover problem. The idea is to let an assignment move from intake to site visit to evidence to report preparation to review and approval, with the status, the current owner, and the pending items visible on the same file — so a handover doesn't depend on a WhatsApp message or someone's memory. Maulya is still under development, and the valuer always remains responsible for professional judgment; the aim is simply to keep the file, its status, and its pending items moving together.
+Maulya is built around exactly this handover problem. An assignment moves from intake to site visit to evidence to report preparation to review and approval, with the status, the current owner, and the pending items visible on the same file — so a handover doesn't depend on a WhatsApp message or someone's memory. The valuer always remains responsible for professional judgment; the aim is simply to keep the file, its status, and its pending items moving together.
 
 A good handover should answer four questions every time the file moves: what is this file, where is it now, who owns the next step, and what is still pending? If your current process can't answer those four quickly, that is the gap worth closing first.
 

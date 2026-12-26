@@ -156,4 +156,4 @@ Most often in WhatsApp groups and personal phone galleries, inside email attachm
 
 ## About Maulya
 
-Maulya is being built to keep assignment details, reports, photos, documents, and notes connected to the same file, so old valuation work is easier to retrieve later — by reference, property, borrower, branch, or date — instead of being scattered across chats, email, and individual computers.
+Maulya keeps assignment details, reports, photos, documents, and notes connected to the same file, so old valuation work is easier to retrieve later — by file number, borrower, bank, branch, or town — instead of being scattered across chats, email, and individual computers.
