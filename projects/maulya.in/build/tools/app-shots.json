@@ -3,7 +3,7 @@
  {"name":"desk-queue-owner","path":"/assignments?as=owner","webp":[1440,960]},
  {"name":"desk-finance","path":"/finance?as=owner","webp":[1440,960]},
  {"name":"desk-new-file","path":"/assignments/new?as=owner","webp":[1440,960]},
- {"name":"desk-home-office-staff","path":"/?as=office-staff","webp":[1440,960]},
+ {"name":"desk-home-office-staff","path":"/?as=office-staff","now":"2026-12-25T15:10:00+05:30","webp":[1440,960]},
  {"name":"desk-home-associate","path":"/?as=associate-valuer","webp":[1440,960]},
  {"name":"desk-home-assistant","path":"/?as=assistant-valuer","webp":[1440,960]},
  {"name":"desk-file-overview","path":"/assignments/assignment-ui-review-001?as=owner","now":"2026-10-06T11:10:00+05:30","webp":[1440,960]},

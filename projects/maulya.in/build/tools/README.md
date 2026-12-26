@@ -7,7 +7,7 @@ They use Playwright from the app repo's checkout, `~/V3/node_modules/playwright`
   2. Run `node build/tools/shoot-app.cjs src/assets/media/app build/tools/app-shots.json` (from `projects/maulya.in`, with `cd` into `~/V3-lanes/site-shots/apps/web` first if Node can't find Playwright).
   3. Stop the server.
 
-  **First make the sample data obviously made up** (MLP/ARK-2107): the app's review data still holds a real locality and PIN, a real road, bank names and our own office's file letters. Work in a copy of `apps/web/src`, never in the app's repository: `madeup.py`, `tidy.py` and `parse.mjs` are in `~/Downloads/Maulya/5_PLANS_AND_REFERENCE/SITE_A12_2026-12-25/how_to_retake/`, with a README.
+  **First make the sample data obviously made up** (MLP/ARK-2107): the app's review data still holds a real locality and PIN, a real road, bank names and our own office's file letters. Work in a copy of `apps/web/src`, never in the app's repository: `madeup.py`, `tidy.py` and `parse.mjs` are in `~/Downloads/Maulya/5_PLANS_AND_REFERENCE/SITE_A12_2026-12-25/how_to_retake/`, with a README. For office staff's Home run `office_staff.py` too (`SITE_E15_2026-12-27/how_to_retake/`, MLP/ARK-2145): review mode draws the owner's rows for every job, and office staff never get the ones about approving.
 
   The script:
   - closes the arrival prompt ("Later", "Later for all");
