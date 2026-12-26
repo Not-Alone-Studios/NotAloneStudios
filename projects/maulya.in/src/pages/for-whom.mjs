@@ -28,7 +28,7 @@ const JOBS = [
     id: "office", name: "Office staff",
     line: "Makes files, gives site visits, prepares the report and hands it over. Sees the files they make and the files given to them.",
     does: ["Enters a new file once, as it comes in.", "Gives out the site visit.", "Fills the report form and makes the report; the prevailing rate and the adopted rate stay with the valuer.", "Prints the report, gets it signed and hands it over when the valuer chooses them, and records the payment at hand-over.", "Never approves or finalises: that stays with the valuer."],
-    pic: ["desk-home-office-staff", "Home for office staff, with readouts for Approval, Visit to check, Visits today and Approved, and the files longest waiting first."],
+    pic: ["desk-home-office-staff", "Home for office staff, with readouts for Approval, Visit to check, Visits today and Approved, a file to give out, a printed report to sign, and the visits waiting to be checked."],
   },
   {
     id: "engineer", name: "Site engineer",
