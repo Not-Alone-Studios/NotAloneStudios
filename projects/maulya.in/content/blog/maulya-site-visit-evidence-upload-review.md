@@ -1,7 +1,7 @@
 ---
 title: "How Maulya Supports Site Visit Evidence Upload and Review"
 seo_title: "Maulya Site Visit Evidence Upload & Review Explained"
-meta_description: "How Maulya is being built to support site visit evidence upload — photos, notes, and pending items tied to the right valuation assignment."
+meta_description: "How Maulya supports site visit evidence upload — photos, notes, and what is still needed, tied to the right valuation assignment."
 slug: "maulya-site-visit-evidence-upload-review"
 primary_keyword: "Maulya site visit evidence upload"
 secondary_keywords:
@@ -23,7 +23,7 @@ Any valuation office that has run for a while has felt this problem. A site engi
 
 Evidence that nobody can confidently connect to an assignment becomes hard to use.
 
-This page explains how Maulya is being built to support site visit evidence upload and review, and where its limits are.
+This page explains how Maulya supports site visit evidence upload and review, and where its limits are.
 
 ## Why site evidence matters
 
@@ -31,9 +31,9 @@ A bank valuation report rests on what was actually seen at the property. The pho
 
 The problem is rarely that engineers don't take enough photos. It is that the photos live in a personal gallery and travel through WhatsApp, detached from the assignment they describe.
 
-## What Maulya is being built to support
+## What Maulya supports
 
-Maulya is being built to help site engineers and offices upload site evidence against the correct assignment, so it stays connected to the file it belongs to. Depending on the workflow, the evidence Maulya is designed to support includes:
+Maulya helps site engineers and offices upload site evidence against the correct assignment, so it stays connected to the file it belongs to. Depending on the workflow, the evidence Maulya supports includes:
 
 - **Site photos** — elevation, structure, surroundings
 - **Document images** captured at the site
@@ -42,7 +42,7 @@ Maulya is being built to help site engineers and offices upload site evidence ag
 - **Occupancy notes** — occupied, vacant, tenanted, as observed
 - **Approach and access notes**
 - **Boundary observations**
-- **Missing or pending items** — anything that still needs to be collected
+- **What is still needed** — the answers and photos not in yet
 
 The intent is that when an engineer finishes a visit, the photos and notes are already attached to the right assignment, not sitting in a gallery waiting to be sorted.
 
@@ -79,12 +79,12 @@ And it does not replace site inspection judgment. The engineer's and valuer's pr
 
 The work the engineer does at the site is the same. What changes is whether that work survives the journey back to the office intact.
 
-Maulya's evidence workflow is intended to make site visit handover cleaner: photos, documents, notes, and pending items connected to the right file.
+Maulya's evidence workflow makes site visit handover cleaner: photos, documents, notes, and what is still needed, connected to the right file.
 
 ## Practical summary
 
 - Evidence is only useful when it's connected to the right assignment — a gallery of unlabelled photos is the slow part.
-- Maulya is being built to let engineers and offices upload photos, document images, notes, occupancy/access/boundary observations, and pending items against the correct assignment.
+- Maulya lets engineers and offices upload photos, document images, notes, and occupancy/access/boundary observations against the correct assignment, and shows what is still needed.
 - Tying evidence to the assignment reference is what makes it reviewable today and retrievable later.
 - Maulya does **not** prove ownership, validate documents, detect fraud, or make GPS/photos legally conclusive.
 - The site inspection judgment stays with the engineer and valuer; Maulya carries the evidence, it doesn't form the opinion.
@@ -92,7 +92,7 @@ Maulya's evidence workflow is intended to make site visit handover cleaner: phot
 ## FAQs
 
 **Q1. Can site engineers upload photos directly against an assignment in Maulya?**
-That is how the evidence workflow is being designed — so photos and notes attach to the correct assignment rather than living in a personal gallery. As Maulya's MVP is still in development, this page describes the intended workflow.
+Yes. Photos and notes attach to the correct assignment rather than living in a personal gallery. Each photo is kept on the phone first, then goes to the office by itself when there's signal.
 
 **Q2. Does Maulya check whether a property document photo is genuine?**
 No. Maulya stores and links the image to the assignment. It does not authenticate or validate documents. That review remains a professional task.
@@ -104,4 +104,4 @@ No. Location data and timestamps may help an office keep clearer records, but Ma
 No. Maulya helps organise what was captured. Whether the inspection was adequate is the judgment of the engineer and valuer.
 
 **Q5. Are photos mandatory for every bank assignment in Maulya?**
-Maulya does not impose bank requirements. What evidence is needed depends on the assignment and the office's process. Maulya is being built to hold whatever evidence the office captures, cleanly linked to the file.
+Maulya does not impose bank requirements. What evidence is needed depends on the assignment and the office's process. Maulya holds whatever evidence the office captures, cleanly linked to the file.

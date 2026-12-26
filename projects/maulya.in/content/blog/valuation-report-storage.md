@@ -157,4 +157,4 @@ Because "what did we submit, and when?" is one of the most common later question
 
 ## About Maulya
 
-Maulya is being built so final reports, supporting evidence, and submission status can stay connected to the assignment — instead of being scattered across email, desktop folders, and chats — so the submitted version stays findable after the work is done.
+With Maulya, final reports, supporting evidence, and submission status stay connected to the assignment — instead of being scattered across email, desktop folders, and chats — so the submitted version stays findable after the work is done.

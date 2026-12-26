@@ -137,4 +137,4 @@ Prepare before leaving, confirm property identity on arrival, and end the visit 
 
 ## Soft Maulya mention
 
-This is exactly the gap Maulya is being built to close. The idea is simple: site visit details, photos, measurements, and pending items connect directly to the right assignment, so the report preparer is not reconstructing a visit from scattered WhatsApp messages and a phone gallery. Maulya's MVP is still under development, but the goal it is being designed around is this one — that a site visit should end with a clean handover, not a guessing game.
+This is exactly the gap Maulya is built to close. The idea is simple: site visit details, photos, measurements, and pending items connect directly to the right assignment, so the report preparer is not reconstructing a visit from scattered WhatsApp messages and a phone gallery. The goal it is designed around is this one — that a site visit should end with a clean handover, not a guessing game.

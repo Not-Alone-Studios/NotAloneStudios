@@ -160,4 +160,4 @@ The exact words matter less than consistency. A small fixed set such as Received
 
 ## About Maulya
 
-Maulya is being built around assignment records that follow the actual workflow — intake, site visit, evidence, valuation inputs, report preparation, approval, and final storage — so the record and the work stay in the same place instead of drifting apart.
+Maulya is built around assignment records that follow the actual workflow — intake, site visit, evidence, valuation inputs, report preparation, approval, and final storage — so the record and the work stay in the same place instead of drifting apart.

@@ -1,7 +1,7 @@
 ---
 title: "Who Can Use Maulya? Valuers, Site Engineers, and Office Staff Explained"
 seo_title: "Who Can Use Maulya? Roles for Valuers, Site Engineers & Staff"
-meta_description: "Maulya is being built around how a valuation assignment moves between people — valuers, firm owners, site engineers, and office staff. Here is how each role fits in."
+meta_description: "Maulya is built around how a valuation assignment moves between people — valuers, firm owners, site engineers, and office staff. Here is how each role fits in."
 slug: "who-can-use-maulya-valuation-roles"
 primary_keyword: "who can use Maulya"
 secondary_keywords:
@@ -23,37 +23,37 @@ A valuation assignment is not handled by one screen and one person. It moves thr
 
 Most software written for valuers imagines a single user at a desk, typing a report. But the real work rarely happens that way. An assignment comes in, someone visits the site, someone collects photos and documents, someone prepares the draft, and the valuer reviews and signs off. That is four or five different hands on one file — and each hand needs to see something different.
 
-Maulya is being built around those roles, not around a single screen. Here is how each one fits.
+Maulya is built around those roles, not around a single screen. Here is how each one fits.
 
 ## Maulya for the solo valuer
 
 Plenty of valuers run the whole show themselves — intake, visit, report, sign-off. The challenge is not knowledge; it is holding the state of every active assignment in your head while new ones keep arriving.
 
-For a solo valuer, Maulya is being designed to keep that state outside your head: which assignments are open, which site visits are pending, where evidence is, and which reports are waiting to be finalized. The aim is less mental tracking and fewer "did I forget something?" moments — so attention goes to the valuation, not to remembering the queue.
+For a solo valuer, Maulya keeps that state outside your head: which assignments are open, which site visits are pending, where evidence is, and which reports are waiting to be finalized. The aim is less mental tracking and fewer "did I forget something?" moments — so attention goes to the valuation, not to remembering the queue.
 
 ## Maulya for the valuation firm owner
 
 For a firm owner, the recurring question is simple and hard to answer quickly: *what is the status of everything right now?*
 
-Maulya is being built to give that visibility across files — who is holding what, which assignments are pending, which are waiting on a site visit, and which reports are in review or awaiting approval. The aim is not to watch over people; it is to stop work from going quietly stuck because no one had the full picture. An owner should be able to see the office's load without calling three people to assemble it.
+Maulya gives that visibility across files — who is holding what, which assignments are pending, which are waiting on a site visit, and which reports are in review or awaiting approval. The aim is not to watch over people; it is to stop work from going quietly stuck because no one had the full picture. An owner should be able to see the office's load without calling three people to assemble it.
 
 ## Maulya for the site engineer
 
 The site engineer's work is specific: go to the right property, capture what is needed, and get it back cleanly.
 
-Maulya is being designed so a site engineer can see assigned site visits, the borrower contact and address for each, and what evidence is expected — and then upload photos and documents against the correct assignment. Site notes and pending items (a measurement to confirm, a document still to collect) can stay attached to the file instead of living in a separate chat. The point is to make handing work back to the office clean, not improvised.
+In Maulya, a site engineer can see assigned site visits, the borrower contact and address for each, and what evidence is expected — and then upload photos and documents against the correct assignment. Site notes stay attached to the file, and the phone lists what is still needed (an answer to fill in, a photo to take) before the visit is finished, instead of that living in a separate chat. The point is to make handing work back to the office clean, not improvised.
 
 ## Maulya for office staff
 
 Office staff are often the quiet engine of a valuation practice — chasing details, preparing drafts, tracking what is missing.
 
-Maulya is being built to support exactly that: seeing assignment details without re-asking the valuer, finding the site evidence attached to a file, knowing the document status, supporting report preparation, and tracking correction and approval status. The goal is fewer repeated questions and fewer "where is that photo?" interruptions, so the office runs on a shared record rather than constant back-and-forth.
+Maulya supports exactly that: seeing assignment details without re-asking the valuer, finding the site evidence attached to a file, knowing the document status, supporting report preparation, and tracking correction and approval status. The goal is fewer repeated questions and fewer "where is that photo?" interruptions, so the office runs on a shared record rather than constant back-and-forth.
 
 ## Maulya for junior valuers and assistants
 
 A junior learns the trade by seeing how good work flows. When the workflow lives in one person's head, that learning is slow and the same questions get asked again and again.
 
-Maulya is being designed so a structured workflow is visible — what comes after intake, what a site visit should produce, what a report needs before review. That structure helps a junior learn the rhythm of an assignment and reduces repeated questions, without pretending the junior is doing the valuer's job.
+In Maulya, a structured workflow is visible — what comes after intake, what a site visit should produce, what a report needs before review. That structure helps a junior learn the rhythm of an assignment and reduces repeated questions, without pretending the junior is doing the valuer's job.
 
 ## What Maulya does *not* do for these roles
 
@@ -90,16 +90,16 @@ Same assignment, five roles, one shared record. Nobody had to reconstruct the fi
 ## FAQs
 
 **1. Is Maulya only for large valuation firms?**
-No. It is being built for solo valuers and small firms as much as larger offices. A solo valuer plays several of these roles at once.
+No. It is built for solo valuers and small firms as much as larger offices. A solo valuer plays several of these roles at once.
 
 **2. Can a site engineer or office staff member finalize a valuation in Maulya?**
 No. They handle evidence, details, and report preparation. The valuation opinion, review, and final approval remain with the valuer.
 
 **3. Are these roles and permissions final?**
-Maulya's MVP is still under development. Role behaviour is being built and will be confirmed as the product is released.
+They are in the app today: the Owner, the Associate valuer, the Assistant valuer, Office staff, the Site engineer and the Admin, each with their own view.
 
 **4. Does each person need a separate login?**
-Exact access and account details will be confirmed at release. The design intent is that each role sees the work relevant to them.
+Yes. Each person signs in as themselves and sees the work that is theirs.
 
 **5. Will Maulya tell me what my staff are doing every minute?**
 That is not the intent. The goal is visibility into where work stands, so files don't get stuck — not minute-by-minute monitoring of people.

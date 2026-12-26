@@ -1,7 +1,7 @@
 ---
 title: "How Maulya Handles Assignment Intake: What Details Should Be Captured First"
 seo_title: "Maulya Assignment Intake: What to Capture First"
-meta_description: "How Maulya is being built to capture bank valuation assignment intake details first — so site visits, handover, and report preparation can start with clearer information."
+meta_description: "How Maulya captures bank valuation assignment intake details first — so site visits, handover, and report preparation can start with clearer information."
 slug: "maulya-assignment-intake-what-to-capture-first"
 primary_keyword: "Maulya assignment intake"
 secondary_keywords:
@@ -23,7 +23,7 @@ But in a lot of valuation offices, that is exactly how it starts. A branch offic
 
 Assignment intake is the moment a new bank valuation assignment enters your office and becomes a tracked piece of work. It is the first checkpoint — and it is where a surprising number of delays quietly begin.
 
-This page explains how Maulya is being built to handle assignment intake, what details it is designed to capture first, and just as importantly, what it does not do.
+This page explains how Maulya handles assignment intake, what details it captures first, and just as importantly, what it does not do.
 
 ## Why intake is where delays begin
 
@@ -37,21 +37,21 @@ Handover becomes guesswork. When the assignment moves from whoever received it t
 
 None of this is a skill problem. It is a capture problem. The details existed at some point — usually in a phone call — but they were never recorded in a structured place.
 
-## What Maulya is being built to capture at intake
+## What Maulya captures at intake
 
-Maulya is being built to help offices record new assignment details in one structured place at the point of intake, instead of leaving them scattered across chats and memory. Depending on the office workflow and available product scope, the intake details Maulya is designed to capture include:
+Maulya helps offices record new assignment details in one structured place at the point of intake, instead of leaving them scattered across chats and memory. Depending on the kind of work, the intake details Maulya captures include:
 
-- **Assignment reference** — so every later step can point back to one file
+- **A file number**, given to every file — so every later step can point back to one file
 - **Bank and branch** — which institution and which branch the work came from
-- **Borrower and co-borrower details** — names as shared by the branch
-- **Contact number and an alternate contact** — so a single unreachable number does not stall the visit
+- **Borrower or owner, and any other owners** — names as shared by the branch
+- **The borrower's phone, and another person to meet at the site** — so a single unreachable number does not stall the visit
 - **Property address, landmark, and locality / village / town** — enough to actually reach the site
 - **Taluk, district, and state**
 - **Property type** — land, building, flat, and so on
 - **Purpose, where available**
 - **Due date or expected timeline**
-- **Assigned person** — who in the office owns this assignment
-- **Documents received and documents pending** — so gaps are visible from day one
+- **Assigned person** — who will do the work on this file
+- **The documents this bank will need** — so gaps are visible from day one
 - **Notes and special instructions** — anything the branch flagged verbally
 
 The point is not to fill every field for the sake of it. The point is that the details which usually go missing have a defined place to live.
@@ -66,7 +66,7 @@ It does not verify legal title, ownership, or approvals automatically. Recording
 
 It does not replace checking documents. A field marked "received" tells you the office has the file — not that the file is correct or complete.
 
-And it does not make every bank follow the same intake format. Different banks and branches share work differently. Maulya is being built to give your office a consistent internal structure, not to standardise how banks send assignments.
+And it does not make every bank follow the same intake format. Different banks and branches share work differently. Maulya gives your office a consistent internal structure; it does not standardise how banks send assignments.
 
 ## Bad intake vs structured intake
 
@@ -86,14 +86,14 @@ The goal of Maulya's intake workflow is simple: capture the details early so eve
 
 - Intake is the first checkpoint of an assignment — and a common starting point for delays.
 - Most intake problems are capture problems, not skill problems: the details existed but were never written down in one place.
-- Maulya is being built to capture reference, bank/branch, borrower and contacts, full address with landmark and locality, property type, due date, assigned person, document status, and notes — depending on the workflow.
+- Maulya captures bank/branch, borrower and contacts, full address with landmark and locality, property type, due date, assigned person, the documents the bank will need, and notes — with a file number for every file.
 - Maulya does **not** value the property, verify title, validate documents, or standardise how banks send work.
 - Structured intake can reduce repeat calls, support better site-visit planning, and keep handover cleaner.
 
 ## FAQs
 
 **Q1. Is Maulya's assignment intake feature available now?**
-Maulya's MVP is still under development. Intake is one of the workflows Maulya is being built around, and these pages describe how it is intended to work rather than claiming every part is already live.
+Yes. It is the New file form, on the computer and on the phone, for firms using Maulya through early access.
 
 **Q2. Does Maulya check whether the documents at intake are valid or complete?**
 No. Recording a document as "received" or "pending" is a workflow note for the office. Checking what a document actually contains, and whether it is valid, remains the valuer's professional responsibility.
@@ -102,7 +102,7 @@ No. Recording a document as "received" or "pending" is a workflow note for the o
 No. Intake captures the details needed to plan and prepare the assignment. It does not produce a value. Valuation stays with the valuer at the appropriate stage.
 
 **Q4. Do all banks need the same intake fields?**
-No, and Maulya does not claim to standardise that. Banks and branches share work differently. Maulya is being built to give your office a consistent internal structure for whatever the bank sends.
+No, and Maulya does not claim to standardise that. Banks and branches share work differently. Maulya gives your office a consistent internal structure for whatever the bank sends.
 
 **Q5. Can junior staff handle intake in Maulya?**
-The intent is that whoever receives a new assignment — including office or junior staff — can record it in a structured way, so the details don't depend on one person's memory. The valuer still owns the professional decisions that follow.
+Yes. Office staff and assistant valuers can record a new assignment in a structured way, so the details don't depend on one person's memory. The valuer still owns the professional decisions that follow.

@@ -95,7 +95,7 @@ If the review ever starts creating more work than it resolves, it has drifted fr
 
 ## Where Maulya fits
 
-Maulya is being built to make this daily review easier — by showing assignment status, owner, pending items, evidence, report stage, approval status, and storage in one workflow view, so the office isn't piecing the picture together from a sheet, a chat, and three people's memories. Maulya is still under development; it doesn't run the review for you, and the valuer remains responsible for professional judgment. The intent is just to put the pending list in one place so the ten minutes can stay ten minutes.
+Maulya makes this daily review easier — by showing assignment status, owner, pending items, evidence, report stage, and approval status in one workflow view, so the office isn't piecing the picture together from a sheet, a chat, and three people's memories. It doesn't run the review for you, and the valuer remains responsible for professional judgment. The intent is just to put the pending list in one place so the ten minutes can stay ten minutes.
 
 The daily review shouldn't create more work. It should expose which files already need action — before the branch or the borrower reminds the office.
 

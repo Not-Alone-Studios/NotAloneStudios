@@ -143,6 +143,6 @@ It depends on the property and the office's normal process. Different property t
 
 ## Before you open the template
 
-None of this requires a particular tool. A disciplined shared folder and a fixed input checklist will take most offices a long way. The harder problem is keeping all of these inputs — assignment details, site evidence, property observations, valuation inputs, and report status — connected to the *same file* as work moves between people, instead of scattered across chats and memory. That is the specific problem Maulya is being built to address. Maulya's MVP is still under development, so treat this as the direction the tool is heading, not a finished claim.
+None of this requires a particular tool. A disciplined shared folder and a fixed input checklist will take most offices a long way. The harder problem is keeping all of these inputs — assignment details, site evidence, property observations, valuation inputs, and report status — connected to the *same file* as work moves between people, instead of scattered across chats and memory. That is the specific problem Maulya is built to address.
 
 Before opening the report template, the office should be able to answer one thing clearly: does this file have enough inputs to draft without guessing — and what is still missing?
