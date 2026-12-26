@@ -1,7 +1,3 @@
-/* Maulya loader (approved 2026-09-25): Drop + Settle. The bars fall through the baseline; each coin appears in the opening at the top of the M, turns over in full view, drops behind the V and lands; then the pair sways like a balance and settles level.
- * Markup: animation/maulya-loader.markup.html. Keyframes: animation/maulya-loader.motion.css (load both). Rest pose = the exact static mark.
- * Animates transform and opacity only. Cycle 4.7 s (set --mly-loader-cycle to change it); rest pose held for 40 % of each cycle.
- */
 .maulya-loader {
   --mly-ink: #094030;
   --mly-gold: #DA9F34;
@@ -161,7 +157,6 @@
 }
 
 
-/* three classes deep, so these always beat the per-coin animation rules above */
 .maulya-loader--paused .maulya-loader__svg .maulya-loader__bars,
 .maulya-loader--paused .maulya-loader__svg .maulya-loader__bar,
 .maulya-loader--paused .maulya-loader__svg .maulya-loader__coin,

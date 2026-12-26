@@ -1,20 +1,9 @@
-// maulya.in, Tools (MLP/ARK-1929): the sums of the property value estimator and the unit converter, written once.
-// The page's two scripts (tools-estimator.js, tools-converter.js) and the checks in build/tools/tools-check.cjs load this same file:
-// what the page works out is what the checks work out.
-//
-// Source of every figure and every rule: Shrinivas's approved brief (Fri 18 Dec 2026, 20:19, "the tools look perfect. proceed")
-// and his two approved mockups, MAULYA_TOOLS_MOCKUP_ESTIMATOR / _CONVERTER_2026-12-18 (section 2 and 3 of the brief).
-// The estimator's sums follow calc_engine.py (read only): area x rate in the unit it was typed, through Sq. M across units;
-// age = this year minus the year of construction (0 for none or a later one); depreciation = min(age / 65, 0.95) of the building's
-// cost; total = land + building after depreciation + amenities; rounded to the rupee, then UP to the next Rs. 500
-// (indian_currency.round_up_to_500). Everything runs in the visitor's browser: nothing here sends, stores or reads anything.
 (function (root, factory) {
   if (typeof module === "object" && module.exports) module.exports = factory();
   else root.MaulyaTools = factory();
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
 
-  // Unit sizes in Sq. M (the brief, section 2 and 3). `d` is how many decimals an area shows in that unit.
   var U = {
     sqft: { label: "Sq. Ft", m2: 0.09290304, d: 2 },
     sqm: { label: "Sq. M", m2: 1, d: 2 },
@@ -24,15 +13,13 @@
     cent: { label: "Cent", m2: 40.468564224, d: 4 },
     ha: { label: "Hectare", m2: 10000, d: 4 },
   };
-  var ESTIMATOR_UNITS = ["sqft", "sqm", "acre", "gunta", "ha"]; // the estimator's five chips, in the brief's order
+  var ESTIMATOR_UNITS = ["sqft", "sqm", "acre", "gunta", "ha"];
   var CONVERTER_UNITS = ["sqft", "sqm", "sqyd", "acre", "gunta", "cent", "ha"];
-  var PARTNER = { sqft: "sqm", sqm: "sqft", acre: "gunta", gunta: "acre", ha: "acre" }; // brief, section 2, "1 · Unit"
+  var PARTNER = { sqft: "sqm", sqm: "sqft", acre: "gunta", gunta: "acre", ha: "acre" };
   var FLOOR_NAMES = ["Ground floor", "First floor", "Second floor", "Third floor", "Fourth floor", "Fifth floor", "Sixth floor", "Seventh floor", "Eighth floor", "Ninth floor", "Tenth floor"];
-  var LIFE = 65; // the engine's default life for an RCC building (ruled_total_life_years)
+  var LIFE = 65;
   var MAX_DEPRECIATION = 0.95;
 
-  // A typed number may carry commas, spaces or the rupee sign. Anything else that is not a plain number (letters, a second dot,
-  // a minus) is not a number here (my call, LW: the mockup's Number() also took "0x10" and "1e3").
   function num(s) {
     var t = String(s == null ? "" : s).replace(/[,\s\u20B9]/g, "");
     if (t === "" || !/^(\d+\.?\d*|\.\d+)$/.test(t)) return null;
@@ -40,31 +27,25 @@
     return isFinite(n) ? n : null;
   }
 
-  // Indian grouping (2,24,67,500) without leaning on the browser's locale tables.
   function groupInt(digits) {
     if (digits.length <= 3) return digits;
     var last3 = digits.slice(-3), rest = digits.slice(0, -3);
     return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + last3;
   }
-  // n to at most d decimals, trailing zeros dropped (the mockup's toLocaleString('en-IN', {maximumFractionDigits: d})).
   function fmt(n, d) {
     if (!isFinite(n)) return "";
     if (Math.abs(n) >= 1e15) return Number(n.toFixed(d)).toLocaleString("en-IN", { maximumFractionDigits: d });
-    // toFixed cuts to d places; reading it back drops the binary noise a huge figure carries (the browser's own formatter does the same)
     var s = String(Number(Math.abs(n).toFixed(d))), neg = n < 0 && Number(s) !== 0;
     var parts = s.split("."), frac = (parts[1] || "").replace(/0+$/, "");
     return (neg ? "-" : "") + groupInt(parts[0]) + (frac ? "." + frac : "");
   }
-  // Whole rupees, Indian grouping. A minus sign is written by the caller.
   function money(n) {
     return "\u20B9" + fmt(Math.round(n), 0);
   }
-  // Rounded to the rupee (half up), then UP to the next Rs. 500, never down (round_up_to_500).
   function roundUp500(exact) {
     return Math.ceil(Math.round(exact) / 500) * 500;
   }
 
-  // In Indian words (crore, lakh, thousand). The mockup's, with one change: a crore part of 1,000 or more is worded by the same rule.
   var ONES = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
   var TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
   function two(x) { return x < 20 ? ONES[x] : TENS[Math.floor(x / 10)] + (x % 10 ? "-" + ONES[x % 10] : ""); }
@@ -87,22 +68,18 @@
     return parts.join(" ");
   }
 
-  // --- areas and rates ---
-  // An area st = {v: "as typed", u: unit it was typed in}, shown in `unit`: as typed in its own unit, converted in any other.
   function show(st, unit) {
     if (st.u === unit) return st.v;
     var n = num(st.v);
     if (n == null) return "";
     return fmt(n * U[st.u].m2 / U[unit].m2, U[unit].d);
   }
-  // A rate st = {v, u} (rupees per one `u`), shown per `unit`.
   function showRate(st, unit) {
     if (st.u === unit) return st.v;
     var n = num(st.v);
     if (n == null) return "";
     return fmt(n * U[unit].m2 / U[st.u].m2, 2);
   }
-  // area x rate: as typed when both are in one unit; through Sq. M when they are not.
   function value(area, rate) {
     var a = num(area.v), r = num(rate.v);
     if (a == null || r == null) return 0;
@@ -114,7 +91,6 @@
     return n == null ? 0 : n * U[st.u].m2 / U[unit].m2;
   }
 
-  // The year of construction: four digits. Age = this year minus it; 0 for none, an earlier-than-1801 year, or a later one.
   function ageOf(year, thisYear) {
     var t = String(year == null ? "" : year).trim();
     if (!/^\d{4}$/.test(t)) return { yr: null, age: 0 };
@@ -131,7 +107,6 @@
     };
   }
 
-  // Everything the estimator page shows, worked out from its state. `thisYear` is passed in so a check can fix it.
   function estimate(s, thisYear) {
     var unit = s.unit, partner = PARTNER[unit];
     var landOnly = unit === "acre" || unit === "gunta" || unit === "ha";
@@ -186,13 +161,10 @@
     };
   }
 
-  // --- the converter ---
-  // An area of `v` (as typed) in `from`, shown in `to`; "\u2014" when nothing usable is typed.
   function convertArea(v, from, to) {
     var a = num(v);
     return a == null ? "\u2014" : fmt(a * U[from].m2 / U[to].m2, U[to].d);
   }
-  // A rate of `v` rupees per one `from`, as a rate per one `to`.
   function convertRate(v, from, to) {
     var r = num(v);
     return r == null ? "\u2014" : "\u20B9" + fmt(r * U[to].m2 / U[from].m2, 2);

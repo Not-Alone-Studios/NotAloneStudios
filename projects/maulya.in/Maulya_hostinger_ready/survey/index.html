@@ -4,8 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0f766e" />
-  <!-- MLP/ARK-1941 (Sat 19 Dec 2026, the launch patch part 5): the developer words in plain words (the brief's four examples word for word;
-       the other phrases LW's, listed in LW_ACTIONS.md for the founders' word). The questions, their choices, their codes and SURVEY_VERSION are unchanged. -->
   <title>Maulya survey for valuers</title>
   <meta name="description" content="Tell us how your office works today, so we build what helps." />
   <meta property="og:title" content="Maulya survey for valuers" />
@@ -19,9 +17,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* =====================================================
-       RESET & BASE
-       ===================================================== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       height: 100%; overflow: hidden;
@@ -30,9 +25,6 @@
       background: #e4efec;
     }
 
-    /* =====================================================
-       CUSTOM PROPERTIES
-       ===================================================== */
     :root {
       --teal: #0f766e; --teal-dark: #115e59; --teal-light: #14b8a6;
       --text: #0f2420; --muted: #3d5c56; --muted-2: #5c7c74;
@@ -48,9 +40,6 @@
       --ease-spring: cubic-bezier(0.34,1.56,0.64,1);
     }
 
-    /* =====================================================
-       SURVEY SHELL
-       ===================================================== */
     #sv {
       position: fixed; inset: 0;
       height: 100dvh;
@@ -62,9 +51,6 @@
         linear-gradient(175deg, #e4efec 0%, #edf4f0 38%, #f6fcf9 100%);
     }
 
-    /* =====================================================
-       TOP BAR
-       ===================================================== */
     .sv-top {
       flex-shrink: 0;
       display: flex; align-items: center; gap: 10px;
@@ -96,9 +82,6 @@
       font-family: var(--f-mono); font-size: 10px; color: var(--muted-2); opacity: 0.75;
     }
 
-    /* =====================================================
-       STAGE
-       ===================================================== */
     .sv-stage {
       flex: 1; position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
@@ -106,9 +89,6 @@
       touch-action: pan-y;
     }
 
-    /* =====================================================
-       CARD BASE
-       ===================================================== */
     .sv-card {
       position: absolute; inset: 0;
       display: flex; flex-direction: column;
@@ -120,7 +100,6 @@
     }
     .sv-card__inner { width: 100%; max-width: 460px; }
 
-    /* Card transitions */
     @keyframes sv-in-r  { from{opacity:0;transform:translateX(32px) scale(0.97)} to{opacity:1;transform:none} }
     @keyframes sv-in-l  { from{opacity:0;transform:translateX(-32px) scale(0.97)} to{opacity:1;transform:none} }
     @keyframes sv-out-l { from{opacity:1;transform:none} to{opacity:0;transform:translateX(-24px) scale(0.97)} }
@@ -139,9 +118,6 @@
       .sv-progress-fill { transition: width 0.25s ease; }
     }
 
-    /* =====================================================
-       INTRO CARD
-       ===================================================== */
     .sv-intro {
       background: var(--surface); border: 1.5px solid var(--border);
       border-radius: 24px; padding: 32px 24px; text-align: center;
@@ -163,9 +139,6 @@
     }
     .sv-pill__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
 
-    /* =====================================================
-       CHAPTER CARD
-       ===================================================== */
     .sv-chapter {
       padding: 32px 24px; text-align: center; border-radius: 24px;
       background: linear-gradient(150deg, rgba(15,118,110,0.13), rgba(20,184,166,0.06));
@@ -186,9 +159,6 @@
     .sv-chapter__count { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
     .sv-chapter__hint { font-size: 12px; color: var(--muted); opacity: 0.6; }
 
-    /* =====================================================
-       QUESTION CARD
-       ===================================================== */
     .sv-q-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
     .sv-q-section {
       font-family: var(--f-mono); font-size: 10px; font-weight: 500;
@@ -247,7 +217,6 @@
     }
     .sv-option__text { flex: 1; line-height: 1.4; }
 
-    /* Auto-advance ripple */
     .sv-option--advancing::before {
       content: ''; position: absolute; inset: 0;
       background: rgba(15,118,110,0.06);
@@ -255,7 +224,6 @@
     }
     @keyframes sv-ripple { from{opacity:0} 50%{opacity:1} to{opacity:0} }
 
-    /* Textarea */
     .sv-textarea {
       width: 100%; min-height: 100px; margin-top: 16px;
       padding: 13px 14px; border: 1.5px solid var(--border); border-radius: var(--r-opt);
@@ -267,7 +235,6 @@
     .sv-textarea:focus { border-color: var(--teal); }
     .sv-textarea::placeholder { color: var(--muted); opacity: 0.65; }
 
-    /* Swipe hint */
     @keyframes sv-swipe { 0%,100%{opacity:0.5;transform:translateX(0)} 50%{opacity:1;transform:translateX(8px)} }
     .sv-swipe-hint {
       text-align: center; font-size: 11px; color: var(--muted); opacity: 0;
@@ -276,9 +243,6 @@
     }
     .sv-swipe-hint svg { vertical-align: middle; margin-right: 4px; }
 
-    /* =====================================================
-       REVIEW CARD
-       ===================================================== */
     .sv-review-head {
       font-family: var(--f-serif); font-size: 19px; font-weight: 600;
       color: var(--text); margin-bottom: 6px;
@@ -305,9 +269,6 @@
     }
     .sv-review-skip { font-size: 12px; color: var(--muted); opacity: 0.55; font-style: italic; }
 
-    /* =====================================================
-       DONE CARD
-       ===================================================== */
     .sv-done {
       background: var(--surface); border: 1.5px solid var(--border);
       border-radius: 24px; padding: 28px 22px; text-align: center;
@@ -341,9 +302,6 @@
     }
     .sv-done__expand p { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.55; }
 
-    /* =====================================================
-       RESUME CARD
-       ===================================================== */
     .sv-resume {
       background: var(--surface); border: 1.5px solid var(--border);
       border-radius: 24px; padding: 32px 24px; text-align: center;
@@ -353,9 +311,6 @@
     .sv-resume__title { font-family: var(--f-serif); font-size: 19px; font-weight: 600; color: var(--text); margin-bottom: 8px; }
     .sv-resume__sub { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 22px; }
 
-    /* =====================================================
-       BUTTONS
-       ===================================================== */
     .sv-btn {
       display: flex; align-items: center; justify-content: center; gap: 7px;
       width: 100%; min-height: 52px; padding: 13px 20px;
@@ -382,9 +337,6 @@
     .sv-btn--ghost:active { color: var(--teal); }
     .sv-btn[disabled] { opacity: 0.45; pointer-events: none; }
 
-    /* =====================================================
-       BOTTOM BAR
-       ===================================================== */
     .sv-bottom {
       flex-shrink: 0;
       padding: 6px 14px;
@@ -392,9 +344,6 @@
       display: flex; flex-direction: column; gap: 5px;
     }
 
-    /* =====================================================
-       SUBMIT STATUS (sheet submission feedback)
-       ===================================================== */
     .sv-submit-status {
       display: flex; align-items: center; justify-content: center; gap: 7px;
       font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.03em;
@@ -429,7 +378,6 @@
 </head>
 <body>
   <div id="sv">
-    <!-- Top bar -->
     <div class="sv-top" id="sv-top">
       <button class="sv-back" id="sv-back" aria-label="Previous question" hidden>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -452,10 +400,8 @@
       </a>
     </div>
 
-    <!-- Stage: cards rendered here -->
     <div class="sv-stage" id="sv-stage" role="main" aria-live="polite" aria-atomic="true"></div>
 
-    <!-- Bottom bar (shown for text/review) -->
     <div class="sv-bottom" id="sv-bottom">
       <button class="sv-btn sv-btn--primary" id="sv-next" style="display:none">Continue →</button>
       <button class="sv-btn sv-btn--ghost"   id="sv-skip" style="display:none">Skip this question</button>
@@ -466,9 +412,6 @@
   (function () {
     'use strict';
 
-    /* ============================================================
-       DATA
-       ============================================================ */
     const SECTIONS = [
       { id:'a', label:'About your practice',    icon:'◎' },
       { id:'b', label:'Site visits and report times', icon:'◷' },
@@ -479,7 +422,6 @@
     ];
 
     const Q = [
-      /* A */
       { id:'a1', s:'a', t:'s', q:'Which best describes your current valuation practice structure?',
         opts:['Independent practice','Compact team (2–5 people)','Established team (6–15 people)','Larger organization (15+ people)'], req:true },
       { id:'a2', s:'a', t:'s', q:'On average, how many land and building valuation assignments do you handle in a week?',
@@ -491,7 +433,6 @@
         opts:['IBBI registered','Section 34AB / 34AP registered','Both IBBI and 34AB / 34AP registered','Prefer not to say'], req:false },
       { id:'a5', s:'a', t:'s', q:'How many years of experience do you have in valuation practice?',
         opts:['0–3 years','4–7 years','8–15 years','More than 15 years'], req:true },
-      /* B */
       { id:'b1', s:'b', t:'s', q:'Who usually conducts the site visit for your assignments?',
         opts:['I personally do all site visits','A team member usually handles site visits','I do some, my team does some','It depends on assignment type or urgency'], req:true },
       { id:'b2', s:'b', t:'s', q:'After receiving a new assignment, how quickly is the site visit usually completed?',
@@ -500,7 +441,6 @@
         opts:['In less than 4 hours','On the same day','In 1 to 2 days','In more than 2 days'], req:true },
       { id:'b4', s:'b', t:'s', q:'How often do peak days create urgent assignment pressure on report delivery timelines?',
         opts:['Very often','Sometimes','Rarely','Almost never'], req:false },
-      /* C */
       { id:'c1', s:'c', t:'s', q:'Which part of your current valuation workflow has the most scope for improvement?',
         opts:['Time taken to prepare reports','Finding reliable market rates and comparables','Manual calculations and checking','Managing multiple assignments at once'], req:true },
       { id:'c2', s:'c', t:'s', q:'How often do manual calculations, formulas, or missed decimals create rework or risk in your reports?',
@@ -513,21 +453,18 @@
         placeholder:'Share in your own words — 1 to 2 lines is fine.', req:false },
       { id:'c6', s:'c', t:'x', q:'What kind of solution would make that problem easier in day-to-day practice?',
         placeholder:'Be as specific or general as you like.', req:false },
-      /* D */
       { id:'d1', s:'d', t:'s', q:'Which depreciation approach do you primarily follow for building valuation work?',
         opts:['Age-life / straight line basis','Written down value (WDV) basis','It depends on property type or assignment purpose','I use another approach'], req:false },
       { id:'d2', s:'d', t:'s', q:'If a system handled calculations, templates, and data organization — but you still made the final value judgment — how would you feel?',
         opts:['More confident — saves effort while keeping me in control','Equally confident','Slightly hesitant','Not comfortable with that approach'], req:true },
       { id:'d3', s:'d', t:'s', q:'How important is it that you personally review and approve every final valuation before submission?',
         opts:['Absolutely essential','Important','Somewhat important','Not necessary in every case'], req:false },
-      /* E */
       { id:'e1', s:'e', t:'s', q:'How do you currently track the status of multiple assignments?',
         opts:['Memory, WhatsApp, or calls','Notebook or diary','Excel or Google Sheets','Dedicated software or system'], req:true },
       { id:'e2', s:'e', t:'s', q:'How useful would it be if one platform showed assignment status, report readiness, invoice status, and payment tracking in one place?',
         opts:['Extremely useful','Useful','Somewhat useful','Not useful'], req:true },
       { id:'e3', s:'e', t:'s', q:'How helpful would it be if, in one click, you could notify the client that the report is ready — along with balance payment details and office pickup location?',
         opts:['Extremely helpful','Helpful','Somewhat helpful','Not needed'], req:false },
-      /* F */
       { id:'f1', s:'f', t:'s', q:'If software could help prepare a report in under 10 minutes after data entry — how interested would you be in trying it?',
         opts:['Very interested','Interested','Maybe, depending on workflow fit','Not interested'], req:false },
       { id:'f2', s:'f', t:'s', q:'How valuable would a location-wise rate reference database for land and building values be to your practice?',
@@ -542,17 +479,8 @@
     const STORAGE_KEY    = 'maulya_survey_v3_full';
     const LEGACY_STORAGE_KEY = 'maulya_survey_v2';
     const AUTO_MS        = 380;
-    // ── Apps Script Web App /exec endpoint (NOT a library URL) ────────────
-    // Must end in /exec and contain /macros/s/ — never /macros/library/ or /macros/edit
     const APPS_SCRIPT_URL = '';
-    // ───────────────────────────────────────────────────────────────────────
 
-    /* ============================================================
-       MAULYA'S SERVER (MLP/SRK-99 addendum 2). Used only while the site's earlyAccess.sendTo is "server" (read live from the shared
-       visit.js, window.MaulyaEA). While it is "sheet" (the default) none of this runs and the page sends to the Sheet exactly as before.
-       Keys are the questions' own ids (a1..f4: lower_snake_case, ASCII). Values are the codes below, in the order of each question's
-       opts; the two free-text questions (c5, c6) send the typed text. RAISE SURVEY_VERSION whenever a question or a choice changes.
-       ============================================================ */
     const SURVEY_VERSION = '2026-11-survey-1';
     const CODES = {
       a1: ['independent', 'team_2_5', 'team_6_15', 'team_over_15'],
@@ -583,14 +511,11 @@
     const SURVEY_TEXT_MAX = 2000;
     const SURVEY_PARTIAL_KEY = 'maulya_survey_partial_sent';
 
-    /* ============================================================
-       STATE
-       ============================================================ */
     const st = {
       screens: [],
       idx: 0,
       answers: {},
-      qIdxMap: {},   /* questionId → screenIndex */
+      qIdxMap: {},
       autoTimer: null,
       swipe: { x0: 0, y0: 0 },
       didShowSwipeHint: false,
@@ -601,9 +526,6 @@
       partialSent: false,
     };
 
-    /* ============================================================
-       SCREEN BUILDER
-       ============================================================ */
     function buildScreens() {
       const scr = [{ t: 'intro' }];
       const qs = [...Q];
@@ -627,9 +549,6 @@
 
     function questionScreens() { return st.screens.filter(s => s.t === 'q'); }
 
-    /* ============================================================
-       PROGRESS
-       ============================================================ */
     function getProgress() {
       const qscreens = questionScreens();
       const screen = st.screens[st.idx];
@@ -646,9 +565,6 @@
       return { pct: Math.max(0, pct), qNum, total: qscreens.length };
     }
 
-    /* ============================================================
-       SAVE / LOAD
-       ============================================================ */
     function save() {
       try {
         const current = st.screens[st.idx];
@@ -682,9 +598,6 @@
       } catch(e) {}
     }
 
-    /* ============================================================
-       PROFILE CALCULATION
-       ============================================================ */
     function calcProfile() {
       const a  = st.answers;
       const tags = [];
@@ -708,9 +621,6 @@
       return tags.slice(0, 3).join(' · ');
     }
 
-    /* ============================================================
-       SUBMIT
-       ============================================================ */
     function downloadJSON() {
       const data = { version:3, timestamp:new Date().toISOString(), survey_version:'v3-full', answers:st.answers };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type:'application/json' });
@@ -727,9 +637,6 @@
       window.location.href = 'mailto:hello@maulya.in?subject=Maulya%20Survey%20Response&body=' + encodeURIComponent(body);
     }
 
-    /* ============================================================
-       SHEET SUBMISSION
-       ============================================================ */
     function getQueryParam(key) {
       try { return new URLSearchParams(window.location.search).get(key) || ''; } catch(e) { return ''; }
     }
@@ -751,9 +658,6 @@
 
       let retried = false;
       function attempt() {
-        // Use text/plain to avoid CORS preflight — Apps Script receives body
-        // in e.postData.contents and parses JSON server-side. application/json
-        // triggers an OPTIONS preflight that Apps Script does not handle.
         fetch(APPS_SCRIPT_URL, {
           method:  'POST',
           headers: { 'Content-Type': 'text/plain' },
@@ -769,9 +673,6 @@
       attempt();
     }
 
-    /* ============================================================
-       SERVER SUBMISSION (only while sendTo is "server")
-       ============================================================ */
     function ea() { return window.MaulyaEA || null; }
     function toServer() { const e = ea(); return !!(e && e.sendTo() === 'server'); }
     function eaCount(ev) { try { if (toServer()) ea().count(ev); } catch (e) {} }
@@ -794,7 +695,6 @@
         .catch(() => onStatus('error'));
     }
 
-    // Leaving part-way: the answers so far, once per visit, with completed:false (never more than once).
     function sendPartial() {
       try {
         if (!toServer() || st.partialSent || st.completedSent) return;
@@ -812,9 +712,6 @@
       eaCount('site_survey_started');
     }
 
-    /* ============================================================
-       NAVIGATION
-       ============================================================ */
     function goTo(newIdx, dir) {
       if (st.transitioning) return;
       if (newIdx < 0 || newIdx >= st.screens.length) return;
@@ -827,7 +724,6 @@
 
     function goNext() {
       const screen = st.screens[st.idx];
-      // For text questions, check if required
       if (screen.t === 'q' && screen.q.t === 'x' && screen.q.req) {
         const ta = document.querySelector('.sv-textarea');
         if (ta && ta.value.trim().length < 2) { ta.focus(); return; }
@@ -847,7 +743,6 @@
       clearTimeout(st.autoTimer);
       countStarted();
       st.answers[qId] = val;
-      // Update selection UI
       document.querySelectorAll('.sv-option').forEach(o => {
         o.classList.toggle('sv-option--sel', o.dataset.val === val);
       });
@@ -863,9 +758,6 @@
       if (idx !== undefined) goTo(idx, -1);
     }
 
-    /* ============================================================
-       UPDATE TOP / BOTTOM BARS
-       ============================================================ */
     function updateBars(screen) {
       const back    = document.getElementById('sv-back');
       const fill    = document.getElementById('sv-fill');
@@ -874,11 +766,9 @@
       const nextBtn = document.getElementById('sv-next');
       const skipBtn = document.getElementById('sv-skip');
 
-      // Back button: hide on intro, resume, done screens
       const hideBack = screen.t === 'intro' || screen.t === 'done';
       back.hidden = hideBack;
 
-      // Progress
       const { pct, qNum, total } = getProgress();
       fill.style.width = pct + '%';
       if (screen.t === 'q') {
@@ -892,7 +782,6 @@
         secLbl.textContent = ''; qLbl.textContent = '';
       }
 
-      // Bottom bar
       const isText   = screen.t === 'q' && screen.q.t === 'x';
       const isReview = screen.t === 'review';
       nextBtn.style.display = (isText || isReview) ? '' : 'none';
@@ -901,9 +790,6 @@
       else if (isText) nextBtn.textContent = 'Continue →';
     }
 
-    /* ============================================================
-       CARD BUILDERS
-       ============================================================ */
     function buildIntroCard() {
       const saved = load();
       const hasProgress = saved && Object.keys(saved.answers || {}).length > 0;
@@ -1020,9 +906,6 @@
         </div>`;
     }
 
-    /* ============================================================
-       RENDER ENGINE
-       ============================================================ */
     function render(dir) {
       const stage  = document.getElementById('sv-stage');
       const screen = st.screens[st.idx];
@@ -1034,12 +917,10 @@
       else if (screen.t === 'review') html = buildReviewCard();
       else if (screen.t === 'done')   html = buildDoneCard();
 
-      // Wrap in card div
       const card = document.createElement('div');
       card.className = 'sv-card';
       card.innerHTML = `<div class="sv-card__inner">${html}</div>`;
 
-      // Animate old card out
       const old = stage.querySelector('.sv-card');
       if (old) {
         st.transitioning = true;
@@ -1047,7 +928,6 @@
         setTimeout(() => {
           old.remove();
           st.transitioning = false;
-          // Animate new card in
           card.classList.add(dir >= 0 ? 'sv-card--in-r' : 'sv-card--in-l');
           stage.appendChild(card);
           updateBars(screen);
@@ -1061,15 +941,10 @@
       }
     }
 
-    /* ============================================================
-       EVENT ATTACHMENT
-       ============================================================ */
     function attachEvents(card, screen) {
-      // Intro
       card.querySelector('#sv-start')?.addEventListener('click', () => goTo(st.idx + 1, 1));
       card.querySelector('#sv-resume-btn')?.addEventListener('click', resumeFromSaved);
 
-      // Chapter: tap anywhere to advance (after 0.5s debounce)
       if (screen.t === 'chapter') {
         let chapterTimer = setTimeout(() => {}, 600);
         card.addEventListener('click', () => {
@@ -1078,7 +953,6 @@
         });
       }
 
-      // Question: single-choice options
       card.querySelectorAll('.sv-option[data-qid]').forEach(btn => {
         btn.addEventListener('click', () => {
           const qid = btn.dataset.qid;
@@ -1087,7 +961,6 @@
         });
       });
 
-      // Question: textarea
       const ta = card.querySelector('.sv-textarea');
       if (ta) {
         ta.value = st.answers[screen.q?.id] || '';
@@ -1096,28 +969,23 @@
           if (screen.q) st.answers[screen.q.id] = ta.value;
           save();
         });
-        // Keep input visible above keyboard on iOS
         ta.addEventListener('focus', () => {
           setTimeout(() => ta.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 300);
         });
       }
 
-      // Review: edit buttons
       card.querySelectorAll('.sv-review-item__edit').forEach(btn => {
         btn.addEventListener('click', () => jumpToQuestion(btn.dataset.edit));
       });
 
-      // Done: download / mail / expand
       card.querySelector('#sv-dl-json')?.addEventListener('click', downloadJSON);
       card.querySelector('#sv-mail-btn')?.addEventListener('click', sendMail);
 
-      // Done: sendTo "server": send to Maulya's server (and not to the Sheet)
       if (screen.t === 'done' && toServer()) {
         if (!st.doneCounted) { st.doneCounted = true; eaCount('site_survey_done'); }
         runServerSubmit(card);
       }
 
-      // Done: auto-submit to Google Sheet (sendTo "sheet", the default: exactly as before)
       if (screen.t === 'done' && !toServer()) {
         const statusEl = card.querySelector('#sv-submit-status');
         clearSaved();
@@ -1151,7 +1019,6 @@
           statusEl.className = 'sv-submit-status sv-submit-status--ok';
           statusEl.textContent = 'Submitted ✅';
         } else {
-          // no answer is lost silently: they are still saved on this device and still in the page
           if (titleEl) titleEl.textContent = 'Your answers are not sent yet.';
           statusEl.className = 'sv-submit-status sv-submit-status--error';
           statusEl.innerHTML = 'Not sent. Your answers are still on this screen. Please try again. <button id="sv-retry">Try again</button> <button id="sv-dl-fallback">Download JSON instead</button>';
@@ -1161,9 +1028,6 @@
       });
     }
 
-    /* ============================================================
-       RESUME
-       ============================================================ */
     function resumeFromSaved() {
       const saved = load();
       if (!saved) { goTo(1, 1); return; }
@@ -1180,9 +1044,6 @@
       render(1);
     }
 
-    /* ============================================================
-       SWIPE / TOUCH
-       ============================================================ */
     function initSwipe() {
       const stage = document.getElementById('sv-stage');
       stage.addEventListener('pointerdown', e => {
@@ -1195,22 +1056,17 @@
         if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 44) {
           const screen = st.screens[st.idx];
           if (dx < 0) {
-            // swipe left = next (only if question answered or text or chapter)
             if (screen.t === 'chapter' || screen.t === 'intro') { goNext(); return; }
             if (screen.t === 'q') {
               if (screen.q.t === 'x' || st.answers[screen.q.id]) goNext();
             }
           } else {
-            // swipe right = back
             goBack();
           }
         }
       }, { passive: true });
     }
 
-    /* ============================================================
-       KEYBOARD
-       ============================================================ */
     function handleKey(e) {
       const screen = st.screens[st.idx];
       if (e.key === 'ArrowRight' || (e.key === 'Enter' && screen.t === 'chapter')) {
@@ -1218,7 +1074,6 @@
       } else if (e.key === 'ArrowLeft') {
         goBack();
       } else if (e.key === 'Enter' && screen.t === 'q' && screen.q.t === 's') {
-        // Enter on single-choice: submit selected
         const ans = st.answers[screen.q.id];
         if (ans) goNext();
       } else if ((e.key === '1'||e.key==='2'||e.key==='3'||e.key==='4') && screen.t === 'q' && screen.q.t === 's') {
@@ -1230,11 +1085,7 @@
       }
     }
 
-    /* ============================================================
-       INIT
-       ============================================================ */
     function init() {
-      // iOS --vh fix
       const setVH = () => document.documentElement.style.setProperty('--vh', window.innerHeight * 0.01 + 'px');
       window.addEventListener('resize', setVH, { passive: true });
       window.addEventListener('orientationchange', () => setTimeout(setVH, 100));
@@ -1248,31 +1099,25 @@
         history.replaceState({}, '', canonicalUrl);
       }
 
-      // Build screens
       st.screens = buildScreens();
       rebuildQIdxMap();
 
-      // Global nav buttons
       document.getElementById('sv-back').addEventListener('click', goBack);
       document.getElementById('sv-next').addEventListener('click', goNext);
       document.getElementById('sv-skip').addEventListener('click', skipQuestion);
 
-      // Keyboard
       document.addEventListener('keydown', handleKey);
 
-      // Leaving part-way (sendTo "server" only): the answers so far, once
       window.addEventListener('pagehide', sendPartial);
 
-      // Swipe
       initSwipe();
 
-      // Render intro
       render(1);
     }
 
     document.addEventListener('DOMContentLoaded', init);
   })();
   </script>
-  <script src="/assets/visit.js?v=my2t1bgu" id="ea-visit" defer data-api-base="https://app.maulya.in" data-send-to="server" data-event="site_survey_view"></script>
+  <script src="/assets/visit.js?v=my52ymt5" id="ea-visit" defer data-api-base="https://app.maulya.in" data-send-to="server" data-event="site_survey_view"></script>
 </body>
 </html>

@@ -1,6 +1,3 @@
-/* Maulya loader (approved 2026-09-25): keyframes for Drop + Settle, one line per step.
- * Rules and timing: animation/maulya-loader.css. Percentages are of --mly-loader-cycle (default 4.7s).
- */
 @keyframes mly-ds-bottom-group {
   0% { transform: translate(0px, -259px) scale(0.55, 0.55); }
   26.596% { transform: translate(0px, -259px) scale(0.55, 0.55); }

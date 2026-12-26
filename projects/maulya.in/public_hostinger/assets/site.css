@@ -1,6 +1,3 @@
-/* maulya.in, Nov 2026 (MLP/ARK-668). Built in the app's own language (docs/design/MAULYA_DESIGN_LANGUAGE.md in the app
-   repo): the body is green, the face is white, gold is the one action, figures read like readouts, motion only shows a
-   change. Sizes are for older eyes: body text 18 px, nothing under 15 px. */
 
 @font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 400; font-display: swap;
   src: url("/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2") format("woff2"); }
@@ -19,9 +16,9 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --font: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --wrap: 1200px;
-  --s-small: 0.9375rem; /* 15 */
-  --s-body: 1.125rem;   /* 18 */
-  --s-large: 1.3125rem; /* 21 */
+  --s-small: 0.9375rem;
+  --s-body: 1.125rem;
+  --s-large: 1.3125rem;
   --s-h3: 1.375rem; --s-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.375rem); --s-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
 }
 
@@ -47,7 +44,6 @@ p { margin: 0 0 1em; }
   border-radius: var(--radius); z-index: 100; font-weight: 700; }
 .skip:focus { top: 8px; }
 
-/* Buttons: gold is the one action; the rest are green outlines or plain links. No arrows. */
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 20px;
   border-radius: var(--radius); font-weight: 700; font-size: 1.0625rem; text-decoration: none; border: 1px solid transparent;
   line-height: 1.2; text-align: center; cursor: pointer; font-family: inherit; }
@@ -62,7 +58,6 @@ p { margin: 0 0 1em; }
 .on-body :focus-visible { box-shadow: 0 0 0 2px #094030, 0 0 0 4px #da9f34; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 28px; }
 
-/* Header */
 .top { background: var(--face); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
 .top-row { display: flex; align-items: center; gap: 24px; min-height: 72px; }
 .brand { display: inline-flex; align-items: center; flex: none; min-height: 48px; }
@@ -89,7 +84,6 @@ p { margin: 0 0 1em; }
   .nav-actions { flex-direction: column; align-items: stretch; }
 }
 @media (min-width: 981px) { .nav-panel { display: flex !important; } }
-/* MLP/ARK-1929: with the Tools link the header has six links; between 981 and 1180 px they sit closer so the row stays one row. */
 @media (min-width: 981px) and (max-width: 1180px) {
   .top-row { gap: 12px; }
   .nav-panel { gap: 8px; }
@@ -99,7 +93,6 @@ p { margin: 0 0 1em; }
   .nav-actions .btn { padding-left: 12px; padding-right: 12px; white-space: nowrap; }
 }
 
-/* Sections */
 .section { padding: clamp(56px, 7vw, 104px) 0; }
 .section:not(.face) + .section:not(.face) { padding-top: 0; }
 .section.face { background: var(--face); border-block: 1px solid var(--line); }
@@ -110,12 +103,10 @@ p { margin: 0 0 1em; }
   padding-left: 12px; border-left: 3px solid var(--gold); }
 .on-body .kicker { color: var(--on-body); }
 
-/* The body band: green, like the app's rail */
 .on-body { background: var(--body); color: var(--on-body); }
 .on-body a:not(.btn) { color: var(--on-body); }
 .on-body .muted, .on-body .lead { color: var(--on-body-quiet); }
 
-/* Hero: the words, then the app itself straddling the green band's edge */
 .hero { padding: clamp(48px, 6vw, 88px) 0 0; overflow: hidden; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 56px; }
 .hero h1 { max-width: 15ch; margin: 0; }
@@ -137,7 +128,6 @@ p { margin: 0 0 1em; }
   .hero-copy > .hero-side { grid-column: 2; }
 }
 
-/* Frames for the app's pictures: flat, nearly square, a hairline edge */
 .frame-desk { background: var(--face); border: 1px solid var(--line-strong); border-radius: var(--radius-face); overflow: hidden; }
 .frame-desk::before { content: ""; display: block; height: 28px; background: #eef1ef; border-bottom: 1px solid var(--line);
   background-image: radial-gradient(circle at 14px 14px, #c9d1cc 4px, transparent 5px), radial-gradient(circle at 30px 14px, #c9d1cc 4px, transparent 5px), radial-gradient(circle at 46px 14px, #c9d1cc 4px, transparent 5px); }
@@ -150,7 +140,6 @@ figcaption { font-size: var(--s-small); color: var(--muted); margin-top: 12px; }
   background: var(--tint-wait); color: var(--wait); border: 1px solid #ecd9b8; vertical-align: middle; }
 .tag-green { background: var(--tint-green); color: var(--done); border-color: #cfe0d5; }
 
-/* The before: five places a file lives today */
 .scatter { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border: solid var(--line); border-width: 1px 0 0 1px;
   background: var(--face); }
 .scatter li { list-style: none; padding: 22px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -164,7 +153,6 @@ figcaption { font-size: var(--s-small); color: var(--muted); margin-top: 12px; }
 .equals { width: 44px; height: 30px; flex: none; }
 .equals rect { fill: var(--gold); transition: transform 600ms var(--ease); transform-box: fill-box; transform-origin: center; }
 
-/* The scale: how a file moves (the app's own seven places) */
 .scale { background: var(--face); border: 1px solid var(--line); }
 .scale-rule { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); margin: 0; padding: 28px 24px 0; list-style: none; }
 .scale-rule::before { content: ""; position: absolute; left: 24px; right: 24px; top: 45px; height: 2px; background: var(--line-strong); }
@@ -198,7 +186,6 @@ figcaption { font-size: var(--s-small); color: var(--muted); margin-top: 12px; }
   .scale-panel { grid-template-columns: 1fr; padding: 24px 16px; }
 }
 
-/* Feature rows: copy beside a picture */
 .feature { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
 .feature + .feature { margin-top: clamp(56px, 7vw, 96px); }
 .feature.flip > :first-child { order: 2; }
@@ -213,13 +200,11 @@ figcaption { font-size: var(--s-small); color: var(--muted); margin-top: 12px; }
   .feature.flip > :first-child { order: 0; }
 }
 
-/* Readouts (figures like the app's) */
 .readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: solid var(--line); border-width: 1px 0 0 1px; background: var(--face); }
 .readout { padding: 20px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .readout b { display: block; font-size: 2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .readout span { color: var(--muted); font-size: var(--s-small); }
 
-/* Jobs */
 .jobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; border-top: 1px solid var(--line); }
 @media (max-width: 900px) { .jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .jobs { grid-template-columns: 1fr; } }
@@ -230,13 +215,11 @@ figcaption { font-size: var(--s-small); color: var(--muted); margin-top: 12px; }
 .job-full { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 40px; padding: 40px 0; border-top: 1px solid var(--line); align-items: start; }
 @media (max-width: 860px) { .job-full { grid-template-columns: 1fr; } }
 
-/* Not this */
 .boundary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border: solid var(--line); border-width: 1px 0 0 1px; background: var(--face); }
 .boundary div { padding: 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .boundary h3 { font-size: 1.1875rem; }
 .boundary p { color: var(--muted); margin: 0; }
 
-/* Plans */
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); border: solid var(--line); border-width: 1px 0 0 1px; background: var(--face); }
 .plan { padding: 28px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
 .plan h3 { margin: 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -247,7 +230,7 @@ figcaption { font-size: var(--s-small); color: var(--muted); margin-top: 12px; }
 .facts li { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; }
 .facts li b { font-variant-numeric: tabular-nums; text-align: right; }
 .feature .facts li { padding: 14px 0; }
-.facts li > a { display: flex; align-items: center; min-height: 44px; margin: -8px 0; } /* the 404's links: whole-row targets */
+.facts li > a { display: flex; align-items: center; min-height: 44px; margin: -8px 0; }
 .feature .facts li::before { content: none; }
 table { border-collapse: collapse; width: 100%; font-size: 1rem; }
 th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -255,19 +238,16 @@ thead th { border-bottom: 2px solid var(--green); font-size: var(--s-small); col
 .table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--face); }
 .table-wrap table { min-width: 560px; }
 
-/* Notes */
 .note { padding: 20px 24px; background: var(--tint-wait); border-left: 4px solid var(--wait); margin: 24px 0; }
 .note.green { background: var(--tint-green); border-left-color: var(--done); }
 .note.late { background: var(--tint-late); border-left-color: var(--late); }
 .note > :last-child { margin-bottom: 0; }
 .note p { max-width: 75ch; }
 
-/* Closing band */
 .closing { padding: clamp(56px, 7vw, 96px) 0; }
 .closing h2 { max-width: 22ch; }
 .closing .lead { max-width: 52ch; }
 
-/* Steps on /start/ (real steps, in order) */
 .steps { counter-reset: step; list-style: none; margin: 0; padding: 0; }
 .steps > li { counter-increment: step; position: relative; padding: 0 0 32px 64px; }
 .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
@@ -275,7 +255,6 @@ thead th { border-bottom: 2px solid var(--green); font-size: var(--s-small); col
 .steps > li:not(:last-child)::after { content: ""; position: absolute; left: 19px; top: 44px; bottom: 4px; width: 2px; background: var(--line-strong); }
 .steps h3 { font-size: 1.25rem; margin-bottom: 4px; padding-top: 6px; }
 
-/* Plain prose pages (privacy, terms, about) */
 .prose { max-width: 760px; }
 .prose h2 { font-size: 1.625rem; margin-top: 1.8em; }
 .prose h3 { font-size: 1.25rem; margin-top: 1.4em; }
@@ -286,14 +265,12 @@ thead th { border-bottom: 2px solid var(--green); font-size: var(--s-small); col
 .page-head .lead { max-width: 52ch; color: var(--muted); }
 .on-body.page-head .lead { color: var(--on-body-quiet); }
 
-/* Founders */
 .founders { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; }
 .founder { background: var(--face); border: 1px solid var(--line); display: grid; grid-template-columns: 140px 1fr; gap: 20px; padding: 20px; align-items: start; }
 .founder img { width: 140px; height: 170px; object-fit: cover; object-position: 50% 0; border-radius: var(--radius-face); }
 .founder .creds { font-size: var(--s-small); color: var(--muted); }
 @media (max-width: 480px) { .founder { grid-template-columns: 1fr; } .founder img { width: 100%; height: 260px; } }
 
-/* Footer */
 .foot { background: var(--body); color: var(--on-body); padding: 56px 0 28px; margin-top: 0; border-top: 1px solid #1f5a49; }
 .foot a { color: var(--on-body); text-decoration: none; }
 .foot a:hover { text-decoration: underline; }
@@ -310,7 +287,6 @@ thead th { border-bottom: 2px solid var(--green); font-size: var(--s-small); col
 @media (max-width: 860px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-brand { grid-column: 1 / -1; } }
 @media (max-width: 420px) { .foot-grid { grid-template-columns: 1fr; } }
 
-/* ---------- Blog ---------- */
 .blog-tools { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 28px; }
 .search { position: relative; max-width: 560px; }
 .search input { width: 100%; min-height: 52px; padding: 12px 16px; font: inherit; font-size: 1.0625rem; color: var(--text);
@@ -418,7 +394,6 @@ thead th { border-bottom: 2px solid var(--green); font-size: var(--s-small); col
 .related { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-top: 16px; }
 .draft-banner { background: var(--tint-wait); border-bottom: 1px solid #ecd9b8; color: var(--wait); font-weight: 700; padding: 10px 0; font-size: 1rem; }
 
-/* 404 */
 .lost { min-height: 50vh; display: grid; align-content: center; }
 
 @media print {
@@ -438,12 +413,10 @@ thead th { border-bottom: 2px solid var(--green); font-size: var(--s-small); col
 .minute .at-glance { padding: 0; }
 .at-glance li { margin: 0 !important; }
 
-/* MLP/ARK-683: "Applications are closed" in place of the gold button (earlyAccess.open: false) */
 .btn-closed { display: inline-block; padding: 12px 20px; border: 2px dashed currentColor; border-radius: 10px; font-weight: 700; opacity: .85; }
 .foot .btn-closed { padding: 0; border: 0; opacity: .85; font-weight: 400; }
 
-/* MLP/ARK-693: who built it (Home), and what happens after applying (Home's closing) */
-.maker { max-width: 860px; } /* MLP/SRK-99: no founder photo or name outside About */
+.maker { max-width: 860px; }
 .maker h2 { margin-bottom: 12px; }
 .after-apply { list-style: none; counter-reset: aa; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
   margin: 32px 0 0; padding: 0; max-width: 960px; border-top: 1px solid #1f5a49; }
@@ -453,8 +426,6 @@ thead th { border-bottom: 2px solid var(--green); font-size: var(--s-small); col
 .after-apply b { color: var(--on-body); }
 @media (max-width: 760px) { .after-apply { grid-template-columns: 1fr; } .after-apply li { padding: 16px 0 0 48px; position: relative; } .after-apply li::before { position: absolute; left: 0; top: 16px; } }
 
-/* MLP/ARK-719: the early-access application (now /early-access/, MLP/SRK-99). Same look as the rest: gold is the one action, answer
-   buttons are the blog chips' shape at 48 px, the reply under an answer is the site's green note. Phone first. */
 html:not(.js) .apply { display: none; }
 .apply[hidden], .apply-done[hidden], .other[hidden] { display: none; }
 .apply, .apply-done { max-width: 760px; }
@@ -512,8 +483,6 @@ textarea.field { min-height: 132px; resize: vertical; line-height: 1.5; }
 .apply-done:focus { outline: none; }
 .apply-done:focus-visible { box-shadow: var(--focus); }
 
-/* MLP/SRK-99: the form is at /early-access/ now: the start line and the "why it is free" paragraph under the intro, a visible hint
-   under a question, and the list of what is still missing (each item a link, 44 px tall) */
 .apply-start { margin-top: 20px; font-size: 1.125rem; }
 .on-body .apply-start { color: var(--on-body); }
 .apply-why { margin-top: 12px; }
@@ -523,21 +492,14 @@ textarea.field { min-height: 132px; resize: vertical; line-height: 1.5; }
 .apply-need li { margin: 0; }
 .apply-need a { display: inline-block; padding: 12px 0; min-height: 44px; line-height: 1.35; }
 
-/* MLP/SRK-99 addendum 1: the hidden trap field "website": off screen, out of the Tab order and aria-hidden (a person never sees or reaches it) */
 .hp { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
 
-/* MLP/ARK-1847: the launch switch on /early-access/apply/. With JavaScript the page asks Maulya's server whether early access is open
-   (apply.js); until it answers (never more than 6 seconds) the form waits. Without JavaScript the form is simply there. */
 .apply-door .door-wait { display: none; }
 .js .apply-door[data-state="checking"] .door-wait { display: block; margin: 0; padding: 32px 0; }
 .js .apply-door[data-state="checking"] > form, .js .apply-door[data-state="checking"] > .apply-done { display: none; }
 .apply-door[data-state="closed"] > form, .apply-door[data-state="closed"] > .apply-done { display: none; }
 body.door-closed .page-head .lead, body.door-closed .page-head .apply-intro { display: none; }
 
-/* MLP/ARK-1941 (Sat 19 Dec 2026, the launch patch): the early-access band's offer box and "What your office gets" (its four ticks, drawn
-   like the feature lists' ticks), and Home's "Free tools for valuers" band.
-   MLP/ARK-1943 (Stage 1 as revised 13:2x): the four ticks in a panel beside the band's words (below on a phone), the trial line under the
-   buttons; the slideshow's controls left for Stage 2. */
 .ea-top { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); gap: 48px; align-items: start; }
 .page-head .ea-h1 { max-width: 24ch; }
 .ea-offer { margin: 24px 0 0; padding: 16px 20px; border: 1px solid var(--gold); border-left-width: 4px; max-width: 60ch; }
@@ -555,12 +517,9 @@ body.door-closed .page-head .lead, body.door-closed .page-head .apply-intro { di
 .home-tool { background: var(--face); border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; align-items: flex-start; }
 .home-tool h3 { margin-bottom: 8px; }
 .home-tool p { color: var(--muted); flex: 1; }
-/* MLP/ARK-1943 (Shrinivas, Sat 19 Dec 2026 13:36): Home's hero phone looks like a real phone: a thin dark bezel and rounded corners in
-   step with its size (it is 108 to 280 px wide), at every screen size. Only the hero's phone; the screen picture itself is unchanged. */
 .hero-stage .frame-phone { background: #0b0f0e; padding: clamp(3px, 0.45vw, 5px); border: 1px solid #2b3330; border-radius: clamp(17px, 3.4vw, 42px);
   box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 12px 32px rgba(0,0,0,.28); }
 .hero-stage .frame-phone img { border-radius: clamp(14px, 3vw, 37px); }
-/* MLP/ARK-1941 (Stage 2, brought from e626f26 by MLP/ARK-2107): the Product page's slideshow controls (site.js). */
 .scale-ctrl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 16px 24px; border-top: 1px solid var(--line); }
 .scale-ctrl .btn { min-width: 112px; }
 .scale-ctrl[hidden], .scale-ctrl [data-scale-pause][hidden] { display: none; }

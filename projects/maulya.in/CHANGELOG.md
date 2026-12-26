@@ -1,5 +1,12 @@
 # Changelog - maulya.in
 
+## [2026-12-27] - The picture for office staff, no notes of ours in the built files, and the 24 older articles (MLP/ARK-2145, package E15 part 1, Lane LW; not uploaded)
+- Branch `mlp/ark/2145-lw-site`, from `6343f13` (the build of 25 Dec), with `mlp/ark/2145-lw-office-picture`, `mlp/ark/2145-lw-no-notes` and `mlp/ark/2145-lw-older-articles` (`git cherry-pick -x`). Its zip replaces both zips of 25 Dec.
+- **Picture for office staff** (`desk-home-office-staff`, on Who it's for): the sample rows that asked office staff to approve a report are out, because the app gives office staff no such row. Its alt text names what is on it now.
+- **Our notes** (task numbers, who decided what) are taken out of every built script, style and page by `build/strip-notes.mjs`, the last step of the build; the sources keep them. The build stops if one is left. New check: `build/tools/notes-check.mjs`.
+- **The 24 older articles** say what Maulya does today; "being built", "under development" and "MVP" are out. All 24 stay "Draft for Review", so none is on the site. The new words are provisional, for Shrinivas's yes.
+- No price, limit, form or sending code changed.
+
 ## [2026-12-25] - True sentences, the eight posts, stage pictures and "Book a demo" (MLP/ARK-2107, wave A package A12, Lane LW; not uploaded)
 - Branch `maulya-site/2026-12-25-a12`, from `1bf2094` (the Blog link off), with the form tracker (`fbb08f8`, `f6cc08e`, `d027a5d`, `17109fb`; `git cherry-pick -x`) and the slideshow and the survey page's plain words of `e626f26`. This zip replaces the tracker's own zip of 19 Dec.
 - **Sixteen sentences** on Home, Product and Who it's for that the app no longer matches, read against Deploy 23's block `80cc8d833` and compared with production `bad7de5c5`. The new words are provisional, for the founders. "Nobody approves their own report" is unchanged (question 48).

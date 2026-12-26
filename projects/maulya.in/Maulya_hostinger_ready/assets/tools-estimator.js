@@ -1,6 +1,3 @@
-// maulya.in, Tools (MLP/ARK-1929): /tools/, the property value estimator's moves. The sums are tools-core.js's (loaded first); this file only
-// keeps what is typed in the page's memory and shows it. Nothing typed is sent, kept or put in the address: no network call, no storage.
-// A figure typed stays exactly as typed, in the unit it was typed in; the other box shows it converted (Shrinivas's ruling: 40 ft stays 40 ft).
 (function () {
   "use strict";
   var T = window.MaulyaTools, root = document.querySelector("[data-estimator]");
@@ -13,7 +10,6 @@
   var s = T.emptyState();
 
   function set(el, text) { if (el && el.textContent !== text) el.textContent = text; }
-  // an input shows what its state says, unless the person is typing in it right now
   function setVal(el, v) { if (el && el.value !== v && document.activeElement !== el) el.value = v; }
   function sync(box, tpl, n, fn) {
     while (box.children.length < n) box.appendChild(tpl.content.firstElementChild.cloneNode(true));
@@ -87,7 +83,6 @@
     announce(v, now);
   }
 
-  // --- what is typed goes into the state, in the unit it was typed in ---
   function place(el) { var c = el.closest("[data-floor], [data-amenity]"); return c ? Array.prototype.indexOf.call(c.parentNode.children, c) : -1; }
   function take(el) {
     var f = el.getAttribute("data-f"), v = T.estimate(s, thisYear), val = el.value, i = place(el);
@@ -123,7 +118,6 @@
       var card = b.closest("[data-floor], [data-amenity]"), isFloor = card.hasAttribute("data-floor");
       i = Array.prototype.indexOf.call(card.parentNode.children, card);
       (isFloor ? s.floors : s.amenities).splice(i, 1); render(false);
-      // the card that took its place has the next Remove button; with none left, the "add" button is the next stop
       var box = isFloor ? floorsEl : amenEl, next = box.children[i] || box.children[i - 1];
       (next ? $("[data-remove]", next) : $(isFloor ? "[data-add-floor]" : "[data-add-amenity]")).focus();
     } else if (b.hasAttribute("data-clear")) {
@@ -134,7 +128,6 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     s.calculated = true; render(true);
-    // on a phone the value sits below the form: bring it into view when it is not
     var a = $(".tl-aside"), r = a.getBoundingClientRect();
     if (r.top > window.innerHeight * 0.85 || r.bottom < 0) {
       var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;

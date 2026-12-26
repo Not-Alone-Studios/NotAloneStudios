@@ -1,26 +1,17 @@
-// maulya.in (MLP/ARK-668): the menu on small screens, the file scale, the blog's search and categories, the article's
-// contents. Everything works without this file; it only adds the moves. Motion only shows a change.
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  // MLP/ARK-1939 (LW's ARK-1917 note 1): the shared link's tag from any first page. Home, the Tools pages and the other pages do not
-  // load visit.js, so a visitor who lands on one of them with ?src= would lose the tag by the time the form counts. When this page's
-  // address carries a non-empty ?src= and the visit has not begun (no visit id and no tag kept in this tab), the tag is kept in
-  // sessionStorage under visit.js's own key, mapped as visit.js's srcOf() maps it ("wa", "dm", "mail", "tools"; any other value,
-  // capitals included, "other"). Nothing else: no count, no request, never a cookie, never localStorage, nothing kept when the address
-  // has no ?src=. visit.js then reads the kept tag (its src()) and every later count and the application carry it.
   try {
     var tagM = /[?&]src=([^&#]*)/.exec(location.search), tagV = "";
     if (tagM) { try { tagV = decodeURIComponent(tagM[1].replace(/\+/g, " ")); } catch (x) { tagV = tagM[1]; } }
-    tagV = tagV.toLowerCase(); // MLP/ARK-1952, answer 28 (b): as visit.js srcOf(), ?src=WA is wa
+    tagV = tagV.toLowerCase();
     if (tagV && sessionStorage.getItem("maulya_visit_src") === null && !sessionStorage.getItem("maulya_visit")) {
       sessionStorage.setItem("maulya_visit_src", tagV === "wa" || tagV === "dm" || tagV === "mail" || tagV === "tools" ? tagV : "other");
     }
-  } catch (e) { /* no sessionStorage: the tag is not kept; nothing shows */ }
+  } catch (e) {   }
 
-  // The menu
   var btn = $(".menu-btn"), panel = $("#site-nav");
   if (btn && panel) {
     btn.addEventListener("click", function () {
@@ -34,7 +25,6 @@
     });
   }
 
-  // The scale: one file's seven places (tabs, arrow keys move between them)
   $$("[data-scale]").forEach(function (scale) {
     var tabs = $$("[role=tab]", scale), panels = $$("[role=tabpanel]", scale), rule = $(".scale-rule", scale);
     function pick(i, focus) {
@@ -65,11 +55,6 @@
     slideshow(scale, tabs, pick);
   });
 
-  // MLP/ARK-1941 (Sat 19 Dec 2026, the launch patch part 3): the scale moves on by itself, one place every 7 seconds, from New to Handed
-  // over, once (it stops at Handed over). It waits until it is on the screen, and pauses while it is off it, while the mouse is over it,
-  // while a finger is on it, and while anything inside it has focus. A click or a swipe inside it, or an arrow key on its names, stops it
-  // for good; so does Pause, shown only while it plays. With "reduce motion" on it never moves by itself; Previous, Next, swipe and the
-  // names always work. While it plays the spoken line is quiet; once stopped, each move says "4 of 7, Reporting".
   function slideshow(scale, tabs, pick) {
     var ctrl = $("[data-scale-ctrl]", scale), say = $("[data-scale-say]", scale);
     var prev = $("[data-scale-prev]", scale), next = $("[data-scale-next]", scale), pause = $("[data-scale-pause]", scale);
@@ -141,9 +126,6 @@
     }, { threshold: [0, 0.25, 0.5] }).observe(scale);
   }
 
-  // MLP/ARK-693: how a file moves. The step being read (the one crossing the middle of the screen) moves the file card:
-  // its place, its last line and its next step, and the line fills to that step's dot. Each step comes in once when it
-  // is reached, unless the reader asks for less motion: then the list simply stands, and the card still follows.
   $$("[data-journey]").forEach(function (j) {
     var steps = $$(".journey-step", j), list = $(".journey-steps", j), card = $("[data-journey-card]", j);
     if (!steps.length || !card) return;
@@ -178,7 +160,6 @@
     steps.forEach(function (s) { mid.observe(s); });
   });
 
-  // The equals mark: drawn tilted, it levels once when the finalising step is shown (the app's one bold moment)
   var style = document.createElement("style");
   style.textContent = "[data-equals] rect:first-child{transform:rotate(-8deg) translateY(-2px)}[data-equals] rect:last-child{transform:rotate(6deg) translateY(2px)}[data-equals].level rect{transform:none}";
   document.head.appendChild(style);
@@ -189,7 +170,6 @@
     $$("[data-equals]:not([role=tabpanel] [data-equals])").forEach(function (el) { io.observe(el); });
   } else $$("[data-equals]").forEach(function (el) { el.classList.add("level"); });
 
-  // The blog's index: search on the page and categories (no server)
   var list = $("[data-posts]");
   if (list) {
     var q = $("#post-search"), chips = $$(".chip[data-cat]"), cards = $$(".post-card", list), none = $(".blog-empty-search"), live = $("#post-count");
@@ -214,7 +194,6 @@
     apply();
   }
 
-  // The article: where you are in the contents; checklists count what is ticked (kept on this page only)
   var toc = $$(".toc a");
   if (toc.length && "IntersectionObserver" in window) {
     var map = {};

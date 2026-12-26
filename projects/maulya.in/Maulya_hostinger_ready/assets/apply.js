@@ -1,35 +1,15 @@
-// maulya.in (MLP/ARK-719; MLP/SRK-99 addenda 1 and 2): the early-access application page (/early-access/apply/). The words are in
-// src/pages/early-access-apply.mjs and arrive as JSON in #apply-data: this file holds the behaviour only.
-//  - an answer button is a real <button aria-pressed>; the reply to it appears under the question in a role="status" box
-//  - "Send my application" stays off (aria-disabled, so a keyboard can still reach it and ask what is missing) until every
-//    question marked * is answered and the consent box is ticked, and the page says which are still needed. Pressed
-//    half-done it sends nothing and lists what is missing, each item a link to its question
-//  - WHERE THE ANSWERS GO (MLP/SRK-122): only to Maulya's server, POST {apiBase}/api/v3/public/early-access/applications, the contract's
-//    keys and values: {"visit","answers":{...},"consent":true,"website":""}. 201 -> the confirmation; 422 early_access.missing -> the
-//    missing questions as links; 429 -> the server's message; a network error or 5xx -> "Not sent...". The address is built in
-//    src/assets/visit.js (post()), which refuses anything that is not https:// (the page then shows the same "Not sent..." line).
-//    A failed send keeps every answer on the screen. No application is lost silently.
-//  - counting (visit.js, fire and forget): apply_started on the first answer, survey_done when the seven Part 1 questions are answered
-//  - "website" is a hidden trap field (aria-hidden, tabindex -1, off screen): a person never sees or reaches it
-//  - MLP/ARK-1847, THE LAUNCH SWITCH (main chat #42's contract): when the page opens it reads GET {apiBase}/api/v3/public/early-access/status
-//    -> {"open": bool, "opened_at": str|null}. open === false: the form is hidden and the page says early access opens soon. open === true,
-//    or ANYTHING else (no answer, an error, a slow server, an answer that is not that shape, a blocked script): the form is shown. The
-//    only thing that hides the form is the server saying, in plain JSON, that early access is closed. Never lose an applicant.
-//  - MLP/ARK-1847, D43 (a): a choice marked alone ("None" under "Which other lenders ...") cannot be ticked with another choice: ticking it
-//    clears the others, ticking another clears it. (The server refuses the two together as well: early_access.missing + not_alone.)
 (function () {
   "use strict";
   var form = document.getElementById("apply");
   var dataEl = document.getElementById("apply-data");
   if (!form || !dataEl) return;
   var D = JSON.parse(dataEl.textContent);
-  var EA = window.MaulyaEA || null; // visit.js; without it nothing can be sent, and the page says "Not sent..." with the answers kept
+  var EA = window.MaulyaEA || null;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var btn = $("#apply-btn"), consent = $("#consent"), missingEl = $("#apply-missing"), stateEl = $("#apply-state"), trap = $("#website");
   var sendLabel = btn.textContent, sending = false, attempted = false, startedSent = false, part1Sent = false;
 
-  // answers: n -> { picked: [option indexes], other: bool } for the button questions
   var answers = {};
   var qs = $$("[data-qwrap]").map(function (w) {
     var n = +w.getAttribute("data-qwrap");
@@ -41,10 +21,6 @@
   function count(ev) { try { if (EA) EA.count(ev); } catch (e) {} }
   function started() { if (!startedSent) { startedSent = true; count("apply_started"); } }
 
-  // MLP/ARK-1917 (Shrinivas's section 3, the form tracker; main chat #43's wire contract): apply_step_2 to apply_step_5, each sent once per
-  // visit at the visitor's first answer in that part of the form ("Part 2 of 5" and on; Part 1's is apply_started, above). A question's
-  // part is the <section class="apply-part" aria-labelledby="part-N"> it sits in. The parts already counted are kept with the visit id in
-  // the tab's sessionStorage (never a cookie, never localStorage), so a reload does not count them again. A count never stops anyone.
   var STEPS = "maulya_apply_steps", stepsMem = {};
   function partOf(node) {
     var s = node && node.closest ? node.closest(".apply-part") : null;
@@ -63,7 +39,7 @@
       done["p" + n] = 1; stepsMem["p" + n] = 1;
       try { sessionStorage.setItem(STEPS, JSON.stringify(done)); } catch (e) {}
       count("apply_step_" + n);
-    } catch (e) { /* never stops anyone */ }
+    } catch (e) {   }
   }
 
   function showReply(q) {
@@ -90,13 +66,12 @@
     box.classList.toggle("on", box.childNodes.length > 0);
   }
 
-  // the answer buttons
   qs.filter(function (q) { return q.choice; }).forEach(function (q) {
     var d = D[q.n], a = answers[q.n], btns = $$(".opt", q.wrap), otherBox = $(".other", q.wrap);
     btns.forEach(function (b) {
       b.addEventListener("click", function () {
         started();
-        answeredIn(q.wrap); // MLP/ARK-1917
+        answeredIn(q.wrap);
         if (b.hasAttribute("data-other")) {
           a.other = !a.other;
           b.setAttribute("aria-pressed", String(a.other));
@@ -110,7 +85,7 @@
             var at = a.picked.indexOf(i);
             if (at === -1) a.picked.push(i); else a.picked.splice(at, 1);
             b.setAttribute("aria-pressed", String(at === -1));
-            if (at === -1) { // D43 (a): "None" stands alone
+            if (at === -1) {
               var mine = d.options[i].alone;
               a.picked = a.picked.filter(function (j) { return j === i || (!mine && !d.options[j].alone); });
               btns.forEach(function (x) { if (x.hasAttribute("data-i")) x.setAttribute("aria-pressed", String(a.picked.indexOf(+x.getAttribute("data-i")) !== -1)); });
@@ -124,7 +99,6 @@
     });
   });
 
-  // a WhatsApp number as its 10 digits ("98765 43210", "+91 98765 43210" and "098765 43210" give the same ten); "" if it is not one
   function phone10(v) {
     var d = String(v || "").replace(/\D/g, "");
     if (d.length === 12 && d.indexOf("91") === 0) d = d.slice(2);
@@ -147,7 +121,6 @@
     return { qs: m, consent: !consent.checked };
   }
 
-  // "1, 2, 3, 4, 8" -> "1–4, 8"
   function ranges(ns) {
     var out = [], i = 0;
     while (i < ns.length) {
@@ -165,8 +138,6 @@
     return D.says.needed + " " + parts.join(" and ") + ".";
   }
 
-  // what is missing, as a list: each item is a link that takes the person to that question (or the consent box).
-  // items: [{ n: question number | "consent", note: optional words after the link } | { text: words only, no link }]
   function missingList(items) {
     var wrap = document.createDocumentFragment();
     wrap.appendChild(el("p", D.says.needed, "apply-need-head"));
@@ -218,21 +189,17 @@
     btn.setAttribute("aria-disabled", String(!ok || sending));
     missingEl.textContent = ok ? "" : needText(m);
     if (attempted) qs.forEach(function (q) { q.wrap.classList.toggle("needs", m.qs.indexOf(q) !== -1); });
-    // a message under the button belongs to the moment it was shown: any change to the form clears it
     if (stateEl.firstChild && !sending) setState(null);
-    // the seven Part 1 questions are all answered: counted once
     if (!part1Sent && qs.filter(function (q) { return q.n <= 7; }).every(answered)) { part1Sent = true; count("survey_done"); }
   }
 
   form.addEventListener("input", function () { started(); changed(); });
-  form.addEventListener("input", function (e) { answeredIn(e.target); }); // MLP/ARK-1917: after apply_started, as on a click
+  form.addEventListener("input", function (e) { answeredIn(e.target); });
   consent.addEventListener("change", changed);
-  // Enter inside a text box must not send the form half-written
   form.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && e.target.tagName === "INPUT" && e.target.type !== "checkbox") e.preventDefault();
   });
 
-  // ---- sending
   function begin() {
     sending = true;
     btn.textContent = D.says.sending;
@@ -240,7 +207,7 @@
     form.setAttribute("aria-busy", "true");
     setState(null);
   }
-  function finish() { // a send that did not succeed: the button is back, every answer is still there
+  function finish() {
     sending = false;
     btn.textContent = sendLabel;
     form.removeAttribute("aria-busy");
@@ -260,10 +227,9 @@
     return { signal: ctl ? ctl.signal : undefined, clear: function () { clearTimeout(timer); } };
   }
 
-  // the contract's body. bad: the questions the page itself still finds missing before sending.
   function serverBody() {
     var b = { visit: EA.visit(), answers: {}, consent: true, website: trap ? trap.value : "" };
-    var bSrc = EA.src ? EA.src() : ""; if (bSrc) b.src = bSrc; // MLP/ARK-1917: top level only, never inside answers; left out with no source
+    var bSrc = EA.src ? EA.src() : ""; if (bSrc) b.src = bSrc;
     var bad = [];
     qs.forEach(function (q) {
       if (q.choice) {
@@ -291,7 +257,7 @@
 
   function sendServer() {
     var sb = serverBody();
-    if (sb.bad.length || sb.tooBig) { // the page's own check should have caught this: say it, send nothing
+    if (sb.bad.length || sb.tooBig) {
       attempted = true; changed();
       setState(sb.bad.length ? missingList(sb.bad.map(function (n) { return { n: n }; })) : D.says.failedServer);
       return;
@@ -307,7 +273,6 @@
         t.clear();
         if (x.s === 201) return succeeded(D.says.confirm);
         if (x.s === 422 && x.j && x.j.error_code === "early_access.missing") {
-          // the server names the missing questions by its keys: say each one plainly, with a link, and keep every answer
           finish(); attempted = true;
           var items = [], seen = {};
           (x.j.missing || []).forEach(function (k) {
@@ -320,7 +285,7 @@
           return;
         }
         if (x.s === 429) { finish(); setState((x.j && x.j.message) ? String(x.j.message) : D.says.failedServer); return; }
-        notSent(); // any other answer, including a 5xx: not sent, and the answers are still here
+        notSent();
       })
       .catch(notSent);
   }
@@ -332,10 +297,10 @@
     if (m.qs.length || m.consent) {
       attempted = true;
       changed();
-      setState(missingList(itemsFor(m))); // changed() clears the old message first; the list then stands under the button, links in Tab order
+      setState(missingList(itemsFor(m)));
       return;
     }
-    if (trap && trap.value) { succeeded(D.says.confirm); return; } // the trap field was filled: a robot. Nothing is sent.
+    if (trap && trap.value) { succeeded(D.says.confirm); return; }
     if (!EA) { setState(D.says.failedServer); return; }
     sendServer();
   }
@@ -344,8 +309,6 @@
 
   changed();
 
-  // ---- the launch switch (MLP/ARK-1847). The markup starts in data-state "checking" only when JavaScript runs (css: .js); a six-second timer
-  // in the page itself opens it if this script never gets that far, so the form can never stay hidden by a stuck check.
   var door = document.getElementById("apply-door");
   function setDoor(state) {
     if (!door) return;
@@ -360,9 +323,6 @@
       document.title = D.says.soonTitle + " | Maulya";
     }
   }
-  // MLP/ARK-1849 (#43's call, ARK may overrule): the founders' walk. On the address /early-access/apply/?walk=1 the status is not read and
-  // the form shows even while Studio's record says closed. Nothing links to that address. The form, its keys and its sending are the
-  // same as for everyone: what is sent goes to the same server address. A short note says so, so the founder knows which page this is.
   var walk = false;
   try { walk = /^\?(.*&)?walk=1(&.*)?$/.test(window.location.search); } catch (e) {}
   if (door && walk) {
@@ -378,7 +338,7 @@
   } else if (door && door.getAttribute("data-state") === "checking") {
     var settled = false;
     var settle = function (state) { if (!settled) { settled = true; setDoor(state); } };
-    setTimeout(function () { settle("open"); }, 4000); // whatever the browser does with the abort signal: the form is never kept back longer than this
+    setTimeout(function () { settle("open"); }, 4000);
     try {
       if (!EA || !EA.get) { settle("open"); }
       else {

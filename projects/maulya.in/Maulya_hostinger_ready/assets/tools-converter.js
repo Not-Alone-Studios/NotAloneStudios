@@ -1,5 +1,3 @@
-// maulya.in, Tools (MLP/ARK-1929): /tools/unit-converter/. Reads the two halves' boxes, works them out with tools-core.js (loaded first) and
-// shows the result. Nothing typed is sent, stored or put in the address: no fetch, no storage, no cookie, no counting.
 (function () {
   "use strict";
   var T = window.MaulyaTools, root = document.querySelector("[data-converter]");
@@ -21,7 +19,6 @@
     };
   }
   function list(el, rows) {
-    // reuse the rows already there (the page opens with them), so a screen reader is not read the whole list again for one digit
     while (el.children.length > rows.length) el.removeChild(el.lastChild);
     rows.forEach(function (r, i) {
       var row = el.children[i];
@@ -44,7 +41,6 @@
     });
   }
 
-  // The results follow the typing, a moment after the last key (so a screen reader hears the answer, not every digit).
   var timer = null;
   function later() { clearTimeout(timer); timer = setTimeout(render, 450); }
   Object.keys(halves).forEach(function (k) {
