@@ -137,7 +137,7 @@ ${body}
         <a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/blog/feed.xml">Blog feed</a>
       </nav>
     </div>
-    <div class="wrap foot-small"><p>© ${new Date().getFullYear()} Not Alone Studios. Pictures of the app are from its review mode: every name, bank branch and place in them is made up.</p></div>
+    <div class="wrap foot-small"><p>© ${cfg.__year} Not Alone Studios. Pictures of the app are from its review mode: every name, bank branch and place in them is made up.</p></div>
   </footer>
   <script src="/assets/site.js?v=${cfg.__buildId}" defer></script>
 </body>

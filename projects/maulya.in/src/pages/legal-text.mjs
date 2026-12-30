@@ -1,7 +1,8 @@
 // MLP/ARK-1905 (Fri 18 Dec 2026): maulya.in's own copy of the full Terms of Use and Privacy Notice, because production (Deploy 19) has no
 // app /terms or /privacy this week (main chat #43, LW_ARK1905). The two texts are src/legal/termsOfUse.md and src/legal/privacyNotice.md,
-// byte for byte from the block (`git -C ~/V3 show 7b8b865a9:apps/web/src/pages/legal/<file>`: Terms v2 and Privacy v1 as Shrinivas OK'd
-// them on Sun 6 Dec 2026, with his 6 Dec edits). Only the date line changes when drawn: "[the date it goes live]" becomes LEGAL_DATE.
+// byte for byte the app's (`git -C ~/V3 show <commit>:apps/web/src/pages/legal/<file>`; Terms v2 and Privacy v1 as Shrinivas OK'd them on
+// Sun 6 Dec 2026). MLP/ARK-2193: the Privacy Notice as Deploy 23 carries it (section 4A, his 21 Dec words; Google's line, his 30 Dec words), from
+// eef7a2b29; the Terms' words did not change. build/tools/legal-same.mjs compares the built pages with the app's texts, letter for letter. Only the date line changes when drawn: "[the date it goes live]" becomes LEGAL_DATE.
 // The reader is the app's own (apps/web/src/pages/legal/readLegalText.ts, MLP/ARK-1424), rewritten in plain JavaScript; it knows only the
 // marks the texts use: `##` the title, `###` a section's heading, `- ` a list, a `|` table, `**bold**`. Anything else is a paragraph.
 // My call (LW, ARK may overrule): the title is drawn as an h2 and the sections as h3, because the page already has its own h1.
@@ -11,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { esc } from "../../build/md.mjs";
 
 export const LEGAL_DATE_TOKEN = "[the date it goes live]";
-export const LEGAL_DATE = "19 December 2026"; // Saturday's applications launch (Shrinivas, Fri 18 Dec 2026 19:06, main chat #43)
+export const LEGAL_DATE = "3 January 2027"; // Deploy 23's day (ARK, Wed 30 Dec 2026 22:15): the same day as the app's legal_dates.json
 
 const DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "legal");
 export const readLegalSource = (name) => fs.readFileSync(path.join(DIR, name), "utf8");

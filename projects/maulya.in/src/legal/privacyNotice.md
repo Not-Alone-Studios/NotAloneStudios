@@ -16,7 +16,7 @@ This notice explains what personal data Maulya handles, why, and what your right
 - **Account details:** your name, email address, phone number, your firm, and your job in it (owner, admin, office staff, site engineer).
 - **Professional details your firm enters:** registration number, qualifications, signature and seal images. Only for valuers who sign reports.
 - **How you use Maulya:** sign-in times, the actions you take in a file (the file's history), the device and browser you use, and records our servers keep when something breaks.
-- **Location:** only when you choose to take a site's location or photos on a site visit. We never track you in the background.
+- **Location:** when you take a site's location or photos on a site visit. And, only if your firm turns it on and you agree, while you are on duty as a site engineer (section 4A). Apart from that, we never track you.
 
 We do **not** collect payment card details. When payments start, a licensed payment company will handle them.
 
@@ -43,6 +43,15 @@ We use this map data to show your firm the map, and to build Maulya's larger val
 
 We **never** share a name, phone number, bank, branch or file number. A firm that does not agree shares nothing, and doesn't see the map.
 
+### 4A. Site engineers' location while on duty (only if your firm turns it on)
+If your firm turns this on, a site engineer can share where he is while he is on duty. New site visits can then go to whoever is nearest, and the firm can work out his travel allowance.
+- Only if he agrees. He is asked once, and his answer is recorded. He can stop sharing at any time in My account.
+- Only while he is on duty. Location is kept only between Start duty and End duty. Off duty, nothing is shared, and Maulya refuses to store it.
+- Who sees it: the firm's owner, associate valuers and assistant valuers. If the firm has several offices, only the people of his own office. Nobody outside the firm.
+- How long it is kept: each day's route is deleted after 30 days. No copy is kept in our records.
+- He can always tell: in the Android app, a notice shows the whole time his location is shared. In a phone's browser, it is shared only while the Maulya page is open.
+- Your firm decides whether to use this, and uses it only for work.
+
 ### 5. Who helps us run Maulya
 We use trusted service providers, only for these jobs:
 
@@ -51,7 +60,7 @@ We use trusted service providers, only for these jobs:
 | Hostinger | Our servers and database | India (Mumbai) |
 | Cloudflare | Storing documents and photos, keeping backup copies, and protecting the website | May be outside India |
 | WorkOS | Sign-in (including "Continue with Google") | Outside India |
-| Google | Google sign-in, the map, and notifications on the phone app | Outside India |
+| Google | Google sign-in, the map, and notifications on the phone app and in web browsers (sent through Google, Mozilla, Microsoft or Apple, depending on the browser) | Outside India |
 | Resend | Sending Maulya's emails | Outside India |
 
 Each one gets only what its job needs. When the law allows, data may be kept outside India with these providers. We will tell you if we add a provider that handles your files.

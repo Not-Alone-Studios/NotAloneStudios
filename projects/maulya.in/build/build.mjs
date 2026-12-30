@@ -25,11 +25,15 @@ import earlyAccessApply from "../src/pages/early-access-apply.mjs";
 import tools from "../src/pages/tools.mjs"; // MLP/ARK-1929: /tools/ and /tools/unit-converter/
 import toolsConverter from "../src/pages/tools-converter.mjs";
 import { privacy, terms, notFound } from "../src/pages/legal.mjs";
+import support from "../src/pages/support.mjs"; // MLP/ARK-2193: /support/
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "src");
 const DIST = path.join(ROOT, "dist");
-cfg.__buildId = Date.now().toString(36);
+// MLP/ARK-2193: a small upload carries only the pages that changed, so those pages must ask for the live site's own files (its ?v= stamp) and
+// carry its footer year. MAULYA_BUILD_ID and MAULYA_BUILD_YEAR give both (build/tools/small-zip.mjs); without them the build is as before.
+cfg.__buildId = process.env.MAULYA_BUILD_ID || Date.now().toString(36);
+cfg.__year = process.env.MAULYA_BUILD_YEAR || new Date().getFullYear();
 
 // Old addresses (before Nov 2026) and where they live now: a 301 in .htaccess and a small page for hosts without it.
 const MOVED = {
@@ -41,7 +45,7 @@ const MOVED = {
   "/updates/": "/blog/",
 };
 
-const STATIC_PAGES = [home, product, forWhom, pricing, about, earlyAccess, earlyAccessApply, tools, toolsConverter, privacy, terms, notFound];
+const STATIC_PAGES = [home, product, forWhom, pricing, about, earlyAccess, earlyAccessApply, tools, toolsConverter, privacy, terms, support, notFound];
 
 function rm(p) { fs.rmSync(p, { recursive: true, force: true }); }
 function write(file, text) { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); }

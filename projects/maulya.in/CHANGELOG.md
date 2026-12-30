@@ -1,5 +1,11 @@
 # Changelog - maulya.in
 
+## [2026-12-30] - The Privacy Notice of Deploy 23, and a Support page (MLP/ARK-2193, Lane LW)
+- Branch `mlp/ark/2193-lw-sunday`, from the live build `4aa9185`. For Sunday 3 January 2027, uploaded by hand after Deploy 23 is live, never before. The other waiting site changes (`mlp/ark/2145-lw-site`) are not in it.
+- `/privacy/`: the app's own text, byte for byte (section 2's Location line, the new section 4A, Google's line in section 5). `/terms/`: only the date. Both say "Last updated: 3 January 2027".
+- New `/support/`: the email, the number and the hours the Privacy Notice already gives. It is in the sitemap; no menu or footer links to it yet.
+- New tools: `build/tools/legal-same.mjs` (the site's two texts against the app's, letter for letter) and `build/tools/small-zip.mjs` (a zip of only the files that differ from the live build). `build.mjs` takes `MAULYA_BUILD_ID` and `MAULYA_BUILD_YEAR`; without them it builds as before.
+
 ## [2026-12-19] - The launch patch, Stage 1 as revised at 13:2x (MLP/ARK-1943, Lane LW)
 - Branch `maulya-site/2026-12-19-launch-s1`, from the Tools build `1d22ed5`, with only the Stage 1 parts of `e626f26` (MLP/ARK-1941; `git cherry-pick -x -n`, then the slideshow and the survey's words taken out: they are Stage 2). Shrinivas's patch as revised at 13:2x (`MAULYA_SITE_LAUNCH_PATCH_FOR_LW_2026-12-19_REV1325.md`); its Stage 1 words OK'd by him.
 - `/early-access/`: the top band says what Maulya is and what founding firms get (label, heading, lead, the offer in its own gold-edged box, "Apply for early access" (gold) and "See how it works" to `/product/`, the trial line small under the buttons), with the panel "What your office gets" (four ticks) on the right on a computer and below on a phone. Below the band only the reports note changed (the Terms 6.2 exception); step 3 keeps its trial line. All word for word from the patch.
