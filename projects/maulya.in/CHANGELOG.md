@@ -1,5 +1,9 @@
 # Changelog - maulya.in
 
+## [2026-12-31] - The Privacy Notice's section 4A: how long a day's route is kept (MLP/ARK-2266, Lane LW)
+- Branch `mlp/ark/2266-lw-notice-for-sunday`, from `fe157b6f6` (MLP/ARK-2193). For Sunday 3 January 2027, uploaded by hand after Deploy 23 is live, never before. Its zip replaces the one of 30 December.
+- `/privacy/`, one line: "No copy is kept in our records." is out; the line now reads "How long it is kept: each day's route is deleted after 30 days, and our locked backups forget it within 30 days more." (Shrinivas, Thu 31 Dec 2026, 16:00.) Nothing else on the site changes; both dates stay 3 January 2027. The app gets the same line in MLP/ARK-2261.
+
 ## [2026-12-30] - The Privacy Notice of Deploy 23, and a Support page (MLP/ARK-2193, Lane LW)
 - Branch `mlp/ark/2193-lw-sunday`, from the live build `4aa9185`. For Sunday 3 January 2027, uploaded by hand after Deploy 23 is live, never before. The other waiting site changes (`mlp/ark/2145-lw-site`) are not in it.
 - `/privacy/`: the app's own text, byte for byte (section 2's Location line, the new section 4A, Google's line in section 5). `/terms/`: only the date. Both say "Last updated: 3 January 2027".

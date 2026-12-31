@@ -2,7 +2,7 @@
 // app /terms or /privacy this week (main chat #43, LW_ARK1905). The two texts are src/legal/termsOfUse.md and src/legal/privacyNotice.md,
 // byte for byte the app's (`git -C ~/V3 show <commit>:apps/web/src/pages/legal/<file>`; Terms v2 and Privacy v1 as Shrinivas OK'd them on
 // Sun 6 Dec 2026). MLP/ARK-2193: the Privacy Notice as Deploy 23 carries it (section 4A, his 21 Dec words; Google's line, his 30 Dec words), from
-// eef7a2b29; the Terms' words did not change. build/tools/legal-same.mjs compares the built pages with the app's texts, letter for letter. Only the date line changes when drawn: "[the date it goes live]" becomes LEGAL_DATE.
+// eef7a2b29; the Terms' words did not change. MLP/ARK-2266: 4A's line on how long a route is kept, Shrinivas's of 31 Dec 2026 (in the app: MLP/ARK-2261). build/tools/legal-same.mjs compares the built pages with the app's texts, letter for letter. Only the date line changes when drawn: "[the date it goes live]" becomes LEGAL_DATE.
 // The reader is the app's own (apps/web/src/pages/legal/readLegalText.ts, MLP/ARK-1424), rewritten in plain JavaScript; it knows only the
 // marks the texts use: `##` the title, `###` a section's heading, `- ` a list, a `|` table, `**bold**`. Anything else is a paragraph.
 // My call (LW, ARK may overrule): the title is drawn as an h2 and the sections as h3, because the page already has its own h1.

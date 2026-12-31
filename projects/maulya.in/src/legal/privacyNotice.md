@@ -48,7 +48,7 @@ If your firm turns this on, a site engineer can share where he is while he is on
 - Only if he agrees. He is asked once, and his answer is recorded. He can stop sharing at any time in My account.
 - Only while he is on duty. Location is kept only between Start duty and End duty. Off duty, nothing is shared, and Maulya refuses to store it.
 - Who sees it: the firm's owner, associate valuers and assistant valuers. If the firm has several offices, only the people of his own office. Nobody outside the firm.
-- How long it is kept: each day's route is deleted after 30 days. No copy is kept in our records.
+- How long it is kept: each day's route is deleted after 30 days, and our locked backups forget it within 30 days more.
 - He can always tell: in the Android app, a notice shows the whole time his location is shared. In a phone's browser, it is shared only while the Maulya page is open.
 - Your firm decides whether to use this, and uses it only for work.
 
