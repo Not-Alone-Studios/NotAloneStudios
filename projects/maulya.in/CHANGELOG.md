@@ -1,5 +1,13 @@
 # Changelog - maulya.in
 
+## [2026-12-31] - The Tools: commas while typing, a floor's name, the value as a PDF (MLP/SRK-408)
+- Shrinivas's words (Thu 31 Dec 2026, 16:49). Only the two Tools pages and their files change: `tools.mjs`, `tools-core.js`, `tools-estimator.js`, `tools-converter.js`, `tools.css`, and two new files, `tools-summary.js` and `tools-summary-font.js`.
+- Every figure box shows Indian commas while it is typed in and after (`typed`, `typeIn` in `tools-core.js`); the caret stays beside its digit; only digits and one dot go in. No sum changes: the engine's cases match as before.
+- **Edit** beside each floor's name. A floor named Basement, Cellar or Lower ground sits under the Ground floor, so the next one is the Ground floor.
+- **Download the PDF** under the value: made in the visitor's own browser (`tools-summary.js`, no library, nothing sent), 40 to 55 KB, with an optional name. Ten free on a phone or computer; the same summary again is not counted; then a box says sign-up opens soon. The only thing kept is the count (localStorage `maulya-tools-pdfs`), and only after the first download.
+- A plot or farm land with no building leaves the building's three lines out, on the page and in the PDF.
+- `tools-summary-font.js` is made by `build/tools/make_summary_font.py` from the site's own typeface (OFL 1.1), which also has the rupee sign the site's small font file lacks.
+
 ## [2026-12-31] - The Privacy Notice's section 4A: how long a day's route is kept (MLP/ARK-2266, Lane LW)
 - Branch `mlp/ark/2266-lw-notice-for-sunday`, from `fe157b6f6` (MLP/ARK-2193). For Sunday 3 January 2027, uploaded by hand after Deploy 23 is live, never before. Its zip replaces the one of 30 December.
 - `/privacy/`, one line: "No copy is kept in our records." is out; the line now reads "How long it is kept: each day's route is deleted after 30 days, and our locked backups forget it within 30 days more." (Shrinivas, Thu 31 Dec 2026, 16:00.) Nothing else on the site changes; both dates stay 3 January 2027. The app gets the same line in MLP/ARK-2261.

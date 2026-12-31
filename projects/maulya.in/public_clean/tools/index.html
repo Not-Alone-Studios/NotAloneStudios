@@ -23,8 +23,8 @@
   <link rel="alternate" type="application/atom+xml" title="Maulya blog" href="/blog/feed.xml" />
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/assets/site.css?v=mxu4whsa" />
-  <link rel="stylesheet" href="/assets/tools.css?v=mxu4whsa" />
+  <link rel="stylesheet" href="/assets/site.css?v=mybicg1v" />
+  <link rel="stylesheet" href="/assets/tools.css?v=mybicg1v" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Maulya","url":"https://maulya.in/","logo":"https://maulya.in/assets/brand/maulya-icon-512.png","email":"support@maulya.in","parentOrganization":{"@type":"Organization","name":"Not Alone Studios"}}</script>
 </head>
 <body class="">
@@ -52,7 +52,7 @@
       </div>
     </section>
     <section class="tl-main">
-      <div class="wrap tl-layout" data-estimator>
+      <div class="wrap tl-layout" data-estimator data-summary="/assets/tools-summary-font.js?v=mybicg1v /assets/tools-summary.js?v=mybicg1v">
         <form class="tl-form" novalidate>
           <section class="tl-card" aria-labelledby="unit-h">
             <h2 id="unit-h">1 · Unit</h2>
@@ -88,7 +88,8 @@
             </div>
             <div data-floors>
           <div class="tl-floor" data-floor>
-            <div class="tl-floor-head"><b data-name>Ground floor</b><button type="button" class="tl-remove" data-remove aria-label="Remove the ground floor">Remove</button></div>
+            <div class="tl-floor-head" data-name-row><span class="tl-name"><b data-name>Ground floor</b><button type="button" class="tl-edit" data-edit-name aria-label="Change the name of the ground floor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"></path></svg> Edit</button></span><button type="button" class="tl-remove" data-remove aria-label="Remove the ground floor">Remove</button></div>
+            <div class="tl-name-box" data-name-box hidden><div class="tl-field"><label data-label="m" for="fm0">Name of this floor</label><input id="fm0" data-f="floor-name" autocomplete="off" maxlength="40" placeholder="e.g. Basement" /></div><button type="button" class="btn btn-line" data-save-name>Save the name</button></div>
             <div class="tl-grid">
               <div class="tl-field"><label data-label="a" for="fa0">Area (Sq. Ft)</label><input id="fa0" data-f="area-main" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,800" /></div>
               <div class="tl-field"><label data-label="b" for="fb0">Area (Sq. M)</label><input id="fb0" data-f="area-partner" inputmode="decimal" autocomplete="off" /></div>
@@ -131,6 +132,18 @@
               <div class="tl-total-a" data-about></div>
               <div class="tl-total-w" data-words></div>
             </div>
+            <div class="tl-card tl-get" data-get hidden>
+              <h2>Download this summary</h2>
+              <div class="tl-field"><label for="sum-name">A name for it (optional)</label><input id="sum-name" data-sum-name autocomplete="off" maxlength="60" placeholder="e.g. Plot 14, Vidyanagar" /></div>
+              <button type="button" class="btn btn-gold" data-download>Download the PDF</button>
+              <p class="tl-note" data-left></p>
+              <p class="tl-note tl-said" role="status" data-get-said></p>
+            </div>
+            <div class="tl-card tl-get" data-more hidden>
+              <h2>You've used your 10 free downloads</h2>
+              <p>Calculating stays free. Sign-up for more downloads opens soon. If you run a valuation office, apply for early access now.</p>
+              <a class="btn btn-gold" href="/early-access/apply/">Apply for early access</a>
+            </div>
             <div class="tl-card tl-how">
               <h2>How it was worked out</h2>
               <div data-lines></div>
@@ -144,7 +157,8 @@
         </aside>
       </div>
       <template data-floor-tpl><div class="tl-floor" data-floor>
-            <div class="tl-floor-head"><b data-name>Ground floor</b><button type="button" class="tl-remove" data-remove aria-label="Remove the ground floor">Remove</button></div>
+            <div class="tl-floor-head" data-name-row><span class="tl-name"><b data-name>Ground floor</b><button type="button" class="tl-edit" data-edit-name aria-label="Change the name of the ground floor"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"></path></svg> Edit</button></span><button type="button" class="tl-remove" data-remove aria-label="Remove the ground floor">Remove</button></div>
+            <div class="tl-name-box" data-name-box hidden><div class="tl-field"><label data-label="m" for="fm0">Name of this floor</label><input id="fm0" data-f="floor-name" autocomplete="off" maxlength="40" placeholder="e.g. Basement" /></div><button type="button" class="btn btn-line" data-save-name>Save the name</button></div>
             <div class="tl-grid">
               <div class="tl-field"><label data-label="a" for="fa0">Area (Sq. Ft)</label><input id="fa0" data-f="area-main" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,800" /></div>
               <div class="tl-field"><label data-label="b" for="fb0">Area (Sq. M)</label><input id="fb0" data-f="area-partner" inputmode="decimal" autocomplete="off" /></div>
@@ -168,8 +182,8 @@
         <a class="btn btn-gold" href="/early-access/apply/">Apply for early access</a>
       </div>
     </section>
-    <script src="/assets/tools-core.js?v=mxu4whsa" defer></script>
-    <script src="/assets/tools-estimator.js?v=mxu4whsa" defer></script>
+    <script src="/assets/tools-core.js?v=mybicg1v" defer></script>
+    <script src="/assets/tools-estimator.js?v=mybicg1v" defer></script>
 
   </main>
   <footer class="foot">
@@ -194,6 +208,6 @@
     </div>
     <div class="wrap foot-small"><p>© 2026 Not Alone Studios. Pictures of the app are from its review mode: every name, bank branch and place in them is made up.</p></div>
   </footer>
-  <script src="/assets/site.js?v=mxu4whsa" defer></script>
+  <script src="/assets/site.js?v=mybicg1v" defer></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 // maulya.in, Tools (MLP/ARK-1929): /tools/unit-converter/. Reads the two halves' boxes, works them out with tools-core.js (loaded first) and
 // shows the result. Nothing typed is sent, stored or put in the address: no fetch, no storage, no cookie, no counting.
+// Shrinivas, Thu 31 Dec 2026, 16:49: Indian commas while a figure is typed.
 (function () {
   "use strict";
   var T = window.MaulyaTools, root = document.querySelector("[data-converter]");
@@ -49,8 +50,8 @@
   function later() { clearTimeout(timer); timer = setTimeout(render, 450); }
   Object.keys(halves).forEach(function (k) {
     var h = halves[k];
-    h.v.addEventListener("input", later);
-    h.v.addEventListener("change", function () { clearTimeout(timer); render(); });
+    h.v.addEventListener("input", function (e) { if (!e.isComposing) T.typeIn(h.v, e.inputType); later(); });
+    h.v.addEventListener("change", function () { T.typeIn(h.v); h.v.value = h.v.value.replace(/\.$/, ""); clearTimeout(timer); render(); });
     h.from.addEventListener("change", render);
     h.to.addEventListener("change", render);
     h.swap.addEventListener("click", function () {
