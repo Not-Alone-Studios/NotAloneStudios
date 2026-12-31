@@ -146,6 +146,28 @@ for (const line of T.estimate(his, 2026).lines) check("the PDF has the page's li
 r = read(S.make(plot, { today: day }).bytes); check("the PDF of a bare plot: no building in it", r.words.some((w) => /Building|Depreciation|Floor/.test(w)), false);
 const long = { ...his, floors: Array.from({ length: 40 }, () => ({ area: q("1,000", "sqft"), rate: q("2,000", "sqft") })), amenities: Array.from({ length: 30 }, (_, i) => ({ name: "Item " + (i + 1), value: "1,000" })) };
 r = read(S.make(long, { name: "A long one", today: day }).bytes); check("the PDF of 40 floors and 30 amenities: every row is there", r.words.filter((w) => /^(Ground floor|\w+ floor|Floor \d+|Item \d+)$/.test(w)).length, 70); check("it goes over several pages, well formed", r.pages >= 3 && r.xref, true);
+// the QR code: read back from the PDF's own squares, as a phone does (version 2, one block: 22 letters of data, then its repair letters)
+function codes(bytes) {
+  const s = Buffer.from(bytes).toString("latin1");
+  return [...s.matchAll(/ rg ((?:[\d.]+ [\d.]+ [\d.]+ [\d.]+ re ){40,}f)/g)].map((m) => {
+    const sq = m[1].match(/[\d.]+ [\d.]+ [\d.]+ [\d.]+(?= re)/g).map((r) => r.split(" ").map(Number)), size = sq[0][3], left = Math.min(...sq.map((r) => r[0])), top = Math.max(...sq.map((r) => r[1]));
+    const g = Array.from({ length: 25 }, () => Array(25).fill(0));
+    sq.forEach(([x, y, w]) => { const c = Math.round((x - left) / size), r = Math.round((top - y) / size); for (let i = 0; i < Math.round(w / size); i++) g[r][c + i] = 1; });
+    const fixed = (r, c) => (r < 9 && (c < 9 || c > 16)) || (r > 16 && c < 9) || r === 6 || c === 6 || (r > 15 && r < 21 && c > 15 && c < 21);
+    const masks = [(r, c) => (r + c) % 2, (r) => r % 2, (r, c) => c % 3, (r, c) => (r + c) % 3, (r, c) => ((r >> 1) + Math.floor(c / 3)) % 2, (r, c) => (r * c) % 2 + (r * c) % 3, (r, c) => ((r * c) % 2 + (r * c) % 3) % 2, (r, c) => ((r + c) % 2 + (r * c) % 3) % 2];
+    const kind = [2, 3, 4].reduce((a, i) => a * 2 + g[8][i], 0) ^ 5, bits = [];
+    for (let c = 24, up = true; c > 0; c -= 2, up = !up) { if (c === 6) c--; for (let i = 0; i < 25; i++) { const r = up ? 24 - i : i; for (const k of [c, c - 1]) if (!fixed(r, k)) bits.push(g[r][k] ^ (masks[kind](r, k) === 0 ? 1 : 0)); } }
+    const num = (from, many) => bits.slice(from, from + many).reduce((a, b) => a * 2 + b, 0);
+    return num(0, 4) === 4 ? Array.from({ length: num(4, 8) }, (_, i) => String.fromCharCode(num(12 + i * 8, 8))).join("") : "not read";
+  });
+}
+const links = (bytes) => (Buffer.from(bytes).toString("latin1").match(/\/URI \([^)]*\)/g) || []).map((l) => l.slice(6, -1));
+let made = S.make(his, { today: day }).bytes; check("the PDF's QR code says", codes(made).join(" "), "https://maulya.in/"); check("the PDF's links: the code, the words beside it, the tool", links(made).join(" "), "https://maulya.in/ https://maulya.in/ https://maulya.in/tools/");
+made = S.make(long, { today: day }).bytes; r = read(made); check("a long PDF has the code once, on its last page", codes(made).join(" "), "https://maulya.in/"); check("the words beside the code are there once", r.words.filter((w) => w === "Every file, report and payment of your firm in one place.").length, 1);
+for (const floors of [1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 20]) for (const items of [0, 1, 3, 6]) {
+  const one = S.make({ ...his, floors: Array.from({ length: floors }, () => his.floors[1]), amenities: Array.from({ length: items }, () => ({ name: "Item", value: "1,000" })) }, { today: day }), all = Buffer.from(one.bytes).toString("latin1").split("/Type /Page /Parent").length - 1;
+  const body = read(one.bytes).words, code = codes(one.bytes); if (code.join() !== "https://maulya.in/" || all !== one.pages || body.lastIndexOf("How it was worked out") < body.lastIndexOf("Page " + (one.pages - 1) + " of " + one.pages)) check(`${floors} floors and ${items} amenities: the code is with the last box`, "no", "yes"); else ok++, okBy[5] = (okBy[5] || 0) + 1;
+}
 check("the file's name keeps to plain letters", S.fileName("Plot 14/A, \u0C97\u0CC3\u0CB9 (east)", day), "Maulya estimate Plot 14 A east 31 Dec 2026.pdf");
 
 console.log(`\nestimator: ${matched} of ${normal} cases match the engine to the rupee, ${crossRows.length} more mix Sq. Ft with Sq. M or Acre and differ by the two factors:`);

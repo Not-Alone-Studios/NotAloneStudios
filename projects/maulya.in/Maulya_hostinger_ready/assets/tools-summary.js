@@ -107,6 +107,21 @@
   // y is the logo's own top
   Doc.prototype.logo = function (x, y, h) { var k = h / F.logo.h; this.p.ops.push("q " + [k, 0, 0, -k, x, H - y].map(function (v) { return String(Math.round(v * 100000) / 100000); }).join(" ") + " cm /L Do Q"); };
   Doc.prototype.link = function (x, y, w, h, url) { this.p.links.push({ r: [x, H - y - h, x + w, H - y], url: url }); };
+  // The QR code on the last page (Shrinivas, Thu 31 Dec 2026, 19:45: "a qr code which can take them to our maulya.in marketing page as well").
+  // It says https://maulya.in/ and nothing else: 25 rows of 25 squares, each row a number (version 2, level Q; segno 1.6). The checks read it back.
+  var CODE = "1fd5f7f 104ef41 175465d 175885d 1748f5d 1056f41 1fd557f 001c300 0af53ed 08bb1c1 045f053 0515580 1dc93cb 043396d 12d6075 0c1a612 19d91fc 0011b19 1fdbf5b 105091f 174e5fb 175883c 1748d35 10555c8 1fc6763".split(" ");
+  Doc.prototype.code = function (x, topY, size, color) {
+    var m = size / 25, ops = [];
+    CODE.forEach(function (row, r) {
+      var bits = ("000000000000" + parseInt(row, 16).toString(2)).slice(-25), c = 0, e;
+      while (c < 25) {
+        if (bits.charAt(c) === "0") { c++; continue; }
+        for (e = c; e < 25 && bits.charAt(e) === "1"; e++);
+        ops.push([x + c * m, H - topY - (r + 1) * m, (e - c) * m, m].map(n).join(" ") + " re"); c = e;
+      }
+    });
+    this.p.ops.push(ink(color) + " rg " + ops.join(" ") + " f");
+  };
 
   Doc.prototype.bytes = function () {
     var self = this, objs = [], out = "%PDF-1.5\n%\u00E2\u00E3\u00CF\u00D3\n", at = [];
@@ -151,15 +166,16 @@
 
   // --- the summary: the site's own words, boxes and colours, on A4 ---
   var GREEN = "#094030", TEXT = "#1c2521", MUTED = "#55615b", LINE = "#dbe2de", ON = "#f3f0e7", ONQ = "#c5d3cb";
-  var M = 42, CW = W - 2 * M, PAD = 14, GAP = 11, BOTTOM = H - 58, IN = M + PAD, IW = CW - 2 * PAD, RIGHT = M + CW - PAD;
+  var M = 42, CW = W - 2 * M, PAD = 12, GAP = 9, BOTTOM = H - 58, CODES = 38, IN = M + PAD, IW = CW - 2 * PAD, RIGHT = M + CW - PAD;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   function day(d) { return d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); }
 
   // A box with a heading and rows. It goes on over the page when its rows do not fit, with the heading's column titles again.
-  // `whole`: a box that is easier to read in one piece begins on a new page when it does not fit on this one.
-  function card(doc, title, note, head, rows, whole) {
+  // `whole`: a box that is easier to read in one piece begins on a new page when it does not fit on this one. `room`: what must stay free under it
+  // (the QR code's room on the last page), so the code never stands on a page alone.
+  function card(doc, title, note, head, rows, whole, room) {
     var i = 0, first = true, all = rows.reduce(function (a, r) { return a + r.h; }, 2 * PAD + 17 + (head ? head.h : 0));
-    if (whole && doc.y + all > BOTTOM && doc.y !== doc.top) next(doc);
+    if (whole && doc.y + all - 4 > BOTTOM - (room || 0) && doc.y !== doc.top) next(doc);
     while (first || i < rows.length) {
       var top = doc.y, used = PAD + (first ? 21 : 0) + (head ? head.h : 0), j = i, y;
       while (j < rows.length && top + used + rows[j].h + PAD - 4 <= BOTTOM) { used += rows[j].h; j++; }
@@ -186,20 +202,20 @@
     var doc = new Doc((name ? name + ", " : "") + "property value estimate", today);
     doc.heading = name && doc.width(name, 10) < 300 ? name : "Property value estimate";
     doc.page();
-    doc.logo(M, 34, 26); doc.text(day(today), M + CW, 54, 11, { color: MUTED, align: "right" });
-    doc.rule(M, 72, CW, LINE);
-    var y = 100;
+    doc.logo(M, 30, 26); doc.text(day(today), M + CW, 50, 11, { color: MUTED, align: "right" });
+    doc.rule(M, 66, CW, LINE);
+    var y = 93;
     if (name) {
       doc.wrap(name, CW, 21, true).slice(0, 3).forEach(function (l, i) { if (i) y += 25; doc.text(l, M, y, 21, { bold: true, color: GREEN }); });
       doc.text("Property value estimate", M, y += 18, 11.5, { color: MUTED });
     } else doc.text("Property value estimate", M, y, 21, { bold: true, color: GREEN });
 
     // the green box
-    var top = y + 14, words = doc.wrap(v.wordsText, IW - 6, 10.5), bh = 84 + words.length * 14 + (v.aboutText ? 6 : -12);
+    var top = y + 13, words = doc.wrap(v.wordsText, IW - 6, 10.5), bh = 80 + words.length * 14 + (v.aboutText ? 6 : -12);
     doc.box(M, top, CW, bh, 4.5, GREEN);
-    doc.text("Value of the property", IN + 2, top + 23, 10.5, { color: ONQ });
-    doc.text(v.totalText, IN + 2, top + 53, 30, { bold: true, color: ON, tab: true });
-    y = top + 53;
+    doc.text("Value of the property", IN + 2, top + 21, 10.5, { color: ONQ });
+    doc.text(v.totalText, IN + 2, top + 50, 30, { bold: true, color: ON, tab: true });
+    y = top + 50;
     if (v.aboutText) doc.text(v.aboutText, IN + 2, y += 20, 12.5, { color: ON });
     words.forEach(function (l, i) { doc.text(l, IN + 2, y + 18 + i * 14, 10.5, { color: ONQ }); });
     doc.top = -1; doc.y = top + bh + GAP;
@@ -265,23 +281,31 @@
     // how it was worked out: the page's own seven lines
     var how = v.shownLines.map(function (r, i) {
       var start = IW * 0.37, lines = doc.wrap(r.how, IW - start - doc.width(r.amount, 11, true, true) - 8, 9.5), end = i === v.shownLines.length - 1;
-      return { h: 7 + 12.5 * lines.length, draw: function (y) {
+      return { h: 6.5 + 12.5 * lines.length, draw: function (y) {
         doc.text(r.label, IN, y + 12, 11, { bold: end });
         lines.forEach(function (l, k) { doc.text(l, IN + start, y + 12 + k * 12.5, 9.5, { color: MUTED }); });
         doc.text(r.amount, RIGHT, y + 12, 11, { bold: true, align: "right", tab: true, color: end ? GREEN : TEXT });
-        doc.rule(IN, y + 5.5 + 12.5 * lines.length, IW, LINE);
+        doc.rule(IN, y + 5 + 12.5 * lines.length, IW, LINE);
       } };
     });
     how.push({ h: 20, draw: function (y) { doc.text("This is an estimate, not a valuation report.", IN, y + 15, 10.5, { bold: true, color: TEXT }); } });
-    card(doc, "How it was worked out", "", null, how, true);
+    card(doc, "How it was worked out", "", null, how, true, CODES);
 
-    // the foot of every page
+    // the foot of every page, and on the last one the way to maulya.in: its QR code, the same words beside it, both links
     doc.pages.forEach(function (p, i) {
-      doc.p = p; doc.rule(M, H - 46, CW, LINE);
-      var a = doc.text("Made free at ", M, H - 31, 9.5, { color: MUTED }), b = doc.text("maulya.in/tools", M + a, H - 31, 9.5, { bold: true, color: GREEN });
-      doc.link(M + a, H - 42, b, 15, "https://maulya.in/tools/");
-      doc.text(". Maulya is office software for property valuers in India.", M + a + b, H - 31, 9.5, { color: MUTED });
-      doc.text("Page " + (i + 1) + " of " + doc.pages.length, M + CW, H - 31, 9.5, { color: MUTED, align: "right" });
+      var last = i === doc.pages.length - 1, side = 0, y = H - 31;
+      doc.p = p; doc.rule(M, last ? H - 88 : H - 46, CW, LINE);
+      if (last) {
+        side = 64; doc.code(M, H - 79, 52.5, GREEN); doc.link(M - 2, H - 81, 57, 57, "https://maulya.in/");
+        doc.text("Every file, report and payment of your firm in one place.", M + side, H - 69, 11.5, { bold: true, color: GREEN });
+        var w = doc.text("Point your phone\u2019s camera at the code, or open ", M + side, H - 51.5, 10);
+        doc.link(M + side + w, H - 62, doc.text("maulya.in", M + side + w, H - 51.5, 10, { bold: true, color: GREEN }), 15, "https://maulya.in/");
+        y = H - 34;
+      }
+      var a = doc.text("Made free at ", M + side, y, 9.5, { color: MUTED }), b = doc.text("maulya.in/tools", M + side + a, y, 9.5, { bold: true, color: GREEN });
+      doc.link(M + side + a, y - 11, b, 15, "https://maulya.in/tools/");
+      doc.text(". Maulya is office software for property valuers in India.", M + side + a + b, y, 9.5, { color: MUTED });
+      doc.text("Page " + (i + 1) + " of " + doc.pages.length, M + CW, y, 9.5, { color: MUTED, align: "right" });
     });
     return doc;
   }
