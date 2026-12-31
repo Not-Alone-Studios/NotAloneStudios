@@ -117,8 +117,39 @@ check("round up: 2,500,000 stays", T.roundUp500(2500000), 2500000);
 check("round up: 2,500,000.4 rounds to the rupee first, so stays", T.roundUp500(2500000.4), 2500000);
 check("round up: 2,500,000.5 rounds to 2,500,001, then up", T.roundUp500(2500000.5), 2500500);
 
+part = 5;
+// --- 5. MLP/SRK-408 (Shrinivas, Thu 31 Dec 2026, 16:49): commas while typing, the floors' names, the lines of a bare plot, and the PDF ---
+for (const [a, w] of [["", ""], ["4", "4"], ["400", "400"], ["4000", "4,000"], ["400000", "4,00,000"], ["40000000", "4,00,00,000"], ["1,0000", "10,000"], ["Rs. 4000/-", "4,000"], ["\u20B9 2,71,08,500", "2,71,08,500"], [".5", ".5"], ["0.5", "0.5"], ["007", "7"], ["1200.", "1,200."], ["1200.75", "1,200.75"], ["1.2.3", "1.23"], ["1200 sq ft", "1,200"], ["abc", ""], ["-5", "5"], ["12345678.905", "1,23,45,678.905"]]) check(`typing "${a}" shows`, T.typed(a), w);
+for (let i = 0; i < 20000; i++) { const t = String(Math.floor(rnd() * Math.pow(10, Math.floor(rnd() * 12)))) + (i % 3 ? "" : "." + Math.floor(rnd() * 1000)); if (T.num(T.typed(t)) !== Number(t) || T.typed(T.typed(t)) !== T.typed(t)) { check("the commas change no figure: " + t, T.typed(t), t); break; } }
+const nm = (...names) => T.floorNames(names.map((name) => ({ name }))).map((x) => x.name).join("|");
+check("floor names: standard", nm("", "", ""), "Ground floor|First floor|Second floor");
+check("floor names: after a Basement comes the Ground floor", nm("Basement", "", ""), "Basement|Ground floor|First floor");
+check("floor names: a renamed ground floor keeps its place", nm("Ground floor shed area", "", ""), "Ground floor shed area|First floor|Second floor");
+check("floor names: past the tenth floor", nm(...Array(12).fill("")).split("|").pop(), "Floor 12");
+const q = (v, u) => ({ v, u }), plot = { unit: "sqft", bUnit: "sqft", land: q("2,400", "sqft"), rate: q("5,900", "sqft"), floors: [{ area: q("", "sqft"), rate: q("", "sqft") }], year: "", amenities: [] };
+check("a bare plot shows three lines", T.estimate(plot, 2026).shownLines.map((r) => r.label).join("|"), "Land value|Total worked out|Value of the property");
+check("with a building all seven lines show", total("brief-mockup-example").shownLines.length, 7);
+// the PDF: read back what it draws, through its own glyph numbers
+const S = require("../../src/assets/tools-summary.js"), F = require("../../src/assets/tools-summary-font.js");
+function read(bytes) {
+  const s = Buffer.from(bytes).toString("latin1"), back = {};
+  for (const [k, n] of [["regular", "R"], ["bold", "B"]]) { back[n] = {}; [...F[k].chars].forEach((c, i) => { back[n][F[k].glyphs[i]] = c; }); F[k].tab.forEach((g, i) => { back[n][g] = String(i); }); }
+  const words = [...s.matchAll(/\/([RB]) [\d.]+ Tf [\d.-]+ [\d.-]+ Td <([0-9A-F]*)> Tj/g)].map((m) => m[2].match(/.{4}/g).map((h) => back[m[1]][parseInt(h, 16)]).join(""));
+  const start = +/startxref\n(\d+)/.exec(s)[1], at = s.slice(start).match(/^\d{10} 00000 n /gm).map((r) => +r.slice(0, 10));
+  return { words, pages: (s.match(/\/Type \/Page /g) || []).length, xref: s.startsWith("%PDF-1.") && s.slice(start, start + 4) === "xref" && at.every((o, i) => s.slice(o).startsWith(`${i + 1} 0 obj`)) };
+}
+const day = new Date(2026, 11, 31, 17, 0), his = { unit: "sqft", bUnit: "sqft", land: q("4,000", "sqft"), rate: q("3,200", "sqft"), floors: [["Basement", "2,915", "2,100"], ["", "1,595", "2,000"], ["", "2,915", "2,100"]].map(([name, a, r]) => ({ name, area: q(a, "sqft"), rate: q(r, "sqft") })), year: "2020", amenities: [{ name: "Compound wall", value: "3,00,000" }] };
+let r = read(S.make(his, { name: "Plot 14, Vidyanagar", today: day }).bytes);
+check("the PDF is well formed (every object where its table says)", r.xref, true); check("the PDF: one page for three floors", r.pages, 1);
+for (const w of ["Plot 14, Vidyanagar", "Property value estimate", "31 December 2026", "\u20B92,71,08,500", "About \u20B92.71 crore", "Rupees Two Crore Seventy-One Lakh Eight Thousand Five Hundred only", "4,000 Sq. Ft", "371.61 Sq. M", "\u20B93,200 per Sq. Ft", "Basement", "Ground floor", "First floor", "Built in 2020, 6 years old", "Compound wall", "\u2212 \u20B914,24,585", "This is an estimate, not a valuation report.", "maulya.in/tools", "Page 1 of 1"]) check("the PDF says: " + w, r.words.includes(w), true);
+for (const line of T.estimate(his, 2026).lines) check("the PDF has the page's line: " + line.label, r.words.includes(line.label) && r.words.includes(line.amount), true);
+r = read(S.make(plot, { today: day }).bytes); check("the PDF of a bare plot: no building in it", r.words.some((w) => /Building|Depreciation|Floor/.test(w)), false);
+const long = { ...his, floors: Array.from({ length: 40 }, () => ({ area: q("1,000", "sqft"), rate: q("2,000", "sqft") })), amenities: Array.from({ length: 30 }, (_, i) => ({ name: "Item " + (i + 1), value: "1,000" })) };
+r = read(S.make(long, { name: "A long one", today: day }).bytes); check("the PDF of 40 floors and 30 amenities: every row is there", r.words.filter((w) => /^(Ground floor|\w+ floor|Floor \d+|Item \d+)$/.test(w)).length, 70); check("it goes over several pages, well formed", r.pages >= 3 && r.xref, true);
+check("the file's name keeps to plain letters", S.fileName("Plot 14/A, \u0C97\u0CC3\u0CB9 (east)", day), "Maulya estimate Plot 14 A east 31 Dec 2026.pdf");
+
 console.log(`\nestimator: ${matched} of ${normal} cases match the engine to the rupee, ${crossRows.length} more mix Sq. Ft with Sq. M or Acre and differ by the two factors:`);
 crossRows.forEach((r) => console.log("  " + r));
-console.log(`\nchecks ok by part: estimator against the engine ${okBy[1] || 0}, the brief's two answers and the year rules ${okBy[2] || 0}, converter ${okBy[3] || 0}, formatter, words and reader ${okBy[4] || 0}`);
+console.log(`\nchecks ok by part: estimator against the engine ${okBy[1] || 0}, the brief's two answers and the year rules ${okBy[2] || 0}, converter ${okBy[3] || 0}, formatter, words and reader ${okBy[4] || 0}, commas, names and the PDF ${okBy[5] || 0}`);
 console.log(`${ok} checks ok, ${bad} failed`);
 process.exit(bad ? 1 : 0);

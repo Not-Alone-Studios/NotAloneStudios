@@ -1,5 +1,13 @@
 # Changelog - maulya.in
 
+## [2026-12-31] - The Tools: commas while typing, a floor's name, the value as a PDF (MLP/SRK-408)
+- Shrinivas's words (Thu 31 Dec 2026, 16:49). Only the two Tools pages and their files change: `tools.mjs`, `tools-core.js`, `tools-estimator.js`, `tools-converter.js`, `tools.css`, and two new files, `tools-summary.js` and `tools-summary-font.js`.
+- Every figure box shows Indian commas while it is typed in and after (`typed`, `typeIn` in `tools-core.js`); the caret stays beside its digit; only digits and one dot go in. No sum changes: the engine's cases match as before.
+- **Edit** beside each floor's name. A floor named Basement, Cellar or Lower ground sits under the Ground floor, so the next one is the Ground floor.
+- **Download the PDF** under the value: made in the visitor's own browser (`tools-summary.js`, no library, nothing sent), 40 to 55 KB, with an optional name. Ten free on a phone or computer; the same summary again is not counted; then a box says sign-up opens soon. The only thing kept is the count (localStorage `maulya-tools-pdfs`), and only after the first download.
+- A plot or farm land with no building leaves the building's three lines out, on the page and in the PDF.
+- `tools-summary-font.js` is made by `build/tools/make_summary_font.py` from the site's own typeface (OFL 1.1), which also has the rupee sign the site's small font file lacks.
+
 ## [2026-12-19] - The launch patch, Stage 1 as revised at 13:2x (MLP/ARK-1943, Lane LW)
 - Branch `maulya-site/2026-12-19-launch-s1`, from the Tools build `1d22ed5`, with only the Stage 1 parts of `e626f26` (MLP/ARK-1941; `git cherry-pick -x -n`, then the slideshow and the survey's words taken out: they are Stage 2). Shrinivas's patch as revised at 13:2x (`MAULYA_SITE_LAUNCH_PATCH_FOR_LW_2026-12-19_REV1325.md`); its Stage 1 words OK'd by him.
 - `/early-access/`: the top band says what Maulya is and what founding firms get (label, heading, lead, the offer in its own gold-edged box, "Apply for early access" (gold) and "See how it works" to `/product/`, the trial line small under the buttons), with the panel "What your office gets" (four ticks) on the right on a computer and below on a phone. Below the band only the reports note changed (the Terms 6.2 exception); step 3 keeps its trial line. All word for word from the patch.

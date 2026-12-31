@@ -62,6 +62,13 @@ html:not(.js) .tl-layout, html:not(.js) .tl-conv { display: none; }
 /* Floors and amenities */
 .tl-floor { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 10px; background: #fbfcfb; }
 .tl-floor-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.tl-name { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-width: 0; }
+.tl-name b { overflow-wrap: anywhere; }
+.tl-edit { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; font: inherit; font-size: var(--s-small); font-weight: 700;
+  color: var(--green); background: none; border: 0; border-radius: var(--radius); cursor: pointer; }
+.tl-edit:hover { background: var(--green-hover); }
+.tl-name-box { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-end; margin-bottom: 12px; }
+.tl-name-box .tl-field { flex: 1 1 220px; }
 .tl-cost { margin: 0; padding-bottom: 12px; font-size: var(--s-small); color: var(--muted); }
 .tl-cost b { color: var(--text); font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
 .tl-remove { min-height: 44px; padding: 0 10px; font: inherit; font-size: var(--s-small); color: var(--late); background: none; border: 0; text-decoration: underline; cursor: pointer; border-radius: var(--radius); }
@@ -84,6 +91,13 @@ html:not(.js) .tl-layout, html:not(.js) .tl-conv { display: none; }
 .tl-total-v { font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.5rem); line-height: 1.15; font-weight: 700; margin: 6px 0 4px; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
 .tl-total-a { color: var(--on-body); }
 .tl-total-w { font-size: var(--s-small); color: var(--on-body-quiet); margin-top: 10px; }
+.tl-get { padding: 18px; margin-bottom: 14px; }
+.tl-get h2 { font-size: 1.0625rem; margin-bottom: 10px; }
+.tl-get p { margin: 0 0 12px; }
+.tl-get .btn { width: 100%; margin-top: 12px; }
+.tl-get .tl-note { margin: 10px 0 0; color: var(--muted); font-size: var(--s-small); }
+.tl-get .tl-said { color: var(--done); font-weight: 700; }
+.tl-get .tl-said:empty { display: none; }
 .tl-how { padding: 18px; margin-bottom: 14px; }
 .tl-how h2 { font-size: 1.0625rem; }
 .tl-how-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }

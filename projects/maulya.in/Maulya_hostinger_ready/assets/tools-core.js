@@ -46,6 +46,24 @@
     var last3 = digits.slice(-3), rest = digits.slice(0, -3);
     return rest.replace(/\B(?=(\d{2})+(?!\d))/g, ",") + "," + last3;
   }
+  // What a number box shows while a figure is typed in it: the same digits, with Indian commas (Shrinivas, Thu 31 Dec 2026, 16:49). Only
+  // digits and one dot can stand in the box, so a pasted "Rs. 4000/-" reads 4,000. No digit typed is ever rounded or dropped.
+  function typed(s) {
+    var t = String(s == null ? "" : s).replace(/^\s*(rs\.?|inr)/i, "").replace(/[^\d.]/g, ""), dot = t.indexOf(".");
+    var whole = dot < 0 ? t : t.slice(0, dot), rest = dot < 0 ? "" : "." + t.slice(dot + 1).replace(/\./g, "");
+    return groupInt(whole.replace(/^0+(?=\d)/, "")) + rest;
+  }
+  // Puts the commas into a box as it is typed in. `how` is the input event's inputType. The caret stays beside the digit it was beside.
+  function typeIn(el, how) {
+    var was = el.value, now = typed(was), at = el.selectionStart;
+    if (now === was) return;
+    if (at == null) { el.value = now; return; }
+    var kept = was.slice(at).replace(/[^\d.]/g, "").length, i = now.length; // as many digits stay after the caret as were after it
+    while (kept > 0 && i > 0) { i--; if (now.charAt(i) !== ",") kept--; }
+    if (how !== "deleteContentForward" && i > 0 && now.charAt(i - 1) === ",") i--;
+    el.value = now;
+    if (el.ownerDocument.activeElement === el) el.setSelectionRange(i, i);
+  }
   // n to at most d decimals, trailing zeros dropped (the mockup's toLocaleString('en-IN', {maximumFractionDigits: d})).
   function fmt(n, d) {
     if (!isFinite(n)) return "";
@@ -122,6 +140,17 @@
     return { yr: yr, age: yr > 1800 && yr <= thisYear ? thisYear - yr : 0 };
   }
 
+  // Each floor's name: the one the person gave it (Edit, beside the name), or the next standard one. A floor named Basement, Cellar or
+  // Lower ground is under the ground floor and uses up no standard name, so the floor after it is the Ground floor.
+  function floorNames(floors) {
+    var k = 0;
+    return floors.map(function (f) {
+      var own = String(f.name || "").replace(/\s+/g, " ").trim(), std = FLOOR_NAMES[k] || "Floor " + (k + 1);
+      if (!/\b(basement|cellar|lower ground)\b/i.test(own)) k++;
+      return { name: own || std, own: !!own };
+    });
+  }
+
   function emptyState() {
     return {
       unit: "sqft", bUnit: "sqft",
@@ -139,13 +168,14 @@
     var bPartner = bUnit === "sqft" ? "sqm" : "sqft";
     var landValue = value(s.land, s.rate);
     var bArea = 0, bCost = 0;
+    var names = floorNames(s.floors);
     var floors = s.floors.map(function (f, i) {
       var cost = value(f.area, f.rate);
       bArea += areaIn(f.area, bUnit);
       bCost += cost;
-      var name = FLOOR_NAMES[i] || "Floor " + (i + 1);
+      var name = names[i].name, spoken = names[i].own ? name : "the " + name.toLowerCase();
       return {
-        name: name, removeLabel: "Remove the " + name.toLowerCase(),
+        name: name, removeLabel: "Remove " + spoken, editLabel: "Change the name of " + spoken,
         labelA: "Area (" + U[bUnit].label + ")", labelB: "Area (" + U[bPartner].label + ")", labelR: "Rate per " + U[bUnit].label + " (\u20B9)",
         areaMain: show(f.area, bUnit), areaPartner: show(f.area, bPartner), rate: showRate(f.rate, bUnit),
         cost: cost, costText: money(cost),
@@ -172,6 +202,8 @@
       { label: "Total worked out", how: "Land, building after depreciation and amenities", amount: money(exact) },
       { label: "Value of the property", how: "Rounded up to the next \u20B9500, as Maulya's reports do", amount: money(rounded) },
     ];
+    // A plot or farm land with no building typed in: the page and the PDF leave the building's three lines out (and "Amenities", with none).
+    var shown = bCost ? lines : [lines[0]].concat(amen ? [lines[4]] : [], [{ label: lines[5].label, how: amen ? "Land and amenities" : "The land", amount: lines[5].amount }, lines[6]]);
     var about = rounded >= 1e7 ? "About \u20B9" + (rounded / 1e7).toFixed(2) + " crore" : rounded >= 1e5 ? "About \u20B9" + (rounded / 1e5).toFixed(2) + " lakh" : "";
     return {
       unit: unit, partner: partner, landOnly: landOnly, bUnit: bUnit, bPartner: bPartner,
@@ -182,7 +214,7 @@
       ageText: age ? "Age today: " + age + (age === 1 ? " year." : " years.") : "",
       bAreaText: fmt(bArea, 2) + " " + U[bUnit].label, bCostText: money(bCost), amenText: money(amen),
       exact: exact, rounded: rounded, totalText: money(rounded), aboutText: about, wordsText: "Rupees " + words(rounded) + " only",
-      lines: lines,
+      lines: lines, shownLines: shown,
     };
   }
 
@@ -210,7 +242,7 @@
 
   return {
     U: U, ESTIMATOR_UNITS: ESTIMATOR_UNITS, CONVERTER_UNITS: CONVERTER_UNITS, PARTNER: PARTNER, FLOOR_NAMES: FLOOR_NAMES, LIFE: LIFE,
-    num: num, fmt: fmt, money: money, words: words, roundUp500: roundUp500, ageOf: ageOf, show: show, showRate: showRate, value: value, areaIn: areaIn,
+    num: num, fmt: fmt, typed: typed, typeIn: typeIn, floorNames: floorNames, money: money, words: words, roundUp500: roundUp500, ageOf: ageOf, show: show, showRate: showRate, value: value, areaIn: areaIn,
     emptyState: emptyState, estimate: estimate, convertArea: convertArea, convertRate: convertRate, converter: converter,
   };
 });

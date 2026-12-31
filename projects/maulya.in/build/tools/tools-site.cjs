@@ -128,6 +128,57 @@ const server = http.createServer((req, res) => {
     await ctx.close();
   }
 
+  // ===== MLP/SRK-408 (Shrinivas, Thu 31 Dec 2026, 16:49): commas while typing, a floor's name, the PDF and its ten free downloads =====
+  for (const width of [1280, 390]) {
+    const { ctx, page, errs } = await open(width, "/tools/"), t = `new parts ${width}: `;
+    const caret = () => page.evaluate(() => document.activeElement.selectionStart), put = (a) => page.evaluate((x) => document.activeElement.setSelectionRange(x, x), a);
+    const shown = async () => (await page.locator("[data-floors] [data-name-row]:visible [data-name]").allInnerTexts()).join("|");
+    await page.click("#land-a"); const seen = [];
+    for (const k of "4000000") { await page.keyboard.press(k); seen.push(await val(page, "#land-a")); }
+    eq(t + "the commas come while typing", seen.join(" "), "4 40 400 4,000 40,000 4,00,000 40,00,000");
+    for (let i = 0; i < 3; i++) await page.keyboard.press("Backspace"); eq(t + "and go while deleting", await val(page, "#land-a"), "4,000");
+    await put(1); await page.keyboard.press("5"); eq(t + "a digit typed in the middle, the caret beside it", [await val(page, "#land-a"), await caret()].join(" "), "45,000 2");
+    await put(3); await page.keyboard.press("Backspace"); eq(t + "Backspace on a comma steps over it", [await val(page, "#land-a"), await caret()].join(" "), "45,000 2");
+    await page.keyboard.press("Backspace"); eq(t + "then takes the digit", await val(page, "#land-a"), "4,000");
+    await put(1); await page.keyboard.press("Delete"); eq(t + "Delete on a comma steps over it", [await val(page, "#land-a"), await caret()].join(" "), "4,000 2");
+    await page.fill("#land-a", "Rs. 4000/-"); eq(t + "a pasted figure", await val(page, "#land-a"), "4,000");
+    await page.fill("#land-r", "3200"); await page.fill("#fa0", "2915"); await page.fill("#fr0", "2100");
+    await page.click("[data-add-floor]"); await page.fill("#fa1", "1595"); await page.fill("#fr1", "2000"); await page.click("[data-add-floor]"); await page.fill("#fa2", "2915"); await page.fill("#fr2", "2100");
+    eq(t + "commas in the floors too", [await val(page, "#fa1"), await val(page, "#fr1")].join(" "), "1,595 2,000");
+    const edit = async (n, name, key) => { await page.click(`[data-floor]:nth-of-type(${n}) [data-edit-name]`); if (name) await page.keyboard.type(name); else await page.keyboard.press("Delete"); if (key) await page.keyboard.press(key); };
+    await edit(1, "Basement", "Enter"); eq(t + "Edit: a Basement, then the Ground floor", await shown(), "Basement|Ground floor|First floor");
+    eq(t + "Enter in the name box does not calculate", await page.locator("[data-result]").isVisible(), false);
+    eq(t + "the focus is back on Edit", await page.evaluate(() => document.activeElement.getAttribute("aria-label")), "Change the name of Basement");
+    await edit(3, "Shed"); await page.click("[data-floor]:nth-of-type(3) [data-save-name]"); eq(t + "Save the name", await shown(), "Basement|Ground floor|Shed");
+    await edit(3, "Other", "Escape"); eq(t + "Escape keeps the old name", await shown(), "Basement|Ground floor|Shed");
+    await edit(3, "", ""); await page.click("#yr"); eq(t + "an empty box gives the standard name back", await shown(), "Basement|Ground floor|First floor");
+    await page.fill("#yr", "2020"); await page.click("[data-add-amenity]"); await page.fill("#an0", "Compound wall"); await page.fill("#av0", "300000");
+    await page.click("text=Calculate the value"); eq(t + "the value", await txt(page, "[data-total]"), "\u20B92,71,08,500");
+    eq(t + "the lines carry the commas", await txt(page, ".tl-how-row .tl-how-h"), "4,000 Sq. Ft \u00D7 \u20B93,200 per Sq. Ft");
+    eq(t + "ten free to begin with", await txt(page, "[data-left]"), "10 free downloads, counted only on this phone or computer."); eq(t + "nothing kept before the first", await page.evaluate(() => localStorage.length), 0);
+    const get = async () => { const [d] = await Promise.all([page.waitForEvent("download"), page.click("[data-download]")]); await page.waitForFunction(() => /^Saved/.test(document.querySelector("[data-get-said]").textContent)); return d; };
+    await page.fill("#sum-name", "Plot 14, Vidyanagar"); const d = await get(), file = `${OUT}/summary_${width}.pdf`; await d.saveAs(file);
+    eq(t + "the PDF's name", d.suggestedFilename(), "Maulya estimate Plot 14 Vidyanagar 18 Dec 2026.pdf"); check(t + "it is a PDF", fs.readFileSync(file).slice(0, 5).toString() === "%PDF-");
+    eq(t + "nine left", await txt(page, "[data-left]"), "9 free downloads left on this phone or computer.");
+    await get(); eq(t + "the same one again is not counted", await txt(page, "[data-left]"), "9 free downloads left on this phone or computer.");
+    // Chrome stops a tab that takes more than ten files in a moment, so the count is set to nine here and the tenth is a real one
+    await page.evaluate(() => { const k = JSON.parse(localStorage.getItem("maulya-tools-pdfs")); localStorage.setItem("maulya-tools-pdfs", JSON.stringify({ n: 9, last: k.last })); });
+    await page.fill("#land-r", "3300"); eq(t + "one left", await txt(page, "[data-left]"), "1 free download left on this phone or computer."); await get();
+    check(t + "the tenth can be taken again", await page.locator("[data-get]").isVisible());
+    await page.fill("#land-r", "5000"); check(t + "after ten, a new one shows the sign-up box, not the button", !(await page.locator("[data-get]").isVisible()) && await page.locator("[data-more]").isVisible());
+    eq(t + "calculating stays free", await txt(page, "[data-total]"), "\u20B93,43,08,500");
+    eq(t + "only the count is kept", await page.evaluate(() => Object.keys(localStorage).join()), "maulya-tools-pdfs"); check(t + "and no figure in it", !(await page.evaluate(() => localStorage.getItem("maulya-tools-pdfs"))).match(/4,?000|Plot/));
+    await page.screenshot({ path: `${OUT}/estimator_${width}_after_ten.png`, fullPage: true });
+    eq(t + "no console error", errs.join(" | "), ""); await ctx.close();
+  }
+  {
+    // a name in Kannada: the browser draws it, and the PDF carries it as a picture
+    const { ctx, page, errs } = await open(1280, "/tools/");
+    await page.fill("#land-a", "1000"); await page.fill("#land-r", "1000"); await page.click("text=Calculate the value"); await page.fill("#sum-name", "\u0CAE\u0CA8\u0CC6"); // the word for house
+    const [d] = await Promise.all([page.waitForEvent("download"), page.click("[data-download]")]); await d.saveAs(`${OUT}/summary_kannada.pdf`);
+    check("a Kannada name is in the PDF as a picture", fs.readFileSync(`${OUT}/summary_kannada.pdf`).includes("/DCTDecode")); eq("Kannada: no console error", errs.join(" | "), ""); await ctx.close();
+  }
+
   // ===== the estimator at the widths, and the converter =====
   for (const width of [320, 360, 390, 768, 1024, 1280]) {
     for (const url of ["/tools/", "/tools/unit-converter/"]) {
@@ -189,6 +240,7 @@ const server = http.createServer((req, res) => {
     eq("converter: rate in every unit", await list("rate"), "Per Sq. M \u20B921,527.82 | Per Sq. Yd (gaj) \u20B918,000 | Per Acre \u20B98,71,20,000 | Per Gunta \u20B921,78,000 | Per Cent \u20B98,71,200 | Per Hectare \u20B921,52,78,208.33");
     eq("converter: the note on rates", await txt(page, '[data-half="rate"] .tl-sub'), "A rate per one unit, as a rate per another. For example \u20B92,000 per Sq. Ft, per Sq. M.");
     // typing and swapping
+    await page.fill("#area-v", ""); await page.click("#area-v"); await page.keyboard.type("250000"); eq("converter: the commas come while typing", await val(page, "#area-v"), "2,50,000");
     await page.locator("#area-v").fill("1,00,000"); await page.waitForTimeout(700);
     eq("converter: follows the typing", await txt(page, '[data-half="area"] .tl-result'), "1,00,000 Sq. Ft is\n9,290.3 Sq. M");
     await page.click('[data-swap="area"]');
