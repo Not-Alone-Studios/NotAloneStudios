@@ -1,5 +1,11 @@
 # Changelog - maulya.in
 
+## [2026-12-31] - The Tools: a QR code to maulya.in on the PDF (MLP/SRK-410)
+- Shrinivas's words (Thu 31 Dec 2026, 19:45): "i want those files to also carry a qr code which can take them to our maulya.in marketing page as well at the bottom of the page or if th epage is full than in the next page". Only `tools-summary.js` changes on the site.
+- The foot of the PDF's last page: the code, the Tools page's own heading "Every file, report and payment of your firm in one place.", "Point your phone's camera at the code, or open maulya.in", and the line that was there. The code and the name are links too. It says `https://maulya.in/` and nothing else (no `?src=`).
+- When the first page is full, the box "How it was worked out" goes to the next page with the code, so the code never stands on a page alone. The boxes are a little closer together, so three floors and one amenity still fit on one page.
+- `tools-check.cjs` reads the code back from the PDF's own squares, for 44 sizes of estimate.
+
 ## [2026-12-31] - The Tools: commas while typing, a floor's name, the value as a PDF (MLP/SRK-408)
 - Shrinivas's words (Thu 31 Dec 2026, 16:49). Only the two Tools pages and their files change: `tools.mjs`, `tools-core.js`, `tools-estimator.js`, `tools-converter.js`, `tools.css`, and two new files, `tools-summary.js` and `tools-summary-font.js`.
 - Every figure box shows Indian commas while it is typed in and after (`typed`, `typeIn` in `tools-core.js`); the caret stays beside its digit; only digits and one dot go in. No sum changes: the engine's cases match as before.
