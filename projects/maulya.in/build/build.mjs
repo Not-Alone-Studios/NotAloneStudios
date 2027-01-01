@@ -34,6 +34,9 @@ const DIST = path.join(ROOT, "dist");
 // carry its footer year. MAULYA_BUILD_ID and MAULYA_BUILD_YEAR give both (build/tools/small-zip.mjs); without them the build is as before.
 cfg.__buildId = process.env.MAULYA_BUILD_ID || Date.now().toString(36);
 cfg.__year = process.env.MAULYA_BUILD_YEAR || new Date().getFullYear();
+// MLP/ARK-2289: browsers keep a file for 7 days under its ?v= address. A small upload that changes the Tools pages' own files gives those two
+// pages a stamp of their own (MAULYA_TOOLS_BUILD_ID), so nobody gets a new page with an old script. Without it every page has the one stamp.
+const SITE_STAMP = cfg.__buildId, TOOLS_STAMP = process.env.MAULYA_TOOLS_BUILD_ID || SITE_STAMP;
 
 // Old addresses (before Nov 2026) and where they live now: a 301 in .htaccess and a small page for hosts without it.
 const MOVED = {
@@ -77,9 +80,11 @@ function buildSite(dir, { preview }) {
   const built = new Set(posts.map((p) => p.slug));
   const unlinkDrafts = (html) => html.replace(/<a href="\/blog\/([a-z0-9-]+)\/">([^<]*)<\/a>/g, (m, slug, text) => (built.has(slug) ? m : `<cite>${text}</cite>`));
   for (const make of STATIC_PAGES) {
+    cfg.__buildId = make === tools || make === toolsConverter ? TOOLS_STAMP : SITE_STAMP;
     const pg = make(ctx);
     pg.body = unlinkDrafts(pg.body);
     write(outFile(dir, pg.path), page(cfg, pg));
+    cfg.__buildId = SITE_STAMP;
     if (!pg.noindex) sitemap.push(pg.path);
   }
 
