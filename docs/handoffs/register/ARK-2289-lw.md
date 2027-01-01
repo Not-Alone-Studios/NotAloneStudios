@@ -1,0 +1,3 @@
+| ID | Owner | Type | Title | Phase | Week window | Status | Branch | Notes |
+|---|---|---|---|---|---|---|---|---|
+| `MLP/ARK-2289` | ARK | CONTENT | maulya.in's second upload for Sunday 3 January: Shrinivas's Tools page on top of the Privacy Notice | 2 | 2027-01-01 → 2027-01-03 | built, checked on the Mac, not in CI, not uploaded | `maulya-site/2027-01-03-notice-and-tools` | On `a8d776a` (MLP/ARK-2266), with MLP/SRK-408 and MLP/SRK-410 (`ee27da3`, `abdadb9`, `git cherry-pick -x`), his lines unchanged. The zip holds the eight Tools files only. Uploaded by hand after the first zip, which goes up after Deploy 23 is live. |

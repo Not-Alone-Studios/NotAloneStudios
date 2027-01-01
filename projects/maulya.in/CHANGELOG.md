@@ -1,5 +1,10 @@
 # Changelog - maulya.in
 
+## [2027-01-01] - Sunday's second upload: the Tools pages on top of the Privacy Notice (MLP/ARK-2289, Lane LW)
+- Branch `maulya-site/2027-01-03-notice-and-tools`, from `a8d776a` (MLP/ARK-2266), with Shrinivas's two commits `ee27da3` and `abdadb9` (`git cherry-pick -x`). Not a line of his pages, scripts or words changed.
+- The second zip holds only the two Tools pages and their own six files. It goes up after the first zip (Privacy, Terms, Support, `sitemap.xml`) and shares no file with it.
+- New setting in `build/build.mjs`: `MAULYA_TOOLS_BUILD_ID`. Browsers keep a file for 7 days under its `?v=` address, and his scripts keep their names; the two Tools pages carry his own build's stamp (`mybospfj`), every other page keeps the live site's (`mxu4whsa`).
+
 ## [2026-12-31] - The Tools: a QR code to maulya.in on the PDF (MLP/SRK-410)
 - Shrinivas's words (Thu 31 Dec 2026, 19:45): "i want those files to also carry a qr code which can take them to our maulya.in marketing page as well at the bottom of the page or if th epage is full than in the next page". Only `tools-summary.js` changes on the site.
 - The foot of the PDF's last page: the code, the Tools page's own heading "Every file, report and payment of your firm in one place.", "Point your phone's camera at the code, or open maulya.in", and the line that was there. The code and the name are links too. It says `https://maulya.in/` and nothing else (no `?src=`).

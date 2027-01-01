@@ -22,6 +22,8 @@ It writes `public_clean/`, `public_hostinger/`, `Maulya_hostinger_ready/` and `M
 When only a few pages change, build with the live site's own stamp and footer year, then pack only what differs:
 `MAULYA_BUILD_ID=<the live ?v=> MAULYA_BUILD_YEAR=<the live footer year> node build/build.mjs`, then `node build/tools/small-zip.mjs <folder of the live build> <out.zip> <the files you expect>`. It stops if any other file differs.
 
+When the small upload changes the Tools pages' own files, add `MAULYA_TOOLS_BUILD_ID=<a new stamp>` (MLP/ARK-2289): browsers keep a file for 7 days under its `?v=` address, so with the old stamp a returning visitor would get the new page with an old script.
+
 ## Pictures
 - Only from the app's review mode: invented names, branches and places.
 - Phone numbers were replaced with "+91 90000 00000" before each picture was taken.
