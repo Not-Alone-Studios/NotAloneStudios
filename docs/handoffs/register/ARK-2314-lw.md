@@ -1,0 +1,3 @@
+| ID | Owner | Type | Title | Phase | Week window | Status | Branch | Notes |
+|---|---|---|---|---|---|---|---|---|
+| `MLP/ARK-2314` | ARK | CONTENT | maulya.in's two zips for Sunday 3 January, checked once more against Sunday's version of the app | 2 | 2027-01-01 → 2027-01-02 | checked on the Mac, both zips stand, not uploaded | `maulya-site/2027-01-03-notice-and-tools` (this file only, not pushed) | App `2270c1772`: `legal-same.mjs` on the first zip laid over the live files, no differences (215 things). Both zips' size and sha256 are as in `UPLOAD_STEPS.md`. Live stamp `mxu4whsa`. S15 (tree `3bfab1af9`) changes four files, none legal. No new zip. |
